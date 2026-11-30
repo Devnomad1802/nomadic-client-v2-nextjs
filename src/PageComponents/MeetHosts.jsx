@@ -77,6 +77,7 @@ const MeetHosts = ({ initialHosts }) => {
   const [loc, setLoc] = useState("All");
   const [spec, setSpec] = useState("All");
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [typeFilter, setTypeFilter] = useState("ALL"); // ALL | INDEPENDENT | NOMADIC_CREW
   const [openHost, setOpenHost] = useState(false);
 
   const handleViewExperiences = (e, c) => {
@@ -108,6 +109,8 @@ const MeetHosts = ({ initialHosts }) => {
     reviews: Number(h?.reviewCount ?? h?.reviewsCount ?? h?.totalReviews) || 0,
     experiences: countHostTrips(h, allTrips),
     verified: h?.isVerified || h?.status === "approved",
+    hostType: h?.hostType || "INDEPENDENT",
+    isCrew: (h?.hostType || "INDEPENDENT") === "NOMADIC_CREW",
     specialties: Array.isArray(h?.specialties) ? h.specialties : [],
     regions: Array.isArray(h?.regionsHosted) ? h.regionsHosted.filter(Boolean) : [],
     raw: h,
@@ -125,6 +128,7 @@ const MeetHosts = ({ initialHosts }) => {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return cards.filter((c) => {
+      if (typeFilter !== "ALL" && (c.hostType || "INDEPENDENT") !== typeFilter) return false;
       if (verifiedOnly && !c.verified) return false;
       if (loc !== "All" && c.location !== loc) return false;
       if (spec !== "All" && !c.specialties.includes(spec)) return false;
@@ -134,7 +138,7 @@ const MeetHosts = ({ initialHosts }) => {
       }
       return true;
     });
-  }, [cards, search, loc, spec, verifiedOnly]);
+  }, [cards, search, loc, spec, verifiedOnly, typeFilter]);
 
   return (
     <div className="mhpg">
@@ -183,6 +187,19 @@ const MeetHosts = ({ initialHosts }) => {
           <div className={`filter-verified${verifiedOnly ? " on" : ""}`} onClick={() => setVerifiedOnly((v) => !v)} role="button" tabIndex={0}>
             <span className="toggle-sw" /> Verified only
           </div>
+          <div style={{ display: "flex", gap: 6, marginLeft: 4, flexWrap: "wrap" }} role="group" aria-label="Filter hosts by type">
+            {[["ALL", "All"], ["INDEPENDENT", "Independent"], ["NOMADIC_CREW", "Nomadic Crew"]].map(([v, l]) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={typeFilter === v}
+                onClick={() => setTypeFilter(v)}
+                style={{ cursor: "pointer", padding: "7px 13px", borderRadius: 999, fontSize: 13, fontWeight: 700, fontFamily: "inherit", border: typeFilter === v ? "1.5px solid #CF4A2C" : "1px solid #e2d8c9", background: typeFilter === v ? "#CF4A2C" : "#fff", color: typeFilter === v ? "#fff" : "#5B5147" }}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* TRUST STRIP */}
@@ -193,7 +210,7 @@ const MeetHosts = ({ initialHosts }) => {
           <span role="listitem"><TickSvg /> Secure Bookings</span>
         </div>
 
-        <div className="result-line"><b>{filtered.length}</b> host{filtered.length === 1 ? "" : "s"}{search || loc !== "All" || spec !== "All" || verifiedOnly ? " match your filters" : ""}</div>
+        <div className="result-line"><b>{filtered.length}</b> host{filtered.length === 1 ? "" : "s"}{search || loc !== "All" || spec !== "All" || verifiedOnly || typeFilter !== "ALL" ? " match your filters" : ""}</div>
 
         {/* GRID */}
         {isLoading ? (

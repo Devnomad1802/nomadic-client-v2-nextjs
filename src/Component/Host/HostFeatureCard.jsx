@@ -47,10 +47,13 @@ const HostFeatureCard = ({ c, onOpen, onExperiences }) => (
   <article className="hh2-card">
     <div className="hh2-media">
       {c.image ? <img src={c.image} alt={`${c.name} — host`} loading="lazy" /> : <span className="hh2-ph" aria-hidden="true" />}
+      {c.isCrew && <span className="hh2-crew"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.3 0-7 1.2-7 3.5V19h8v-2.5c0-.9.4-1.6 1-2.2A11 11 0 0 0 8 13Zm8 0a9 9 0 0 0-1 .06c1 .8 1.6 1.8 1.6 2.94V19H23v-2.5C23 14.2 18.3 13 16 13Z" /></svg>Nomadic Crew</span>}
       {c.verified && <span className="hh2-verified"><Shield />Verified Host</span>}
-      <span className="hh2-rating">
-        {c.rating != null ? <><Star />{c.rating.toFixed(1)}{c.reviews > 0 && <em>({c.reviews})</em>}</> : "New"}
-      </span>
+      {!c.isCrew && (
+        <span className="hh2-rating">
+          {c.rating != null ? <><Star />{c.rating.toFixed(1)}{c.reviews > 0 && <em>({c.reviews})</em>}</> : "New"}
+        </span>
+      )}
       <span className="hh2-avatar">{c.logo ? <img src={c.logo} alt={c.name ? `${c.name} logo` : "Host logo"} /> : initial(c.name)}</span>
     </div>
     <div className="hh2-body">
@@ -64,7 +67,8 @@ const HostFeatureCard = ({ c, onOpen, onExperiences }) => (
         {c.specialties.length > 3 && <span className="hh2-chip hh2-more">+{c.specialties.length - 3}</span>}
       </div>
       <p className="hh2-desc clamp2">{c.bio || ""}</p>
-      <div className="hh2-count"><b>{c.experiences}</b> hosted experience{c.experiences === 1 ? "" : "s"}</div>
+      {/* Crew cards never show a commercial trip count (no fabricated "0 trips"). */}
+      {!c.isCrew && <div className="hh2-count"><b>{c.experiences}</b> hosted experience{c.experiences === 1 ? "" : "s"}</div>}
       <div className="hh2-cta">
         <button type="button" className="hh2-btn primary" onClick={() => onOpen?.(c)}>View Profile</button>
         <button type="button" className="hh2-btn secondary" onClick={(e) => onExperiences?.(e, c)}>View Experiences</button>
@@ -86,6 +90,8 @@ export const HOST_CARD_CSS = `
   .hh2-media{position:relative;aspect-ratio:16/9;background:repeating-linear-gradient(135deg,var(--ink-200),var(--ink-200) 11px,var(--ink-300) 11px,var(--ink-300) 22px)}
   .hh2-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .hh2-verified{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;font:700 10px/1 var(--inter);padding:4px 8px;border-radius:999px;background:var(--success);color:#fff}
+  .hh2-crew{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;font:700 10px/1 var(--inter);padding:4px 8px;border-radius:999px;background:#CF4A2C;color:#fff}
+  .hh2-card .hh2-crew + .hh2-verified{top:36px}
   .hh2-rating{position:absolute;bottom:10px;right:10px;display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);font:700 11.5px/1 var(--inter);color:var(--text-dark);padding:4px 9px;border-radius:999px}
   .hh2-rating em{font-style:normal;font-weight:600;color:var(--text-light);margin-left:2px;font-size:10px}
   .hh2-avatar{position:absolute;bottom:-16px;left:14px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;overflow:hidden;box-shadow:var(--sh-md);

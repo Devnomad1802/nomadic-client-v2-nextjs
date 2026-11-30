@@ -40,6 +40,9 @@ export const toCard = (h) => ({
   reviews: Number(h?.reviewCount ?? h?.reviewsCount ?? h?.totalReviews) || 0,
   experiences: h?.tripsHosted ?? 0,
   verified: h?.isVerified || h?.status === "approved",
+  // Host classification. Crew cards hide commercial stats (no "0 trips", no
+  // fabricated rating) and carry a warm community badge instead.
+  isCrew: (h?.hostType || "INDEPENDENT") === "NOMADIC_CREW",
   specialties: Array.isArray(h?.specialties) ? h.specialties : [],
   regions: Array.isArray(h?.regionsHosted) ? h.regionsHosted.filter(Boolean) : [],
   raw: h,
@@ -53,6 +56,7 @@ const AvatarFallback = () => (
 );
 const StarSvg = () => (<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.8 6.6 20l1-6.1L3.2 9.5l6.1-.9L12 3Z" /></svg>);
 const PinSvg = () => (<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>);
+const PeopleSvg = ({ size = 11 }) => (<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.3 0-7 1.2-7 3.5V19h8v-2.5c0-.9.4-1.6 1-2.2A11 11 0 0 0 8 13Zm8 0a9 9 0 0 0-1 .06c1 .8 1.6 1.8 1.6 2.94V19H23v-2.5C23 14.2 18.3 13 16 13Z" /></svg>);
 
 const HostListingCard = ({ c, onOpen, onExperiences, preview = false }) => {
   const open = () => { if (!preview && onOpen) onOpen(c); };
@@ -63,10 +67,11 @@ const HostListingCard = ({ c, onOpen, onExperiences, preview = false }) => {
       <div className="host-cover">
         {c.image ? <img src={c.image} alt={`${c.name} — verified host`} loading="lazy" /> : null}
         <div className="host-badges">
+          {c.isCrew && <span className="badge badge-crew"><PeopleSvg size={11} />Nomadic Crew</span>}
           {c.verified && <span className="badge badge-verified"><VerifiedShield size={10} />Verified Host</span>}
         </div>
         <div className="host-avatar">{c.logo ? <img src={c.logo} alt={c.name} /> : <AvatarFallback />}</div>
-        <span className="host-rating-pill">{c.rating != null ? <><StarSvg />{c.rating.toFixed(1)}{c.reviews > 0 && <em>({c.reviews})</em>}</> : "New"}</span>
+        {!c.isCrew && <span className="host-rating-pill">{c.rating != null ? <><StarSvg />{c.rating.toFixed(1)}{c.reviews > 0 && <em>({c.reviews})</em>}</> : "New"}</span>}
       </div>
       <div className="host-body">
         <div className="host-name-row">
@@ -84,8 +89,10 @@ const HostListingCard = ({ c, onOpen, onExperiences, preview = false }) => {
           <div className="host-regions"><PinSvg /> Hosts in {c.regions.slice(0, 3).join(", ")}{c.regions.length > 3 ? ` +${c.regions.length - 3}` : ""}</div>
         )}
         <div className="host-foot">
-          <span className="host-exp"><b>{c.experiences}</b> hosted experience{c.experiences === 1 ? "" : "s"}</span>
-          {c.reviews > 0 && <span className="host-reviews">{c.reviews} review{c.reviews === 1 ? "" : "s"}</span>}
+          {/* Crew cards never show commercial counts (no fabricated "0 trips"). */}
+          {!c.isCrew && <span className="host-exp"><b>{c.experiences}</b> hosted experience{c.experiences === 1 ? "" : "s"}</span>}
+          {c.isCrew && c.specialty && <span className="host-exp">{c.specialty}</span>}
+          {!c.isCrew && c.reviews > 0 && <span className="host-reviews">{c.reviews} review{c.reviews === 1 ? "" : "s"}</span>}
         </div>
         <div className="host-cta">
           <button type="button" className="host-cta-primary" onClick={(e) => { e.stopPropagation(); open(); }}>View Profile</button>

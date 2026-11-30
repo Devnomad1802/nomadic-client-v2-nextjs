@@ -113,6 +113,9 @@ const IcGlobe = () => (
 const IcPinSm = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#CF4A2C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
 );
+const IcPeople = ({ s = 13 }) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.3 0-7 1.2-7 3.5V19h8v-2.5c0-.9.4-1.6 1-2.2A11 11 0 0 0 8 13Zm8 0a9 9 0 0 0-1 .06c1 .8 1.6 1.8 1.6 2.94V19H23v-2.5C23 14.2 18.3 13 16 13Z" /></svg>
+);
 const IcChat = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 0 1-.9-3.8A8.38 8.38 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5Z" /></svg>
 );
@@ -204,6 +207,9 @@ const HostPage = ({ initialHost, initialTrips, initialReviews, initialAllHosts }
   const initial = initialOf(host?.hostTitle || host?.hostName);
   const location = [host?.city, host?.state].filter(Boolean).join(", ") || host?.location || host?.hqLocation || "";
   const verified = host?.isVerified || host?.status === "approved";
+  // Nomadic Crew hosts reuse this exact profile design; commercial stats and the
+  // experiences section are hidden (not operators), with a subtle Crew badge.
+  const isCrew = (host?.hostType || "INDEPENDENT") === "NOMADIC_CREW";
 
   const hasReviews = reviews.length > 0;
   const avgRating = hasReviews
@@ -508,26 +514,33 @@ const HostPage = ({ initialHost, initialTrips, initialReviews, initialAllHosts }
           <div className="hd-identity">
             <div className="hd-namerow">
               <h1 className="hd-name">{name}</h1>
+              {isCrew && <span className="hd-crew-pill"><IcPeople s={13} /> Nomadic Crew</span>}
               {verified && <span className="hd-verified-pill"><IcCheck s={13} /> Verified host</span>}
             </div>
             {host?.tagline && <p className="hd-hero-tag">&ldquo;{host.tagline}&rdquo;</p>}
             <div className="hd-hero-meta">
               {location && <span><IcPin /> {location}</span>}
               {memberSince && <span><IcCal /> Since {memberSince}</span>}
-              <span><IcTrophy /> {rankLabel}</span>
+              {!isCrew && <span><IcTrophy /> {rankLabel}</span>}
             </div>
           </div>
 
+          {/* Crew hosts aren't operators — show only genuine rating, and hide
+              the whole block when a Crew host has no ratings yet. */}
+          {(!isCrew || hasReviews) && (
           <div className="hd-hero-stats">
             <div className="hd-hs">
               <div className="hd-hs-stars"><StarRow value={avgRating} size={17} dim="rgba(244,238,228,.3)" /></div>
               <div className="hd-hs-num">{hasReviews ? avgRating.toFixed(1) : "New"}</div>
               <div className="hd-hs-label">{hasReviews ? "Rating" : "No ratings yet"}</div>
             </div>
+            {!isCrew && (
             <div className="hd-hs">
               <div className="hd-hs-num gap">{tripsHosted}</div>
               <div className="hd-hs-label">Trips hosted</div>
             </div>
+            )}
+            {!isCrew && (
             <div className="hd-hs">
               {successRate > 0 ? (
                 <>
@@ -541,11 +554,14 @@ const HostPage = ({ initialHost, initialTrips, initialReviews, initialAllHosts }
                 </>
               )}
             </div>
+            )}
           </div>
+          )}
         </div>
       </section>
 
-      {/* ---------- stat strip ---------- */}
+      {/* ---------- stat strip (commercial metrics — Independent only) ---------- */}
+      {!isCrew && (
       <div className="hd-strip-wrap">
         <div className="hd-strip">
           <div className="hd-strip-cell"><div className="hd-strip-num">{tripsHosted}</div><div className="hd-strip-label">Trips hosted</div></div>
@@ -554,6 +570,7 @@ const HostPage = ({ initialHost, initialTrips, initialReviews, initialAllHosts }
           <div className="hd-strip-cell"><div className="hd-strip-num">{years}</div><div className="hd-strip-label">Experience</div></div>
         </div>
       </div>
+      )}
 
       {/* ---------- main grid ---------- */}
       <div className="hd-grid">
@@ -619,7 +636,8 @@ const HostPage = ({ initialHost, initialTrips, initialReviews, initialAllHosts }
             </section>
           )}
 
-          {/* hosted trips */}
+          {/* hosted trips — hidden for Crew hosts who don't own experiences */}
+          {(!isCrew || trips.length > 0) && (
           <section className="hd-card" ref={tripsSectionRef}>
             <div className="hd-section-head">
               <h2>Trips by {firstName}</h2>
@@ -648,6 +666,7 @@ const HostPage = ({ initialHost, initialTrips, initialReviews, initialAllHosts }
               <p className="hd-about-p" style={{ color: "#8A8073" }}>No active trips right now — check back soon.</p>
             )}
           </section>
+          )}
 
           {/* reviews */}
           <section className="hd-card">
@@ -750,14 +769,15 @@ const HostPage = ({ initialHost, initialTrips, initialReviews, initialAllHosts }
           <div className="hd-side-card">
             <div className="hd-side-label">Host stats</div>
             <div className="hd-stat-rows">
-              {responseRate > 0 && <div className="hd-stat-row"><span className="k">Response rate</span><span className="v">{responseRate}%</span></div>}
+              {!isCrew && responseRate > 0 && <div className="hd-stat-row"><span className="k">Response rate</span><span className="v">{responseRate}%</span></div>}
               <div className="hd-stat-row"><span className="k">Response time</span><span className="v">{responseTime}</span></div>
               {memberSince && <div className="hd-stat-row"><span className="k">Member since</span><span className="v">{memberSince}</span></div>}
-              <div className="hd-stat-row"><span className="k">Travellers hosted</span><span className="v">{travellersHosted}</span></div>
+              {!isCrew && <div className="hd-stat-row"><span className="k">Travellers hosted</span><span className="v">{travellersHosted}</span></div>}
             </div>
           </div>
 
-          {/* host rank */}
+          {/* host rank — commercial standing, Independent only */}
+          {!isCrew && (
           <div className="hd-rank">
             <div className="hd-rank-glow" />
             <div className="hd-rank-inner">
@@ -768,6 +788,7 @@ const HostPage = ({ initialHost, initialTrips, initialReviews, initialAllHosts }
               </div>
             </div>
           </div>
+          )}
 
           {/* similar hosts */}
           {similar.length > 0 && (

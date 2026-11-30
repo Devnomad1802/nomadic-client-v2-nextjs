@@ -204,6 +204,20 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+/* Nomadic Crew — warm community pill (not a verification/certification badge). */
+.hd-crew-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(207, 74, 44, 0.2);
+  border: 1px solid rgba(207, 74, 44, 0.45);
+  color: #f3b9a4;
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 .hd-hero-tag {
   margin: 12px 0 0;
   max-width: 520px;

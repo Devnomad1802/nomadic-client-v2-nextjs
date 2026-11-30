@@ -63,6 +63,7 @@
 .mhpg .host-badges{position:absolute;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:80%}
 .mhpg .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px)}
 .mhpg .badge-verified{background:rgba(17,135,91,.92);color:#fff}
+.mhpg .badge-crew{background:rgba(207,74,44,.94);color:#fff}
 .mhpg .badge-specialty{background:rgba(180,90,30,.92);color:#fff}
 .mhpg .host-avatar{width:62px;height:62px;border-radius:50%;border:4px solid #fff;position:absolute;bottom:-24px;left:20px;z-index:3;overflow:hidden;background:var(--orange-tint);box-shadow:0 4px 12px rgba(0,0,0,.12);display:grid;place-items:center;color:var(--orange);font-family:var(--playfair);font-size:24px;font-weight:700}
 .mhpg .host-avatar img{width:100%;height:100%;object-fit:cover}
