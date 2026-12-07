@@ -161,11 +161,11 @@ const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySecti
         </div>
       </div>
 
-      {/* ── HOST HIGHLIGHT — hosts are the product; surface them above trips ── */}
-      <HostHighlight />
-
       {/* ── UPCOMING TRIPS — initialTrips from server ensures Google can index trip titles ── */}
       <TripsV3 initialTrips={initialTrips} initialCategories={initialCategories} />
+
+      {/* ── HOST HIGHLIGHT — hosts section, now below Upcoming Trips ── */}
+      <HostHighlight />
 
       {/* ── CATEGORIES (live, design cards) ── */}
       <CategoriesV3 carousel sectionTitle={categorySectionTitle} sectionSubtitle={categorySectionSubtitle} initialCategories={initialCategories} initialTrips={initialTrips} />
