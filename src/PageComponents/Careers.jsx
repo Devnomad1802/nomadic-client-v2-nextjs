@@ -49,7 +49,7 @@ const Careers = () => {
   const locSummary = hasJobs ? [...new Set(jobs.map((j) => j.location).filter(Boolean))].join(" · ") : "";
 
   return (
-    <Box sx={{ background: PAGE, fontFamily: "Inter, system-ui, sans-serif", color: BODY }}>
+    <Box sx={{ background: PAGE, fontFamily: "Inter, system-ui, sans-serif", color: BODY, "& h1, & h2, & h3, & p, & li": { textAlign: "left" } }}>
       {/* Hero — dark */}
       <Box component="section" sx={{ background: INK, color: "#fff" }}>
         <Container maxWidth={false} sx={{ maxWidth: "1296px !important", px: { xs: "20px", md: "48px" }, py: { xs: "48px", md: "80px" }, display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "40px" }}>
@@ -116,7 +116,7 @@ const Careers = () => {
               <Button onClick={load} sx={pill({ border: `1.5px solid ${RUST}`, background: ROLES_BG, color: RUSTD, height: 48, px: 3 })}>Retry</Button>
             </Box>
           ) : empty ? (
-            <Box sx={{ background: "#fff", border: `1.5px dashed ${L3}`, borderRadius: "20px", p: { xs: "36px 22px", md: "56px 40px" }, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px" }}>
+            <Box sx={{ background: "#fff", border: `1.5px dashed ${L3}`, borderRadius: "20px", p: { xs: "36px 22px", md: "56px 40px" }, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px", "& h3, & p": { textAlign: "center" } }}>
               <Box sx={{ width: 64, height: 64, borderRadius: "999px", background: "#FDF3EE", display: "flex", alignItems: "center", justifyContent: "center" }}><Ico s={28} stroke={RUST} sw={1.7}><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></Ico></Box>
               <Typography component="h3" sx={{ m: 0, fontFamily: HEAD, fontSize: { xs: 21, md: 24 }, color: HEADINK }}>No open positions right now</Typography>
               <Typography sx={{ m: 0, maxWidth: 520, fontSize: 15, lineHeight: 1.65 }}>New roles are posted here first. Until then, send us a note about yourself and the kind of work you'd love to do.</Typography>
