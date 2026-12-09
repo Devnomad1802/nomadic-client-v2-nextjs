@@ -58,12 +58,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/cancellation-and-refund`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const [trips, blogs, hosts, categories] = await Promise.all([
+  const [trips, blogs, hosts, categories, jobs] = await Promise.all([
     getList("/GetAllTripsForUser"),
     getList("/getAllBlogs"),
     getList("/host/"),
     getList("/getAllCategories"),
+    getList("/careers/jobs"), // published, non-expired jobs only (API-enforced)
   ]);
+
+  const jobUrls: MetadataRoute.Sitemap = jobs
+    .map((j) => (j.slug ? { url: `${SITE}/careers/${j.slug}`, lastModified: date(j), changeFrequency: "weekly" as const, priority: 0.5 } : null))
+    .filter(Boolean) as MetadataRoute.Sitemap;
 
   const tripUrls: MetadataRoute.Sitemap = trips
     .map((t) => {
@@ -97,5 +102,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     .filter(Boolean) as MetadataRoute.Sitemap;
 
-  return [...staticPages, ...tripUrls, ...blogUrls, ...hostUrls, ...categoryUrls];
+  return [...staticPages, ...tripUrls, ...blogUrls, ...hostUrls, ...categoryUrls, ...jobUrls];
 }

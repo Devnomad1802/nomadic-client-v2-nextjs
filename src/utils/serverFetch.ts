@@ -45,6 +45,14 @@ async function fetchServer(endpoint: string, options: RequestInit = {}, revalida
   }
 }
 
+export async function getCareersJobs() {
+  return fetchServer("/careers/jobs", {}, 120); // published jobs, 2 min cache
+}
+
+export async function getCareersJob(slug: string) {
+  return fetchServer(`/careers/jobs/${encodeURIComponent(slug)}`, {}, 120);
+}
+
 export async function getBanners() {
   return fetchServer("/getCoverImages", {}, 3600); // Cache banners for 1 hour
 }
