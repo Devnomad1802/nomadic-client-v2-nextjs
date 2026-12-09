@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Unknown/unpublished → do not index.
     return { title: "Careers | Nomadic Townies", robots: { index: false, follow: true } };
   }
+  const open = job.status === "published" && (!job.applicationDeadline || new Date() <= new Date(job.applicationDeadline));
   const url = `${SITE}/careers/${job.slug}`;
   const title = job.seoTitle || `${job.title} — Careers | Nomadic Townies`;
   const description = job.seoDescription || job.summary || "";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
+    robots: open ? undefined : { index: false, follow: true },
     openGraph: { type: "website", url, siteName: "Nomadic Townies", title, description },
     twitter: { card: "summary", title, description },
   };
@@ -52,9 +54,10 @@ export default async function Page({ params }: Props) {
   const job = res?.data;
   if (!job) notFound(); // draft/closed/unknown never render publicly
 
+  const open = job.status === "published" && (!job.applicationDeadline || new Date() <= new Date(job.applicationDeadline));
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(job)) }} />
+      {open && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(job)) }} />}
       <JobDetail job={job} />
     </>
   );
