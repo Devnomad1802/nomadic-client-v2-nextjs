@@ -161,9 +161,9 @@ export default function JobDetail({ job }) {
           </Box>
           <Box component="dl" sx={{ m: 0, display: "flex", flexDirection: "column", fontSize: 14, borderBottom: `1px solid ${L1}` }}>
             {facts.map(([k, v]) => (
-              <Box key={k} sx={{ display: "flex", justifyContent: "space-between", gap: "16px", py: "11px", borderTop: `1px solid ${L1}` }}>
-                <Box component="dt" sx={{ color: SUB, flexShrink: 0 }}>{k}</Box>
-                <Box component="dd" sx={{ m: 0, fontWeight: 600, color: INK, textAlign: "right" }}>{v}</Box>
+              <Box key={k} sx={{ display: "flex", alignItems: "baseline", gap: "16px", py: "11px", borderTop: `1px solid ${L1}` }}>
+                <Box component="dt" sx={{ color: SUB, flex: "0 0 96px" }}>{k}</Box>
+                <Box component="dd" sx={{ m: 0, fontWeight: 600, color: INK, flex: 1, minWidth: 0, textAlign: "left", overflowWrap: "anywhere" }}>{v}</Box>
               </Box>
             ))}
           </Box>
