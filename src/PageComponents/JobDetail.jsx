@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   Box, Container, Typography, Grid, Dialog, DialogTitle, DialogContent, TextField, MenuItem,
-  FormControlLabel, Checkbox, CircularProgress, IconButton, Alert,
+  FormControlLabel, Checkbox, CircularProgress, IconButton, Alert, Button,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
@@ -244,16 +244,26 @@ function ApplyDialog({ job, open, onClose }) {
   };
   const copyRef = async () => { try { await navigator.clipboard.writeText(done.reference); setCopied(true); } catch {} };
 
+  // Explicit always-visible label above the input (the app's global CSS hides MUI
+  // floating labels, so we don't use the `label` prop).
   const field = (name, label, opts = {}) => (
-    <TextField fullWidth size="small" label={label} value={f[name]} onChange={set(name)} error={!!errs[name]} helperText={errs[name] || opts.helper || ""}
-      multiline={opts.multiline} minRows={opts.multiline ? 3 : undefined} type={opts.type || "text"} select={opts.select}
-      inputProps={opts.maxLength ? { maxLength: opts.maxLength } : undefined} sx={{ "& .MuiOutlinedInput-root": { borderRadius: "12px" } }}>
-      {opts.select ? opts.options.map((o) => <MenuItem key={o} value={o} sx={{ fontSize: 14 }}>{o}</MenuItem>) : null}
-    </TextField>
+    <Box>
+      <Box component="label" sx={{ display: "block", textAlign: "left", fontSize: 14, fontWeight: 600, color: INK, mb: 0.75 }}>
+        {label}{opts.req ? <Box component="span" sx={{ color: "#C0392B" }}> *</Box> : null}
+        {opts.optional ? <Box component="span" sx={{ fontWeight: 400, color: SUB }}> (optional)</Box> : null}
+      </Box>
+      <TextField fullWidth size="small" placeholder={opts.ph || ""} value={f[name]} onChange={set(name)} error={!!errs[name]} helperText={errs[name] || opts.helper || ""}
+        multiline={opts.multiline} minRows={opts.multiline ? 4 : undefined} type={opts.type || "text"} select={opts.select}
+        slotProps={{ ...(opts.select ? { select: { displayEmpty: true } } : {}), ...(opts.maxLength ? { htmlInput: { maxLength: opts.maxLength } } : {}) }}
+        sx={{ "& .MuiOutlinedInput-root": { borderRadius: "12px", background: "#fff" } }}>
+        {opts.select ? [<MenuItem key="_" value="" disabled sx={{ fontSize: 14, color: SUB }}>Select…</MenuItem>, ...opts.options.map((o) => <MenuItem key={o} value={o} sx={{ fontSize: 14 }}>{o}</MenuItem>)] : null}
+      </TextField>
+    </Box>
   );
 
   return (
-    <Dialog open={open} onClose={submitting ? undefined : onClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: "20px" } }}>
+    <Dialog open={open} onClose={submitting ? undefined : onClose} fullWidth maxWidth="sm"
+      slotProps={{ paper: { sx: { borderRadius: "20px", "& label": { textAlign: "left" } } } }}>
       <DialogTitle sx={{ fontFamily: HEAD, fontWeight: 700, color: INK, pr: 6 }}>
         {done ? "You're one step closer." : `Apply — ${job.title}`}
         <IconButton onClick={onClose} sx={{ position: "absolute", right: 10, top: 10 }} disabled={submitting}><CloseIcon /></IconButton>
@@ -276,22 +286,23 @@ function ApplyDialog({ job, open, onClose }) {
           </Box>
         ) : (
           <Grid container spacing={2} sx={{ pt: 1 }}>
-            {serverErr && <Grid item xs={12}><Alert severity="error">{serverErr}</Alert></Grid>}
-            {errs.profile && <Grid item xs={12}><Alert severity="warning">{errs.profile}</Alert></Grid>}
-            <Grid item xs={12} sm={6}>{field("fullName", "Full name *")}</Grid>
-            <Grid item xs={12} sm={6}>{field("email", "Email *", { type: "email" })}</Grid>
-            <Grid item xs={12} sm={6}>{field("phone", "Phone")}</Grid>
-            <Grid item xs={12} sm={6}>{field("location", "Current location")}</Grid>
-            <Grid item xs={12} sm={6}>{field("experience", "Relevant experience", { select: true, options: EXPERIENCE })}</Grid>
-            <Grid item xs={12} sm={6}>{field("linkedin", "LinkedIn URL")}</Grid>
-            <Grid item xs={12}>{field("portfolio", "Portfolio / website")}</Grid>
-            <Grid item xs={12}>{field("intro", "Brief introduction — why this opportunity?", { multiline: true, maxLength: 2000, helper: `${f.intro.length}/2000` })}</Grid>
+            {serverErr && <Grid size={12}><Alert severity="error">{serverErr}</Alert></Grid>}
+            {errs.profile && <Grid size={12}><Alert severity="warning">{errs.profile}</Alert></Grid>}
+            <Grid size={{ xs: 12, sm: 6 }}>{field("fullName", "Full name", { req: true, ph: "Your full name" })}</Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>{field("email", "Email address", { req: true, type: "email", ph: "you@example.com" })}</Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>{field("phone", "Phone number", { ph: "10-digit mobile" })}</Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>{field("location", "Current location", { ph: "City, State" })}</Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>{field("experience", "Relevant experience", { select: true, options: EXPERIENCE })}</Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>{field("linkedin", "LinkedIn profile", { optional: true, ph: "linkedin.com/in/…" })}</Grid>
+            <Grid size={12}>{field("portfolio", "Portfolio or website", { optional: true, ph: "https://" })}</Grid>
+            <Grid size={12}>{field("intro", "Brief introduction — why this opportunity?", { req: true, multiline: true, maxLength: 2000, ph: "A few lines about you and your interest in this opportunity.", helper: `${f.intro.length} / 2000` })}</Grid>
             {(job.screeningQuestions || []).map((q) => (
-              <Grid item xs={12} key={q.question}>
-                <TextField fullWidth size="small" label={`${q.question}${q.required ? " *" : ""}`} value={answers[q.question] || ""} onChange={(e) => setAnswers((s) => ({ ...s, [q.question]: e.target.value }))} error={!!errs[`q:${q.question}`]} helperText={errs[`q:${q.question}`] || ""} multiline minRows={2} sx={{ "& .MuiOutlinedInput-root": { borderRadius: "12px" } }} />
+              <Grid size={12} key={q.question}>
+                <Box component="label" sx={{ display: "block", textAlign: "left", fontSize: 14, fontWeight: 600, color: INK, mb: 0.75 }}>{q.question}{q.required ? <Box component="span" sx={{ color: "#C0392B" }}> *</Box> : null}</Box>
+                <TextField fullWidth size="small" value={answers[q.question] || ""} onChange={(e) => setAnswers((s) => ({ ...s, [q.question]: e.target.value }))} error={!!errs[`q:${q.question}`]} helperText={errs[`q:${q.question}`] || ""} multiline minRows={2} sx={{ "& .MuiOutlinedInput-root": { borderRadius: "12px", background: "#fff" } }} />
               </Grid>
             ))}
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Box component="label" sx={{ display: "flex", alignItems: "center", gap: 1, border: `1px solid ${errs.resume ? "#d32f2f" : L3}`, color: INK, borderRadius: "12px", px: 2, py: 1.2, cursor: "pointer", fontSize: 14 }}>
                 <UploadFileIcon sx={{ fontSize: 18 }} />{resume ? resume.name : "Upload CV — PDF/DOCX ≤5 MB (optional if LinkedIn/portfolio given)"}
                 <input hidden type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => { setResume(e.target.files?.[0] || null); setErrs((s) => ({ ...s, resume: "", profile: "" })); }} />
@@ -299,14 +310,15 @@ function ApplyDialog({ job, open, onClose }) {
               {resume && <Box component="button" onClick={() => setResume(null)} sx={{ cursor: "pointer", border: "none", background: "none", color: BODY, fontSize: 13, mt: 0.5 }}>Remove file</Box>}
               {errs.resume && <Typography sx={{ color: "#d32f2f", fontSize: 12, mt: 0.5, ml: 1 }}>{errs.resume}</Typography>}
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormControlLabel control={<Checkbox checked={consent} onChange={(e) => setConsent(e.target.checked)} sx={{ color: RUST, "&.Mui-checked": { color: RUST } }} />} label={<Typography sx={{ fontSize: 13.5, color: BODY }}>I consent to Nomadic Townies processing my details for recruitment, per the <Link href="/privacy-policy" style={{ color: RUST }}>Privacy Policy</Link>.</Typography>} />
               {errs.consent && <Typography sx={{ color: "#d32f2f", fontSize: 12, ml: 4 }}>{errs.consent}</Typography>}
             </Grid>
-            <Grid item xs={12}>
-              <Box component="button" onClick={submit} disabled={submitting} sx={{ cursor: "pointer", border: "none", width: "100%", height: 50, borderRadius: "32px", background: RUST, color: "#fff", fontSize: 16, fontWeight: 700, fontFamily: "Inter" }}>
+            <Grid size={12}>
+              <Button onClick={submit} disabled={submitting} fullWidth variant="contained" disableElevation
+                sx={{ width: "100% !important", height: 52, borderRadius: "32px", background: RUST, color: "#fff", fontSize: 16, fontWeight: 700, fontFamily: "Inter", textTransform: "none", boxShadow: "0 4px 14px rgba(205,72,42,0.35)", "&:hover": { background: RUSTD }, "&.Mui-disabled": { background: RUST, opacity: 0.7, color: "#fff" } }}>
                 {submitting ? <CircularProgress size={22} sx={{ color: "#fff" }} /> : "Submit application"}
-              </Box>
+              </Button>
             </Grid>
           </Grid>
         )}
