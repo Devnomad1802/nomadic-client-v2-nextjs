@@ -9,11 +9,14 @@ import {
   IconButton,
   ButtonBase,
   CircularProgress,
+  Skeleton,
   useMediaQuery,
 } from "@mui/material";
+import { useRouter } from "next/navigation";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import SendIcon from "@mui/icons-material/Send";
 import CloseIcon from "@mui/icons-material/Close";
+import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import {
   useGetMyHostChatsMutation,
   useSendHostChatMessageMutation,
@@ -21,6 +24,7 @@ import {
 } from "../../services";
 import { setActiveChatConvo } from "../../utils/chatUiState";
 import { setUnread } from "../../utils/chatDrawerStore";
+import { openAuth } from "../../utils/authModalStore";
 
 const INK = "#221C17";
 const MUTED = "#726A5E";
@@ -34,6 +38,28 @@ const fmtTime = (d) => {
   return t.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 };
 
+// Shared centered state (guest / empty / expired / error): a minimal outlined
+// conversation icon in a soft warm circle, title, body, one CTA, optional
+// footnote. Brand colours/typography only — no new design system.
+const StatePane = ({ title, body, ctaLabel, onCta, footnote }) => (
+  <Box sx={{ minHeight: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", px: 4, py: 6, gap: 1.25 }}>
+    <Box sx={{ width: 72, height: 72, borderRadius: "50%", background: "#FDF3EE", display: "flex", alignItems: "center", justifyContent: "center", mb: 0.5 }}>
+      <ForumOutlinedIcon sx={{ fontSize: 32, color: BUBBLE }} />
+    </Box>
+    <Typography sx={{ fontSize: 17, fontWeight: 700, color: INK, lineHeight: 1.3 }}>{title}</Typography>
+    <Typography sx={{ fontSize: 14, color: MUTED, lineHeight: 1.55, maxWidth: 300 }}>{body}</Typography>
+    {ctaLabel && (
+      <ButtonBase
+        onClick={onCta}
+        sx={{ mt: 1.5, px: 2.5, minHeight: 44, borderRadius: 999, background: BUBBLE, color: "#fff", fontSize: 14, fontWeight: 600, "&:hover": { background: "#A83F19" } }}
+      >
+        {ctaLabel}
+      </ButtonBase>
+    )}
+    {footnote && <Typography sx={{ mt: 1, fontSize: 12, color: MUTED }}>{footnote}</Typography>}
+  </Box>
+);
+
 // Shared chat body used by both the slide-over pop-up and the /messages page.
 //  - compact: force single-pane (list OR thread) — used inside the narrow drawer.
 //  - initialConvoId: land straight on a thread (toast / deep link).
@@ -41,7 +67,7 @@ const fmtTime = (d) => {
 const ChatPanel = ({ compact = false, initialConvoId = null, onClose }) => {
   const { userDbData } = useSelector((store) => store.global);
 
-  const [fetchChats, { data, isLoading, isError }] = useGetMyHostChatsMutation();
+  const [fetchChats, { data, isLoading, isError, error }] = useGetMyHostChatsMutation();
   const [sendMessage, { isLoading: sending }] = useSendHostChatMessageMutation();
   const [markRead] = useMarkHostChatReadMutation();
 
@@ -51,6 +77,18 @@ const ChatPanel = ({ compact = false, initialConvoId = null, onClose }) => {
   const scrollRef = useRef(null);
   const isNarrow = useMediaQuery("(max-width:900px)");
   const singlePane = compact || isNarrow;
+
+  const router = useRouter();
+  const isAuthed = !!userDbData;
+  // Distinguish genuine failures from an expired/stale session (401/403). The
+  // latter is an auth problem, not a "messages are down" problem.
+  const errStatus = error?.status;
+  const isAuthError = errStatus === 401 || errStatus === 403;
+  // Show skeletons until the first load settles — never flash empty/error while
+  // the request is still pending (or before it has even started).
+  const loadingList = isAuthed && (isLoading || (!data && !isError));
+  const signIn = () => { onClose?.(); openAuth(); };
+  const exploreHosts = () => { onClose?.(); router.push("/hosts"); };
 
   const convos = useMemo(() => (Array.isArray(data?.data) ? data.data : []), [data]);
   // Derived selection: explicit pick → initial → (two-pane only) newest thread.
@@ -117,20 +155,64 @@ const ChatPanel = ({ compact = false, initialConvoId = null, onClose }) => {
             {onClose && <IconButton aria-label="Close messages" onClick={onClose} sx={{ minWidth: 40, minHeight: 40 }}><CloseIcon /></IconButton>}
           </Box>
           <Box sx={{ flex: 1, overflowY: "auto", minHeight: 0 }}>
-            {isLoading && <Box sx={{ py: 4, display: "flex", justifyContent: "center" }}><CircularProgress size={22} /></Box>}
-            {isError && !isLoading && (
-              <Box sx={{ p: 3, textAlign: "center" }}>
-                <Typography sx={{ fontSize: 13, color: MUTED }}>Couldn’t load your messages.</Typography>
-                <ButtonBase onClick={() => fetchChats()} sx={{ mt: 1, fontSize: 13, color: BUBBLE, fontWeight: 600, borderRadius: 1, px: 1, py: 0.5 }}>Retry</ButtonBase>
+            {/* 1 — Guest: never call the authed API; invite sign-in. */}
+            {!isAuthed && (
+              <StatePane
+                title="Connect with your next host."
+                body="Sign in to start conversations with our hosts and keep all your messages in one place."
+                ctaLabel="Sign in to continue"
+                onCta={signIn}
+              />
+            )}
+
+            {/* 2 — Loading: skeleton cards (no empty/error flash). */}
+            {isAuthed && loadingList && (
+              <Box aria-busy="true" aria-label="Loading conversations">
+                {[0, 1, 2, 3].map((i) => (
+                  <Box key={i} sx={{ px: 2, py: 1.5, display: "flex", gap: 1.25, borderBottom: "1px solid #F1EADF" }}>
+                    <Skeleton variant="circular" width={40} height={40} sx={{ flexShrink: 0 }} />
+                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                      <Skeleton variant="text" width="45%" height={18} />
+                      <Skeleton variant="text" width="80%" height={16} />
+                    </Box>
+                  </Box>
+                ))}
               </Box>
             )}
-            {!isLoading && !isError && convos.length === 0 && (
-              <Box sx={{ p: 4, textAlign: "center" }}>
-                <Typography sx={{ fontSize: 14, color: INK, fontWeight: 600 }}>No messages yet</Typography>
-                <Typography sx={{ mt: 0.5, fontSize: 13, color: MUTED }}>Message a host from any experience page to start a conversation.</Typography>
-              </Box>
+
+            {/* 3 — Expired / invalid session: an auth problem, not an outage. */}
+            {isAuthed && !loadingList && isError && isAuthError && (
+              <StatePane
+                title="Your session has expired."
+                body="Please sign in again to see your conversations with hosts."
+                ctaLabel="Sign in to continue"
+                onCta={signIn}
+              />
             )}
-            {convos.map((c) => {
+
+            {/* 4 — Genuine failure: offer retry, never pretend conversations vanished. */}
+            {isAuthed && !loadingList && isError && !isAuthError && (
+              <StatePane
+                title="Messages are temporarily unavailable."
+                body="We couldn’t connect to your conversations right now. Please try again."
+                ctaLabel="Try again"
+                onCta={() => fetchChats()}
+              />
+            )}
+
+            {/* 5 — Logged in, no conversations yet: welcoming empty state. */}
+            {isAuthed && !loadingList && !isError && convos.length === 0 && (
+              <StatePane
+                title="Every journey starts with a hello."
+                body="Connect with our hosts, ask questions and get to know the people behind your next adventure. Your conversations will appear here."
+                ctaLabel="Explore our hosts"
+                onCta={exploreHosts}
+                footnote="No conversations yet."
+              />
+            )}
+
+            {/* 6 — Conversation list. */}
+            {isAuthed && !loadingList && !isError && convos.map((c) => {
               const last = c.chat?.length ? c.chat[c.chat.length - 1] : null;
               const active = String(c._id) === String(selectedId);
               return (
