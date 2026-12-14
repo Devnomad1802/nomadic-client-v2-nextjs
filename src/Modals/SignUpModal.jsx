@@ -178,7 +178,7 @@ export default function SignUpModal({ opens, setOpens }) {
       setOpens(false); navigate("/complete-profile");
     } else {
       setStep("success");
-      setTimeout(() => { setOpens(false); navigate("/"); }, 2000);
+      setTimeout(() => { setOpens(false); navigate("/"); }, 1000);
     }
   };
 
