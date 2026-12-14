@@ -13,6 +13,9 @@ export const openAuth = () => { state = { open: true }; emit(); };
 export const closeAuth = () => { state = { open: false }; emit(); };
 
 const subscribe = (cb) => { subs.add(cb); return () => subs.delete(cb); };
-const getSnapshot = () => state;
+// Return the primitive boolean, NOT the state object: a consumer that does
+// `if (useAuthModal())` must see false when closed. Returning the object made
+// the condition always-truthy and force-opened the sign-in modal on every page.
+const getSnapshot = () => state.open;
 
 export const useAuthModal = () => useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
