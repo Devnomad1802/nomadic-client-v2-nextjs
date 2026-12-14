@@ -19,6 +19,7 @@ const SignUpModal = dynamic(() => import("../../Modals/SignUpModal"), { ssr: fal
 const EnquirNow = dynamic(() => import("../../Modals/EnquirNow"), { ssr: false });
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useSelector } from "react-redux";
+import { useAuthModal, closeAuth } from "../../utils/authModalStore";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import MenuIcon from "@mui/icons-material/Menu";
 import MessagesNavButton from "./MessagesNavButton";
@@ -84,6 +85,10 @@ const isTripInCategory = (t, targetCat) => {
 
 const Navbar = () => {
   const [opens, setOpens] = useState(false);
+  // Let any component (e.g. the chat drawer's "Sign in" CTA) open the existing
+  // sign-in modal via a shared store, without a second auth flow.
+  const authStoreOpen = useAuthModal();
+  useEffect(() => { if (authStoreOpen) setOpens(true); }, [authStoreOpen]);
   const [opene, setOpene] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(null);
@@ -310,7 +315,7 @@ const Navbar = () => {
       }}
     >
       <Container maxWidth="lg">
-        <SignUpModal opens={opens} setOpens={setOpens} toggelModel={() => setOpens(!opens)} />
+        <SignUpModal opens={opens} setOpens={(v) => { setOpens(v); if (!v) closeAuth(); }} toggelModel={() => { const n = !opens; setOpens(n); if (!n) closeAuth(); }} />
         <EnquirNow opene={opene} setOpene={setOpene} toggelModele={() => setOpene(!opene)} />
 
         <Box
