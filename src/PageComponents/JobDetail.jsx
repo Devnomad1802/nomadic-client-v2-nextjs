@@ -17,8 +17,44 @@ const RUST = "#CF4A2C", RUSTD = "#B83F23", INK = "#3C3228", BODY = "#5A5247", SU
 const PAGE = "#FFFDF9", HEADER_BG = "#FBF6EE", L1 = "#F1EADD", L3 = "#D8CFC0";
 const GREEN_BG = "#E4F4EA", GREEN = "#2E7D4F", TYPE_BG = "#F4EEE4", BLUE_BG = "#EAF1F6", BLUE = "#3D6B8A", PEACH = "#FDF3EE";
 const HEAD = "var(--playfair), Georgia, serif";
-const EXPERIENCE = ["Fresher — no prior experience", "Less than 1 year", "1–3 years", "3–5 years", "5+ years"];
+// Exact values — must match the server's EXPERIENCE_OPTIONS (membership-validated).
+const EXPERIENCE = ["Fresher — No prior experience", "Less than 1 year", "1–3 years", "3–5 years", "5+ years"];
 const CONTACT = "hello@nomadictownies.com";
+
+// The global MUI theme sets palette.text.primary = #fff (a dark-era leftover),
+// which renders input text, the selected dropdown value, and menu options WHITE.
+// Against the form's white inputs and the default white menu Paper that makes
+// them invisible. These scoped overrides force readable brand ink everywhere a
+// value or option appears, with visible placeholder / hover / focus / selected
+// / disabled states — without touching the global theme (other pages unchanged).
+const FIELD_SX = {
+  "& .MuiOutlinedInput-root": { borderRadius: "12px", background: "#fff", color: INK },
+  "& .MuiOutlinedInput-input, & .MuiSelect-select": { color: INK, WebkitTextFillColor: INK },
+  "& .MuiInputBase-input::placeholder, & textarea::placeholder": { color: SUB, opacity: 1 },
+  "& .MuiOutlinedInput-notchedOutline": { borderColor: L3 },
+  "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#B9AE9C" },
+  "& .Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: RUST },
+  "& .Mui-error .MuiOutlinedInput-notchedOutline": { borderColor: "#d32f2f" },
+};
+// Dropdown menu surface: white Paper with readable ink options and clear states.
+// MUI v9 styles the Menu's Paper via slotProps.paper (PaperProps is deprecated
+// and leaks to the DOM).
+const MENU_PROPS = {
+  slotProps: {
+    paper: {
+      sx: {
+        background: "#fff",
+        border: `1px solid ${L1}`,
+        boxShadow: "0 8px 28px -12px rgba(34,28,23,0.3)",
+        "& .MuiMenuItem-root": { color: INK, fontSize: 14 },
+        "& .MuiMenuItem-root:hover": { background: HEADER_BG },
+        "& .MuiMenuItem-root.Mui-selected": { background: PEACH },
+        "& .MuiMenuItem-root.Mui-selected:hover": { background: "#F6E4DC" },
+        "& .MuiMenuItem-root.Mui-disabled": { color: SUB, opacity: 1 },
+      },
+    },
+  },
+};
 
 const Ico = ({ s = 17, sw = 1.8, stroke = "currentColor", children }) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
@@ -221,6 +257,10 @@ function ApplyDialog({ job, open, onClose }) {
     if (f.portfolio && !/^https?:\/\//i.test(f.portfolio)) e.portfolio = "Must start with http(s)://";
     if (!resume && !f.linkedin.trim() && !f.portfolio.trim()) e.profile = "Add a CV, a LinkedIn profile, or a portfolio/website";
     if (f.intro.length > 2000) e.intro = "Max 2000 characters";
+    // Relevant experience: required when the role demands it; always must be a
+    // known option when present (mirrors the server). Fresher is a valid choice.
+    if (job.requireExperience && !f.experience) e.experience = "Please select your relevant experience";
+    else if (f.experience && !EXPERIENCE.includes(f.experience)) e.experience = "Select a valid experience option";
     if (!consent) e.consent = "Consent is required";
     (job.screeningQuestions || []).forEach((q) => { if (q.required && !String(answers[q.question] || "").trim()) e[`q:${q.question}`] = "Required"; });
     setErrs(e); return Object.keys(e).length === 0;
@@ -254,9 +294,9 @@ function ApplyDialog({ job, open, onClose }) {
       </Box>
       <TextField fullWidth size="small" placeholder={opts.ph || ""} value={f[name]} onChange={set(name)} error={!!errs[name]} helperText={errs[name] || opts.helper || ""}
         multiline={opts.multiline} minRows={opts.multiline ? 4 : undefined} type={opts.type || "text"} select={opts.select}
-        slotProps={{ ...(opts.select ? { select: { displayEmpty: true } } : {}), ...(opts.maxLength ? { htmlInput: { maxLength: opts.maxLength } } : {}) }}
-        sx={{ "& .MuiOutlinedInput-root": { borderRadius: "12px", background: "#fff" } }}>
-        {opts.select ? [<MenuItem key="_" value="" disabled sx={{ fontSize: 14, color: SUB }}>Select…</MenuItem>, ...opts.options.map((o) => <MenuItem key={o} value={o} sx={{ fontSize: 14 }}>{o}</MenuItem>)] : null}
+        slotProps={{ ...(opts.select ? { select: { displayEmpty: true, MenuProps: MENU_PROPS } } : {}), ...(opts.maxLength ? { htmlInput: { maxLength: opts.maxLength } } : {}) }}
+        sx={FIELD_SX}>
+        {opts.select ? [<MenuItem key="_" value="" disabled sx={{ fontSize: 14, color: SUB }}>Select…</MenuItem>, ...opts.options.map((o) => <MenuItem key={o} value={o} sx={{ fontSize: 14, color: INK }}>{o}</MenuItem>)] : null}
       </TextField>
     </Box>
   );
@@ -292,14 +332,14 @@ function ApplyDialog({ job, open, onClose }) {
             <Grid size={{ xs: 12, sm: 6 }}>{field("email", "Email address", { req: true, type: "email", ph: "you@example.com" })}</Grid>
             <Grid size={{ xs: 12, sm: 6 }}>{field("phone", "Phone number", { ph: "10-digit mobile" })}</Grid>
             <Grid size={{ xs: 12, sm: 6 }}>{field("location", "Current location", { ph: "City, State" })}</Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>{field("experience", "Relevant experience", { select: true, options: EXPERIENCE })}</Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>{field("experience", "Relevant experience", { select: true, options: EXPERIENCE, req: !!job.requireExperience })}</Grid>
             <Grid size={{ xs: 12, sm: 6 }}>{field("linkedin", "LinkedIn profile", { optional: true, ph: "linkedin.com/in/…" })}</Grid>
             <Grid size={12}>{field("portfolio", "Portfolio or website", { optional: true, ph: "https://" })}</Grid>
             <Grid size={12}>{field("intro", "Brief introduction — why this opportunity?", { req: true, multiline: true, maxLength: 2000, ph: "A few lines about you and your interest in this opportunity.", helper: `${f.intro.length} / 2000` })}</Grid>
             {(job.screeningQuestions || []).map((q) => (
               <Grid size={12} key={q.question}>
                 <Box component="label" sx={{ display: "block", textAlign: "left", fontSize: 14, fontWeight: 600, color: INK, mb: 0.75 }}>{q.question}{q.required ? <Box component="span" sx={{ color: "#C0392B" }}> *</Box> : null}</Box>
-                <TextField fullWidth size="small" value={answers[q.question] || ""} onChange={(e) => setAnswers((s) => ({ ...s, [q.question]: e.target.value }))} error={!!errs[`q:${q.question}`]} helperText={errs[`q:${q.question}`] || ""} multiline minRows={2} sx={{ "& .MuiOutlinedInput-root": { borderRadius: "12px", background: "#fff" } }} />
+                <TextField fullWidth size="small" value={answers[q.question] || ""} onChange={(e) => setAnswers((s) => ({ ...s, [q.question]: e.target.value }))} error={!!errs[`q:${q.question}`]} helperText={errs[`q:${q.question}`] || ""} multiline minRows={2} sx={FIELD_SX} />
               </Grid>
             ))}
             <Grid size={12}>
