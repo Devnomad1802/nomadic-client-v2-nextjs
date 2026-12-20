@@ -521,9 +521,9 @@ export function RequestToJoinModal({ open, onClose, trip, batchIndex = null, par
 
 function StepWrap({ heading, sub, children }) {
   return (
-    <div>
-      <h2 style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 22, lineHeight: 1.2, color: INK, margin: "0 0 6px" }}>{heading}</h2>
-      <p style={{ font: `400 13.5px/1.5 ${BODY}`, color: MUTE, margin: "0 0 20px" }}>{sub}</p>
+    <div style={{ textAlign: "left" }}>
+      <h2 style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 22, lineHeight: 1.2, color: INK, margin: "0 0 6px", textAlign: "center", textWrap: "balance" }}>{heading}</h2>
+      <p style={{ font: `400 13.5px/1.5 ${BODY}`, color: MUTE, margin: "0 auto 22px", textAlign: "center", maxWidth: 400 }}>{sub}</p>
       {children}
     </div>
   );
