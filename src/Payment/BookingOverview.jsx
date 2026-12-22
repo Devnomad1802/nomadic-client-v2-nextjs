@@ -14,7 +14,7 @@ import Loading from "../SmallComponents/Loading";
 import Toastify from "../SmallComponents/Tostify";
 import { useSelector } from "react-redux";
 import LoginModal from "../Modals/LoginModal";
-import { fmtDueDate } from "../utils/balanceDue";
+import { fmtDueDate, resolveBalanceDueDays } from "../utils/balanceDue";
 import { ensureRazorpay } from "../utils/razorpay";
 import Footer from "../Component/Footer";
 
@@ -398,28 +398,28 @@ const BookingOverview = () => {
   }, [userDbData]);
 
   // ----------------------- Partial-payment window -------------------------
-  // Book-now-pay-later is available until 15 days before the batch date,
-  // and only when the trip has partial payment enabled (admin toggle;
-  // legacy trips derive from a positive booking price).
+  // Book-now-pay-later is available until the trip's balance-due window (default
+  // 15 days) before the batch date, and only when the trip has partial payment
+  // enabled (admin toggle; legacy trips derive from a positive booking price).
   useEffect(() => {
     const enabled = paymentDetail?.partialPaymentEnabled !== false;
     if (enabled && cardData?.cardDate?.batchDate && firstPay > 0) {
       const cutoff = new Date(cardData.cardDate.batchDate);
-      cutoff.setDate(cutoff.getDate() - 15);
+      cutoff.setDate(cutoff.getDate() - resolveBalanceDueDays(paymentDetail?.balanceDueDays));
       setPartialAvailable(cutoff > new Date());
     } else {
       setPartialAvailable(false);
     }
-  }, [cardData?.cardDate?.batchDate, firstPay, paymentDetail?.partialPaymentEnabled]);
+  }, [cardData?.cardDate?.batchDate, firstPay, paymentDetail?.partialPaymentEnabled, paymentDetail?.balanceDueDays]);
 
   // Keep the selected amount in sync with the recomputed total.
   useEffect(() => {
     if (!partial) setSelectedValue(Total);
   }, [Total, partial]);
 
-  // Balance due = departure − 15 days (shared platform rule), not the
+  // Balance due = departure − trip's balanceDueDays (default 15), not the
   // departure date itself.
-  const balanceBy = fmtDueDate(cardData?.cardDate?.batchDate) || "—";
+  const balanceBy = fmtDueDate(cardData?.cardDate?.batchDate, paymentDetail?.balanceDueDays) || "—";
 
   // Selected amount-card styling helpers (plain style objects)
   const cardStyle = (active) => ({

@@ -125,6 +125,8 @@ const mapTrip = (raw, allReviews) => {
     trending: !!raw.Trending,
     price: inr(raw.price),
     firstBookingPrice: toNum(raw.firstBookingPrice),
+    // Per-trip balance-due window; 0/invalid → default (15) applied downstream.
+    balanceDueDays: toNum(raw.balanceDueDays),
     // Partial enabled: admin flag on (legacy = derive from a positive amount).
     partialEnabled: raw.partialPaymentEnabled !== false && toNum(raw.firstBookingPrice) > 0,
     strikePrice: inr(raw.strikePrice),
@@ -652,7 +654,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                 {cta.isApproval && <div style={{ marginTop: "8px", font: `500 11px/1.4 ${BODY}`, color: "#9A9080", textAlign: "center" }}>Host-approved trip · no payment to request</div>}
                 {trip.partialEnabled && (
                   <p style={{ margin: "10px 0 0", textAlign: "center", font: `600 11.5px/1.4 ${BODY}`, color: "#2E7D4F" }}>
-                    Book now for ₹ {inr(trip.firstBookingPrice)} — balance due 15 days before departure
+                    Book now for ₹ {inr(trip.firstBookingPrice)} — balance due {trip.balanceDueDays > 0 ? trip.balanceDueDays : 15} days before departure
                   </p>
                 )}
                 <p style={{ margin: "10px 0 0", textAlign: "center", font: `400 11.5px/1.4 ${BODY}`, color: "#9A9080" }}>Select a batch date on the next step</p>
