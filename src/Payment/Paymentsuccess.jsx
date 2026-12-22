@@ -62,7 +62,7 @@ const Paymentsuccess = () => {
 
   const start = cd?.cardDate?.batchDate;
   const end = cd?.cardDate?.endSelectDate;
-  const balanceBy = fmtDueDate(start); // departure − 15 days (platform rule)
+  const balanceBy = fmtDueDate(start, pd?.balanceDueDays); // departure − trip's balanceDueDays (default 15)
   const travellers = Number(cd?.numberOfTravelers || data.travellersCount || 1);
   const firstName = (userDbData?.name || "Traveller").split(" ")[0];
   const email = userDbData?.email || "your registered email";

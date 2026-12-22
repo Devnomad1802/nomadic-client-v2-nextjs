@@ -75,7 +75,7 @@ const MyTripsPanel = () => {
             pickDrop: (pd?.pickUp || pd?.dropOff) ? `${pd?.pickUp || "—"} – ${pd?.dropOff || "—"}` : "—",
             travellers: cd?.numberOfTravelers || b.travellersCount || 1,
             dateRange, bookedOn: fmt(b.DateOfBooking, true),
-            payByDate: fmtDueDate(cd?.cardDate?.batchDate), status,
+            payByDate: fmtDueDate(cd?.cardDate?.batchDate, pd?.balanceDueDays), status,
             paid, remaining, gst, discount, itemTotal, items, couponCode: b.couponCode,
           };
         })
