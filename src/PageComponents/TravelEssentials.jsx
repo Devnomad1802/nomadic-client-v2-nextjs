@@ -75,39 +75,98 @@ export default function TravelEssentials({ initialPartners = [] }) {
       {/* ── Hero ── */}
       <section className="te-hero">
         <div className="te-wrap te-hero-inner">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="te-eyebrow">Travel Essentials</span>
-            <h1>
-              Everything you need to <em>book the trip.</em>
-            </h1>
-            <p className="te-hero-sub">
-              The tools we actually use when we plan a trip. Trusted partners for
-              stays, flights, tours, ferries and visas, all in one place.
-            </p>
-          </motion.div>
-
-          {hasData && (
+          <div className="te-hero-text">
             <motion.div
-              className="te-hero-stats"
-              initial="hidden"
-              animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } } }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
             >
-              <Stat n={partners.length} label="Trusted partners" />
-              {categories.slice(0, 4).map((c) => (
-                <Stat key={c.key} n={c.count} label={c.stage} />
-              ))}
+              <span className="te-eyebrow">Travel Essentials</span>
+              <h1>
+                Everything you need to <em>book the trip.</em>
+              </h1>
+              <p className="te-hero-sub">
+                The tools we actually use when we plan a trip. Trusted partners for
+                stays, flights, tours, ferries and visas, all in one place.
+              </p>
             </motion.div>
-          )}
 
-          <div className="te-disclosure-mini">
-            {I.heart({ width: 15, height: 15 })}
-            Only partners we use ourselves.
+            {hasData && (
+              <motion.div
+                className="te-hero-stats"
+                initial="hidden"
+                animate="show"
+                variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } } }}
+              >
+                <Stat n={partners.length} label="Trusted partners" />
+                {categories.slice(0, 4).map((c) => (
+                  <Stat key={c.key} n={c.count} label={c.stage} />
+                ))}
+              </motion.div>
+            )}
+
+            <div className="te-disclosure-mini">
+              {I.heart({ width: 15, height: 15 })}
+              Only partners we use ourselves.
+            </div>
           </div>
+
+          {/* Decorative continuous-line travel sketch: backpack, passport,
+              ticket, map pin + a small group on a trail. Right side on desktop,
+              hidden on phone. Purely decorative. */}
+          <motion.div
+            className="te-hero-art"
+            aria-hidden="true"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
+            <svg viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+              <g
+                stroke="var(--brand-500)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              >
+                {/* Backpack */}
+                <path d="M70 118c0-26 18-44 42-44s42 18 42 44v96c0 9-7 16-16 16H86c-9 0-16-7-16-16v-96Z" />
+                <path d="M94 74c0-14 8-24 18-24s18 10 18 24" />
+                <path d="M70 150h84" />
+                <rect x="92" y="162" width="40" height="34" rx="8" />
+                <path d="M100 150v-8c0-7 5-12 12-12s12 5 12 12v8" />
+                <path d="M78 214c-10 4-16 12-16 24M146 214c10 4 16 12 16 24" />
+              </g>
+              <g
+                stroke="var(--ink-200)"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              >
+                {/* Passport */}
+                <rect x="186" y="60" width="78" height="100" rx="8" transform="rotate(8 186 60)" />
+                <circle cx="232" cy="104" r="15" transform="rotate(8 232 104)" />
+                <path d="M224 130l20 3M222 140l24 3" transform="rotate(8 232 104)" />
+                {/* Ticket */}
+                <path d="M182 196h104c4 0 8 4 8 8v10a8 8 0 0 0 0 16v10c0 4-4 8-8 8H182c-4 0-8-4-8-8v-10a8 8 0 0 0 0-16v-10c0-4 4-8 8-8Z" />
+                <path d="M238 196v52" strokeDasharray="3 7" />
+              </g>
+              {/* Map pin */}
+              <g
+                stroke="var(--brand-500)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              >
+                <path d="M96 272c0-18 14-32 32-32s32 14 32 32c0 24-32 48-32 48s-32-24-32-48Z" />
+                <circle cx="128" cy="270" r="11" />
+                {/* Trail */}
+                <path d="M30 318c40-10 70 6 104 0s70-18 156-6" stroke="var(--ink-300)" strokeDasharray="2 8" />
+              </g>
+            </svg>
+          </motion.div>
         </div>
       </section>
 
