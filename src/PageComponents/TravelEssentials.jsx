@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import Footer from "../Component/Footer";
 import { trackPartnerClick } from "../services/travelEssentialsApi";
@@ -296,11 +296,118 @@ function Chip({ active, onClick, icon, label, count }) {
   );
 }
 
+// Photo carousel for a partner card: main photo + optional swipe/dots, with the
+// logo kept as a small badge overlapping a corner. Lazy-loaded, fixed aspect.
+function PhotoViewport({ photos, name, logoUrl }) {
+  const [idx, setIdx] = useState(0);
+  const startX = useRef(null);
+  const n = photos.length;
+  const go = (i) => setIdx(((i % n) + n) % n);
+
+  const onTouchStart = (e) => { startX.current = e.touches[0]?.clientX ?? null; };
+  const onTouchEnd = (e) => {
+    if (startX.current == null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? startX.current) - startX.current;
+    if (dx > 40) go(idx - 1);
+    else if (dx < -40) go(idx + 1);
+    startX.current = null;
+  };
+
+  return (
+    <div className="te-card-photo" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div className="te-photo-track" style={{ transform: `translateX(-${idx * 100}%)` }}>
+        {photos.map((ph, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={i}
+            src={ph.url}
+            alt={n > 1 ? `${name} — photo ${i + 1} of ${n}` : `${name} product photo`}
+            loading="lazy"
+          />
+        ))}
+      </div>
+
+      {logoUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="te-photo-logo" src={logoUrl} alt={`${name} logo`} loading="lazy" />
+      ) : (
+        <div className="te-photo-logo te-photo-logo--mono" aria-hidden="true">{monogram(name)}</div>
+      )}
+
+      {n > 1 && (
+        <div className="te-photo-dots" role="tablist" aria-label={`${name} photos`}>
+          {photos.map((_, i) => (
+            <button
+              type="button"
+              key={i}
+              className={`te-photo-dot${i === idx ? " is-active" : ""}`}
+              aria-label={`Show photo ${i + 1} of ${n}`}
+              aria-selected={i === idx}
+              onClick={() => go(i)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function PartnerCard({ p, featured }) {
   const meta = metaFor(p.category);
   const accent = p.brandColor && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(p.brandColor) ? p.brandColor : undefined;
   const ctaLabel = p.ctaLabel || `${meta.cta} on ${p.name}`;
   const highlights = Array.isArray(p.highlights) ? p.highlights.filter(Boolean).slice(0, 4) : [];
+  const photos = Array.isArray(p.photos) ? p.photos.filter((x) => x && x.url) : [];
+  const hasPhotos = photos.length > 0;
+
+  // When there's a photo the logo moves onto it as a corner badge, so the head
+  // shows only the category pill. Without a photo the markup is unchanged.
+  const head = (
+    <div className="te-card-head">
+      {!hasPhotos && (p.logoUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="te-card-logo" src={p.logoUrl} alt={`${p.name} logo`} loading="lazy" />
+      ) : (
+        <div className="te-monogram" aria-hidden="true">{monogram(p.name)}</div>
+      ))}
+      <span className="te-cat-pill">{meta.icon({})} {meta.label}</span>
+    </div>
+  );
+
+  const body = (
+    <div className="te-card-body">
+      <h3 className="te-name">{p.name}</h3>
+      {p.tagline && <p className="te-tagline">{p.tagline}</p>}
+      {p.description && <p className="te-desc">{p.description}</p>}
+
+      {highlights.length > 0 && (
+        <div className="te-highlights">
+          {highlights.map((h, i) => (
+            <span className="te-hl" key={i}>{I.check({})} {h}</span>
+          ))}
+        </div>
+      )}
+
+      {(p.coverage || p.discountNote) && (
+        <div className="te-meta-line">
+          {p.coverage && <span>{I.pin({})} {p.coverage}</span>}
+          {p.discountNote && <span className="te-discount">{p.discountNote}</span>}
+        </div>
+      )}
+
+      <div className="te-card-foot">
+        <a
+          className="te-cta"
+          href={p.affiliateUrl}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          onClick={() => trackPartnerClick(p._id)}
+        >
+          {ctaLabel} {I.arrow({})}
+        </a>
+      </div>
+    </div>
+  );
 
   return (
     <motion.article
@@ -310,53 +417,25 @@ function PartnerCard({ p, featured }) {
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.3 }}
       whileHover={{ y: -4 }}
-      className={`te-card${featured ? " is-featured" : ""}`}
+      className={`te-card${featured ? " is-featured" : ""}${hasPhotos ? " has-photo" : ""}`}
       style={accent ? { "--te-accent": accent } : undefined}
     >
       {p.badge && <span className="te-badge">{p.badge}</span>}
 
-      <div className="te-card-head">
-        {p.logoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="te-card-logo" src={p.logoUrl} alt={`${p.name} logo`} loading="lazy" />
-        ) : (
-          <div className="te-monogram" aria-hidden="true">{monogram(p.name)}</div>
-        )}
-        <span className="te-cat-pill">{meta.icon({})} {meta.label}</span>
-      </div>
-
-      <div className="te-card-body">
-        <h3 className="te-name">{p.name}</h3>
-        {p.tagline && <p className="te-tagline">{p.tagline}</p>}
-        {p.description && <p className="te-desc">{p.description}</p>}
-
-        {highlights.length > 0 && (
-          <div className="te-highlights">
-            {highlights.map((h, i) => (
-              <span className="te-hl" key={i}>{I.check({})} {h}</span>
-            ))}
+      {hasPhotos ? (
+        <>
+          <PhotoViewport photos={photos} name={p.name} logoUrl={p.logoUrl} />
+          <div className="te-card-content">
+            {head}
+            {body}
           </div>
-        )}
-
-        {(p.coverage || p.discountNote) && (
-          <div className="te-meta-line">
-            {p.coverage && <span>{I.pin({})} {p.coverage}</span>}
-            {p.discountNote && <span className="te-discount">{p.discountNote}</span>}
-          </div>
-        )}
-
-        <div className="te-card-foot">
-          <a
-            className="te-cta"
-            href={p.affiliateUrl}
-            target="_blank"
-            rel="sponsored noopener noreferrer"
-            onClick={() => trackPartnerClick(p._id)}
-          >
-            {ctaLabel} {I.arrow({})}
-          </a>
-        </div>
-      </div>
+        </>
+      ) : (
+        <>
+          {head}
+          {body}
+        </>
+      )}
     </motion.article>
   );
 }

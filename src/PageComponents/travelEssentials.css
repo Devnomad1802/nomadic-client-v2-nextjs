@@ -271,6 +271,101 @@
   .te-card.is-featured { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 }
 
+/* ── Product photos (only on cards that have them) ──────────────────────── */
+/* Full-bleed photo: drop the card's padding and give it to the content box. */
+.te-card.has-photo { padding: 0; }
+.te-card.has-photo .te-card-content { padding: var(--space-5); }
+.te-card.has-photo::before { z-index: 3; } /* keep the accent ribbon over the photo */
+
+.te-card-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-soft);
+  flex: 0 0 auto;
+}
+.te-photo-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+.te-photo-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.te-photo-logo {
+  position: absolute;
+  top: 10px; left: 10px;
+  z-index: 2;
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 5px;
+  box-shadow: var(--elevation-1);
+}
+.te-photo-logo--mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: var(--playfair);
+  font-weight: 700;
+  font-size: 20px;
+  color: #fff;
+  background: var(--te-accent);
+}
+.te-photo-dots {
+  position: absolute;
+  bottom: 10px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.28);
+}
+.te-photo-dot {
+  width: 7px; height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+.te-photo-dot.is-active {
+  width: 18px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* Featured with a photo: photo on one side (desktop), stacked on phone. */
+.te-card.is-featured.has-photo { padding: 0; align-items: stretch; }
+.te-card.is-featured.has-photo .te-card-photo {
+  flex: 0 0 42%;
+  aspect-ratio: auto; /* fill the card's height instead */
+}
+.te-card.is-featured.has-photo .te-card-content {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .te-card.is-featured.has-photo { flex-direction: column; }
+  .te-card.is-featured.has-photo .te-card-photo { flex: none; width: 100%; aspect-ratio: 16 / 10; }
+  .te-card.is-featured.has-photo .te-card-content { justify-content: flex-start; }
+}
+
 .te-card-head {
   display: flex;
   align-items: flex-start;
