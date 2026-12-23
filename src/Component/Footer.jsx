@@ -19,6 +19,7 @@ const footerLinks = [
   { name: "About Us", link: "/about-us" },
   { name: "Careers", link: "/careers" },
   { name: "Blog", link: "/blog" },
+  { name: "Travel Essentials", link: "/travel-essentials" },
   { name: "Contact Us", link: "/contact-us" },
   { name: "Terms & Conditions", link: "/terms-and-conditions" },
   { name: "Cancellation & Refund", link: "/cancellation-and-refund" },
