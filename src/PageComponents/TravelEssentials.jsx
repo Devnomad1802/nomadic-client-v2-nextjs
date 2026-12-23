@@ -85,9 +85,8 @@ export default function TravelEssentials({ initialPartners = [] }) {
               Everything you need to <em>book the trip.</em>
             </h1>
             <p className="te-hero-sub">
-              The tools we actually reach for when we plan — hand-picked, well-reviewed
-              partners for stays, flights, tours, ferries and visas. One page, sorted by
-              where you are in the journey.
+              The tools we actually use when we plan a trip. Trusted partners for
+              stays, flights, tours, ferries and visas, all in one place.
             </p>
           </motion.div>
 
@@ -107,7 +106,7 @@ export default function TravelEssentials({ initialPartners = [] }) {
 
           <div className="te-disclosure-mini">
             {I.heart({ width: 15, height: 15 })}
-            Only legit, well-reviewed companies — the same ones we use.
+            Only partners we use ourselves.
           </div>
         </div>
       </section>
@@ -147,10 +146,10 @@ export default function TravelEssentials({ initialPartners = [] }) {
           {!hasData ? (
             <div className="te-empty">
               {I.compass({})}
-              <h3>We&apos;re curating our kit</h3>
+              <h3>Our travel partners are coming soon</h3>
               <p>
-                Our hand-picked travel partners are on their way. Check back soon for the
-                tools we trust to book stays, flights, tours and more.
+                The partners we trust to book stays, flights, tours and more will
+                appear here shortly. Check back soon.
               </p>
             </div>
           ) : (
@@ -175,30 +174,29 @@ export default function TravelEssentials({ initialPartners = [] }) {
       <section className="te-trust">
         <div className="te-wrap te-trust-inner">
           <div className="te-trust-col">
-            <h4>{I.check({})} Hand-picked, not paid placements</h4>
+            <h4>{I.check({})} Hand-picked, never pay-to-list</h4>
             <p>
               Every partner here is a legitimate, well-reviewed company we&apos;d happily
-              use ourselves. We only list services you book online — never anything you
-              have to buy in a store.
+              use ourselves.
             </p>
           </div>
           <div className="te-trust-col">
             <h4>{I.lock({})} You book directly, securely</h4>
             <p>
               Links take you straight to the partner&apos;s own secure checkout. Nomadic
-              Townies never sees your payment details — you&apos;re booking with them, not us.
+              Townies never sees your payment details. You&apos;re booking with them, not us.
             </p>
           </div>
           <div className="te-trust-col">
             <h4>{I.globe({})} Chosen for real journeys</h4>
             <p>
-              Sorted by where you are in the trip — somewhere to sleep, a way to get there,
-              things to do, and the paperwork — so you can plan the whole thing in one place.
+              Sorted by where you are in the trip: somewhere to sleep, a way to get there,
+              things to do, and the paperwork. Plan the whole thing in one place.
             </p>
           </div>
           <p className="te-trust-note">
             <b>Affiliate disclosure.</b> Some links on this page are affiliate links. If you
-            book through them, we may earn a small commission — at no extra cost to you. It
+            book through them, we may earn a small commission, at no extra cost to you. It
             never changes the price you pay, and we only recommend partners we genuinely rate.
           </p>
         </div>

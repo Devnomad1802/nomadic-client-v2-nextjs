@@ -50,7 +50,9 @@
 .te-hero-inner {
   position: relative;
   z-index: 1;
-  padding: clamp(56px, 9vw, 110px) 0 clamp(48px, 7vw, 84px);
+  /* padding-block only — keep .te-wrap's side gutter (a `padding: x 0`
+     shorthand would zero the sides and push content to the edge on phones). */
+  padding-block: clamp(56px, 9vw, 110px) clamp(48px, 7vw, 84px);
   /* One centred axis for all hero content (eyebrow, heading, paragraph, stats, badge line). */
   display: flex;
   flex-direction: column;
@@ -79,7 +81,9 @@
   font-weight: 700;
   font-size: clamp(34px, 6vw, 62px);
   line-height: 1.05;
-  margin: 0 0 var(--space-4);
+  /* margin auto centres the capped-width heading box on the same axis as the
+     eyebrow/paragraph (text-align centre alone leaves the box itself left). */
+  margin: 0 auto var(--space-4);
   text-wrap: balance;
   max-width: 16ch;
 }
@@ -92,7 +96,7 @@
   line-height: 1.6;
   color: var(--ink-200);
   max-width: 56ch;
-  margin: 0 0 var(--space-6);
+  margin: 0 auto var(--space-6);
 }
 .te-hero-stats {
   display: flex;
@@ -123,7 +127,7 @@
   margin-top: 6px;
 }
 .te-disclosure-mini {
-  margin-top: var(--space-5);
+  margin-top: var(--space-3);
   font-size: 13px;
   color: var(--ink-300);
   display: inline-flex;
@@ -209,6 +213,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  /* The app sets body{text-align:center} globally; cards must read left. */
+  text-align: left;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
@@ -387,13 +393,13 @@
 
 /* ── Empty state ────────────────────────────────────────────────────── */
 .te-empty {
-  text-align: center;
-  padding: clamp(28px, 5vw, 52px) var(--space-4);
+  text-align: left;
+  padding: clamp(28px, 5vw, 52px) 0;
   color: var(--ink-600);
 }
 .te-empty svg { width: 54px; height: 54px; color: var(--ink-300); margin-bottom: var(--space-4); }
 .te-empty h3 { font-family: var(--playfair); font-size: 24px; color: var(--ink-800); margin: 0 0 8px; }
-.te-empty p { font-size: 15px; max-width: 42ch; margin: 0 auto; }
+.te-empty p { font-size: 15px; max-width: 48ch; margin: 0; }
 
 /* ── Trust / disclosure strip ───────────────────────────────────────── */
 .te-trust {
@@ -401,7 +407,9 @@
   border-top: 1px solid var(--line);
 }
 .te-trust-inner {
-  padding: clamp(40px, 6vw, 72px) 0;
+  /* padding-block only — keep .te-wrap's side gutter so the disclosure text
+     doesn't touch the edge on phones. */
+  padding-block: clamp(40px, 6vw, 72px);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-6);
@@ -410,7 +418,7 @@
   .te-trust-inner { grid-template-columns: 1fr; gap: var(--space-5); }
 }
 .te-trust-col {
-  text-align: center;
+  text-align: left;
 }
 .te-trust-col h4 {
   font-family: var(--playfair);
@@ -419,7 +427,7 @@
   margin: 0 0 10px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
 }
 .te-trust-col h4 svg {
@@ -430,15 +438,15 @@
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--ink-700);
-  margin: 0 auto;
-  max-width: 34ch;
+  margin: 0;
+  max-width: 42ch;
 }
 .te-trust-note {
   grid-column: 1 / -1;
   text-align: left;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--ink-600);
+  color: var(--ink-700);
   border-top: 1px dashed var(--line);
   padding-top: var(--space-5);
 }
