@@ -51,6 +51,11 @@
   position: relative;
   z-index: 1;
   padding: clamp(56px, 9vw, 110px) 0 clamp(48px, 7vw, 84px);
+  /* One centred axis for all hero content (eyebrow, heading, paragraph, stats, badge line). */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 .te-eyebrow {
   display: inline-flex;
@@ -92,6 +97,7 @@
 .te-hero-stats {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
 }
 .te-stat {
@@ -382,7 +388,7 @@
 /* ── Empty state ────────────────────────────────────────────────────── */
 .te-empty {
   text-align: center;
-  padding: clamp(48px, 9vw, 96px) var(--space-4);
+  padding: clamp(28px, 5vw, 52px) var(--space-4);
   color: var(--ink-600);
 }
 .te-empty svg { width: 54px; height: 54px; color: var(--ink-300); margin-bottom: var(--space-4); }
@@ -397,8 +403,14 @@
 .te-trust-inner {
   padding: clamp(40px, 6vw, 72px) 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-6);
+}
+@media (max-width: 760px) {
+  .te-trust-inner { grid-template-columns: 1fr; gap: var(--space-5); }
+}
+.te-trust-col {
+  text-align: center;
 }
 .te-trust-col h4 {
   font-family: var(--playfair);
@@ -406,21 +418,24 @@
   color: var(--ink-900);
   margin: 0 0 10px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 10px;
 }
 .te-trust-col h4 svg {
-  width: 22px; height: 22px; color: var(--brand-600);
+  width: 26px; height: 26px; color: var(--brand-600);
   flex: 0 0 auto;
 }
 .te-trust-col p {
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--ink-700);
-  margin: 0;
+  margin: 0 auto;
+  max-width: 34ch;
 }
 .te-trust-note {
   grid-column: 1 / -1;
+  text-align: left;
   font-size: 13px;
   line-height: 1.6;
   color: var(--ink-600);
