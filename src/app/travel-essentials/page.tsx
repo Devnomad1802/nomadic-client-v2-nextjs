@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const res = await getTravelPartners().catch(() => null);
-  const partners = (res?.data as unknown[]) || [];
+  const partners = res?.data || [];
 
   return <TravelEssentials initialPartners={partners} />;
 }
