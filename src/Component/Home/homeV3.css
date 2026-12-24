@@ -178,6 +178,43 @@
   width: 100%
 }
 
+/* Banner with its own link: the whole picture opens it, while the hero's
+   own buttons keep working. */
+.ntv3 .hero-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer
+}
+
+.ntv3 .hero.has-link .hero-content {
+  pointer-events: none
+}
+
+.ntv3 .hero.has-link .hero-content a,
+.ntv3 .hero.has-link .hero-content button {
+  pointer-events: auto
+}
+
+.ntv3 .hero-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  font: 600 13px/1 var(--inter);
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .35);
+  backdrop-filter: blur(6px)
+}
+
+.ntv3 .hero-banner-cta:hover {
+  background: rgba(255, 255, 255, .24)
+}
+
 .ntv3 .hero-badge {
   display: inline-flex;
   align-items: center;
