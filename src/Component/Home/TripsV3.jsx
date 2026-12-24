@@ -111,6 +111,7 @@ const TripsV3 = ({ initialTrips = [], initialCategories = [] }) => {
         ) : trips.length === 0 ? (
           <p className="section-sub">No upcoming trips in this category right now. Check back soon.</p>
         ) : (
+          <>
           <div className="trips-grid">
             {trips.map((trip) => {
               const date = dateLabel(trip);
@@ -146,7 +147,7 @@ const TripsV3 = ({ initialTrips = [], initialCategories = [] }) => {
                     </div>
                     <div className="tc-foot">
                       <div className="tc-price">
-                        <b>₹{Number(trip.price || 0).toLocaleString("en-IN")}</b>
+                        <b>₹{Number(trip.price || 0).toLocaleString("en-IN")}*</b>
                         {SHOW_DISCOUNT && trip.strikePrice ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}
                         <em>/ person</em>
                       </div>
@@ -157,6 +158,8 @@ const TripsV3 = ({ initialTrips = [], initialCategories = [] }) => {
               );
             })}
           </div>
+          <p className="price-note">*Starting price per person</p>
+          </>
         )}
       </div>
     </section>
