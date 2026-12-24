@@ -147,7 +147,7 @@ const TripsV3 = ({ initialTrips = [], initialCategories = [] }) => {
                     </div>
                     <div className="tc-foot">
                       <div className="tc-price">
-                        <b>₹{Number(trip.price || 0).toLocaleString("en-IN")}*</b>
+                        <b>₹{Number(trip.price || 0).toLocaleString("en-IN")}<sup className="price-star">*</sup></b>
                         {SHOW_DISCOUNT && Number(trip.strikePrice) > Number(trip.price) ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}
                         <em>/ person</em>
                       </div>
@@ -158,7 +158,7 @@ const TripsV3 = ({ initialTrips = [], initialCategories = [] }) => {
               );
             })}
           </div>
-          <p className="price-note">*Starting price per person</p>
+          <p className="price-note"><sup className="price-star">*</sup>Starting price per person</p>
           </>
         )}
       </div>

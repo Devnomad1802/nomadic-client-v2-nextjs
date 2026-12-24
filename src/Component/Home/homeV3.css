@@ -824,6 +824,18 @@
   margin-left: 5px
 }
 
+.ntv3 .price-star {
+  font-size: .6em;
+  font-weight: 700;
+  line-height: 0;
+  vertical-align: .6em;
+  margin-left: 1px
+}
+
+.ntv3 .price-note .price-star {
+  margin: 0 2px 0 0
+}
+
 .ntv3 .price-note {
   margin: 14px 0 0;
   font-size: 12px;
