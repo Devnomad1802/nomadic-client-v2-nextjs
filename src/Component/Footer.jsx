@@ -13,6 +13,7 @@ import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import FacebookRoundedIcon from "@mui/icons-material/FacebookRounded";
+import FestiveFooterStrip from "./Festive/FestiveFooterStrip";
 
 const footerLinks = [
   { name: "All Experiences", link: "/experiences" },
@@ -28,6 +29,7 @@ const footerLinks = [
 const Footer = () => {
   return (
     <Box sx={{ background: "#1A1A1A" }}>
+      <FestiveFooterStrip />
       <Container maxWidth="md" sx={{ py: { xs: 5, md: 6 } }}>
         <Box
           sx={{

@@ -103,6 +103,11 @@ export async function getCategories() {
   return fetchServer("/getAllCategories", {}, 3600); // Cache categories for 1 hour
 }
 
+export async function getFestiveTheme(): Promise<string> {
+  const data = await fetchServer("/festive-theme", {}, 60);
+  return typeof data?.activeTheme === "string" ? data.activeTheme : "off";
+}
+
 export async function getTripsByCategory(categoryName: string) {
   return fetchServer(
     "/GetTripsByCagtegory",
