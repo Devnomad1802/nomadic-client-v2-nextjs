@@ -286,7 +286,7 @@ const Banner = () => {
                     {/* Pricing Section - Bottom Left */}
                     <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 1, sm: 1.5, md: 2 }, width: "100%" }}>
                       <Box sx={{ display: "flex", flexDirection: "column", width: "100%" }}>
-                        {item?.strikePrice && (
+                        {Number(item?.strikePrice) > Number(item?.price) && (
                           <Typography
                             sx={{
                               color: "#fff",

@@ -304,8 +304,8 @@ const CategorieDetails = ({ initialTrips, initialCategories, initialAllTrips, in
                         </div>
                         <div className="tc-foot">
                           <div className="tc-price">
-                            <b>₹{Number(trip.price || 0).toLocaleString("en-IN")}</b>
-                            {trip.strikePrice ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}
+                            <b>₹{Number(trip.price || 0).toLocaleString("en-IN")}<sup className="price-star">*</sup></b>
+                            {Number(trip.strikePrice) > Number(trip.price) ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}
                             <em>/ person</em>
                           </div>
                           <span className="btn btn-outline btn-sm">View</span>
@@ -315,6 +315,7 @@ const CategorieDetails = ({ initialTrips, initialCategories, initialAllTrips, in
                   );
                 })}
               </div>
+              <p className="price-note"><sup className="price-star">*</sup>Starting price per person</p>
             </div>
           </>
         ) : (

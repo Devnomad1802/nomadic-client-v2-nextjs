@@ -118,7 +118,7 @@ const CategoriesV3 = ({ sectionTitle, sectionSubtitle, showViewAll = true, carou
           {!empty && from > 0 && (
             <span className="cat-price-tag">
               <span className="cat-price-from">From</span>
-              <span className="cat-price-val">₹{from.toLocaleString("en-IN")}</span>
+              <span className="cat-price-val">₹{from.toLocaleString("en-IN")}<sup className="price-star">*</sup></span>
             </span>
           )}
           {item?.Banner_Image ? (
@@ -174,6 +174,7 @@ const CategoriesV3 = ({ sectionTitle, sectionSubtitle, showViewAll = true, carou
             {cats.map((item, i) => renderCard(item, i, 0))}
           </div>
         )}
+        {!isLoading && cats.length > 0 && <p className="price-note"><sup className="price-star">*</sup>Starting price per person</p>}
       </div>
     </section>
   );

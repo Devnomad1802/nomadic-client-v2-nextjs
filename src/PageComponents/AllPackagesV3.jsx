@@ -241,6 +241,7 @@ const AllPackagesV3 = ({ allpkgbg }) => {
               )}
             </div>
           ) : (
+            <>
             <div className="trips-grid">
               {trips.map((trip) => {
                 const date = dateLabel(trip, DATE_OPTS);
@@ -267,7 +268,7 @@ const AllPackagesV3 = ({ allpkgbg }) => {
                         {date && <span className="tc-meta-item"><CalendarTodayIcon sx={{ fontSize: 11 }} />{date}</span>}
                       </div>
                       <div className="tc-foot">
-                        <div className="tc-price"><b>₹{Number(trip.price || 0).toLocaleString("en-IN")}</b>{trip.strikePrice ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}<em>/ person</em></div>
+                        <div className="tc-price"><b>₹{Number(trip.price || 0).toLocaleString("en-IN")}<sup className="price-star">*</sup></b>{Number(trip.strikePrice) > Number(trip.price) ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}<em>/ person</em></div>
                         <span className="btn btn-outline btn-sm">View</span>
                       </div>
                     </div>
@@ -275,6 +276,8 @@ const AllPackagesV3 = ({ allpkgbg }) => {
                 );
               })}
             </div>
+            <p className="price-note"><sup className="price-star">*</sup>Starting price per person</p>
+            </>
           )}
         </div>
       </section>
@@ -302,7 +305,7 @@ const AllPackagesV3 = ({ allpkgbg }) => {
                     <div className="trend-img">
                       {item?.cardImage ? <img src={item.cardImage} alt={item?.title} loading="lazy" onError={(e) => { const p = e.currentTarget.parentElement; if (p) p.style.background = "linear-gradient(135deg,#1a2c5c,#2d4b9f)"; e.currentTarget.style.display = "none"; }} /> : <div style={{ width: "100%", height: "100%", background: "linear-gradient(135deg,#1a2c5c,#2d4b9f)" }} />}
                       <div className="trend-rating"><StarIcon sx={{ fontSize: 12, color: "#f5a623" }} />{avgRating(item).toFixed(1)}</div>
-                      {item?.price ? <div className="trend-price-tag"><span>₹{Number(item.price).toLocaleString("en-IN")} / person</span></div> : null}
+                      {item?.price ? <div className="trend-price-tag"><span>₹{Number(item.price).toLocaleString("en-IN")}<sup className="price-star">*</sup> / person</span></div> : null}
                     </div>
                     <div className="trend-body">
                       <h3 className="trend-title">{item?.title}</h3>

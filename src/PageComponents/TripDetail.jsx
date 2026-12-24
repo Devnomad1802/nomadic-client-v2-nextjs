@@ -34,6 +34,26 @@ const splitList = (s) => {
   if (Array.isArray(s)) return s.filter(Boolean);
   return `${s}`.replace(/<[^>]+>/g, "\n").split(/\r?\n|;/).map((x) => x.trim()).filter(Boolean);
 };
+// Free-text notes (Important information, Terms & notes) -> one block per line:
+// "1. ..." keeps its number, a short line with no closing punctuation is a
+// sub-heading, everything else is a bullet. Text is never changed, only laid out.
+const splitNotes = (s) => {
+  if (!s) return [];
+  return `${s}`
+    .replace(/<\s*(br|\/p|\/li|\/div|\/h[1-6])\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .split(/\r?\n/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const num = line.match(/^(\d{1,2})[.)]\s+(.+)$/);
+      if (num) return { type: "num", n: num[1], text: num[2] };
+      const bullet = line.match(/^[-•*–]\s+(.+)$/);
+      if (bullet) return { type: "item", text: bullet[1] };
+      if (line.length <= 60 && !/[.:;!?,)]$/.test(line)) return { type: "head", text: line };
+      return { type: "item", text: line };
+    });
+};
 const parseArr = (v) => { try { const p = typeof v === "string" ? JSON.parse(v) : v; return Array.isArray(p) ? p : []; } catch { return []; } };
 const parseCats = (c) => (Array.isArray(c) ? c : []).flatMap((x) => { try { const p = JSON.parse(x); return Array.isArray(p) ? p : [x]; } catch { return [x]; } });
 const parseItinerary = (item) => {
@@ -99,8 +119,8 @@ const mapTrip = (raw, allReviews) => {
   const infoGroups = [
     thingsToCarry.length && { title: "Things to carry", kind: "list", items: thingsToCarry, open: true },
     cancellation.length && { title: "Cancellation policy", kind: "list", items: cancellation },
-    raw.importantInfo && { title: "Important information", kind: "text", text: raw.importantInfo },
-    raw.termsNotes && { title: "Terms & notes", kind: "text", text: raw.termsNotes },
+    raw.importantInfo && { title: "Important information", kind: "notes", blocks: splitNotes(raw.importantInfo) },
+    raw.termsNotes && { title: "Terms & notes", kind: "notes", blocks: splitNotes(raw.termsNotes) },
     faqs.length && { title: "Frequently asked", kind: "faq", faqs },
   ].filter(Boolean);
 
@@ -442,7 +462,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
             {/* STICKY TABS */}
             <div style={{ position: "sticky", top: 64, zIndex: 20, background: "var(--surface-soft, #FBF6EE)", paddingTop: "16px", marginTop: "30px" }}>
               <div style={{ display: "flex", gap: "28px", borderBottom: "1px solid #E6DDCF", overflowX: "auto" }}>
-                {TABS.map(([id, label]) => (
+                {TABS.filter(([id]) => id !== "td-reviews" || trip.hasReviews).map(([id, label]) => (
                   <button key={id} type="button" className="td-tab" onClick={goTo(id, label)} style={{ padding: "14px 2px", font: `600 14px/1 ${BODY}`, color: active === label ? ACCENT : "#8A8073", borderBottom: `2px solid ${active === label ? ACCENT : "transparent"}`, whiteSpace: "nowrap" }}>{label}</button>
                 ))}
               </div>
@@ -564,7 +584,8 @@ export default function TripDetail({ initialRaw, initialReviews }) {
               </section>
             )}
 
-            {/* REVIEWS */}
+            {/* REVIEWS: hidden entirely until this trip has at least one review */}
+            {trip.hasReviews && (
             <section id="td-reviews" className="td-sec" style={{ marginTop: "40px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
                 <h2 style={{ ...sectionH2, margin: 0 }}>Trip reviews</h2>
@@ -605,6 +626,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                 </>
               )}
             </section>
+            )}
 
             {/* GOOD TO KNOW */}
             {trip.infoGroups.length > 0 && (
@@ -618,6 +640,20 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                         {g.kind === "list" && (
                           <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
                             {g.items.map((it, j) => <li key={j} style={{ display: "flex", alignItems: "flex-start", gap: "10px", font: `400 14.5px/1.6 ${BODY}`, color: "#5A5247" }}><span style={{ flex: "none", width: 6, height: 6, marginTop: 8, borderRadius: "50%", background: ACCENT }} /><span>{typeof it === "string" ? it : it.label}</span></li>)}
+                          </ul>
+                        )}
+                        {g.kind === "notes" && (
+                          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", maxWidth: "70ch" }}>
+                            {g.blocks.map((b, j) => b.type === "head" ? (
+                              <li key={j} style={{ margin: j ? "8px 0 0" : 0, font: `600 14.5px/1.4 ${BODY}`, color: "#221C17" }}>{b.text}</li>
+                            ) : (
+                              <li key={j} style={{ display: "flex", alignItems: "flex-start", gap: "10px", font: `400 14.5px/1.6 ${BODY}`, color: "#5A5247" }}>
+                                {b.type === "num"
+                                  ? <span style={{ flex: "none", minWidth: 18, font: `600 13.5px/1.75 ${BODY}`, color: ACCENT }}>{b.n}.</span>
+                                  : <span style={{ flex: "none", width: 6, height: 6, marginTop: 8, borderRadius: "50%", background: ACCENT }} />}
+                                <span>{b.text}</span>
+                              </li>
+                            ))}
                           </ul>
                         )}
                         {g.kind === "text" && <p style={{ margin: 0, font: `400 14.5px/1.7 ${BODY}`, color: "#5A5247", whiteSpace: "pre-line", maxWidth: "70ch" }}>{g.text}</p>}
@@ -646,10 +682,11 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                   {trip.hasOff && <span style={{ padding: "4px 10px", borderRadius: "99px", background: "#E0EFE4", color: "#2E7D4F", font: `700 10px/1 ${BODY}` }}>✦ {trip.off}% OFF</span>}
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "9px", flexWrap: "wrap", marginBottom: "16px" }}>
-                  <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "32px", letterSpacing: "-.02em", color: "#221C17" }}>₹ {trip.price}</span>
+                  <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "32px", letterSpacing: "-.02em", color: "#221C17" }}>₹ {trip.price}<sup style={{ fontSize: ".6em", fontWeight: 700, lineHeight: 0, verticalAlign: ".6em", marginLeft: "1px" }}>*</sup></span>
                   {trip.hasStrike && <span style={{ font: `600 13px/1 ${BODY}`, color: "#B3ABA3", textDecoration: "line-through" }}>₹ {trip.strikePrice}</span>}
                   <span style={{ font: `500 12px/1 ${BODY}`, color: "#9A9080" }}>/ person</span>
                 </div>
+                <p style={{ margin: "-10px 0 14px", font: `400 11.5px/1.4 ${BODY}`, color: "#726A5E" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</p>
                 <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", padding: "15px", font: `700 15px/1 ${BODY}`, color: "#fff", background: cta.disabled ? "#C9BDB0" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer", boxShadow: cta.disabled ? "none" : "0 8px 20px rgba(205,72,42,.26)" }}>{cta.label} {!cta.disabled && <span style={{ fontSize: "16px" }}>→</span>}</button>
                 {cta.isApproval && <div style={{ marginTop: "8px", font: `500 11px/1.4 ${BODY}`, color: "#9A9080", textAlign: "center" }}>Host-approved trip · no payment to request</div>}
                 {trip.partialEnabled && (
@@ -681,7 +718,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
 
       {/* MOBILE STICKY CTA */}
       <div className="td-mcta" style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, display: "flex", alignItems: "center", gap: "12px", padding: "12px 16px", background: "#FFFFFF", borderTop: "1px solid #E6DDCF" }}>
-        <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "19px", color: "#221C17" }}>₹ {trip.price}</div><div style={{ font: `400 11px/1 ${BODY}`, color: "#9A9080" }}>per person</div></div>
+        <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "19px", color: "#221C17" }}>₹ {trip.price}<sup style={{ fontSize: ".6em", fontWeight: 700, lineHeight: 0, verticalAlign: ".6em", marginLeft: "1px" }}>*</sup></div><div style={{ font: `400 11px/1 ${BODY}`, color: "#726A5E" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</div></div>
         <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ flex: "none", padding: "14px 30px", font: `700 14px/1 ${BODY}`, color: "#fff", background: cta.disabled ? "#C9BDB0" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer" }}>{cta.label}{!cta.disabled && " →"}</button>
       </div>
       {cta.isApproval && (
