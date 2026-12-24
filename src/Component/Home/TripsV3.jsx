@@ -133,7 +133,7 @@ const TripsV3 = ({ initialTrips = [], initialCategories = [] }) => {
                     <div className="tc-host">
                       <div className="tc-avatar">
                         {trip?.host?.brandingLogo
-                          ? <img src={trip.host.brandingLogo} alt={trip?.host?.hostName || "Host"} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "inherit" }} loading="lazy" />
+                          ? <img src={trip.host.brandingLogo} alt={trip?.host?.hostName || "Host"} loading="lazy" />
                           : initial(trip?.host?.hostName)}
                       </div>
                       <span>Hosted by <b style={{ color: "var(--text-dark)" }}>{trip?.host?.hostName || "Nomadic Townies"}</b></span>
