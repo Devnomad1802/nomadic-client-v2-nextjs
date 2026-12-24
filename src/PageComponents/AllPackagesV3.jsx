@@ -268,7 +268,7 @@ const AllPackagesV3 = ({ allpkgbg }) => {
                         {date && <span className="tc-meta-item"><CalendarTodayIcon sx={{ fontSize: 11 }} />{date}</span>}
                       </div>
                       <div className="tc-foot">
-                        <div className="tc-price"><b>₹{Number(trip.price || 0).toLocaleString("en-IN")}*</b>{trip.strikePrice ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}<em>/ person</em></div>
+                        <div className="tc-price"><b>₹{Number(trip.price || 0).toLocaleString("en-IN")}*</b>{Number(trip.strikePrice) > Number(trip.price) ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}<em>/ person</em></div>
                         <span className="btn btn-outline btn-sm">View</span>
                       </div>
                     </div>

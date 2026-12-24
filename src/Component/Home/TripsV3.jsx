@@ -148,7 +148,7 @@ const TripsV3 = ({ initialTrips = [], initialCategories = [] }) => {
                     <div className="tc-foot">
                       <div className="tc-price">
                         <b>₹{Number(trip.price || 0).toLocaleString("en-IN")}*</b>
-                        {SHOW_DISCOUNT && trip.strikePrice ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}
+                        {SHOW_DISCOUNT && Number(trip.strikePrice) > Number(trip.price) ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}
                         <em>/ person</em>
                       </div>
                       <span className="btn btn-outline btn-sm" onClick={(e) => { e.preventDefault(); navigate(`/trips/${trip.seoSlug || trip._id}`); }}>View</span>

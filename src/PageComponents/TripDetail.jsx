@@ -442,7 +442,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
             {/* STICKY TABS */}
             <div style={{ position: "sticky", top: 64, zIndex: 20, background: "var(--surface-soft, #FBF6EE)", paddingTop: "16px", marginTop: "30px" }}>
               <div style={{ display: "flex", gap: "28px", borderBottom: "1px solid #E6DDCF", overflowX: "auto" }}>
-                {TABS.map(([id, label]) => (
+                {TABS.filter(([id]) => id !== "td-reviews" || trip.hasReviews).map(([id, label]) => (
                   <button key={id} type="button" className="td-tab" onClick={goTo(id, label)} style={{ padding: "14px 2px", font: `600 14px/1 ${BODY}`, color: active === label ? ACCENT : "#8A8073", borderBottom: `2px solid ${active === label ? ACCENT : "transparent"}`, whiteSpace: "nowrap" }}>{label}</button>
                 ))}
               </div>
@@ -564,7 +564,8 @@ export default function TripDetail({ initialRaw, initialReviews }) {
               </section>
             )}
 
-            {/* REVIEWS */}
+            {/* REVIEWS: hidden entirely until this trip has at least one review */}
+            {trip.hasReviews && (
             <section id="td-reviews" className="td-sec" style={{ marginTop: "40px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
                 <h2 style={{ ...sectionH2, margin: 0 }}>Trip reviews</h2>
@@ -605,6 +606,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                 </>
               )}
             </section>
+            )}
 
             {/* GOOD TO KNOW */}
             {trip.infoGroups.length > 0 && (

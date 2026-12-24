@@ -267,7 +267,7 @@ const HostCards = ({ hostData }) => {
                     >
                       ₹{trip.price || trip.firstBookingPrice || "N/A"}
                     </Typography>
-                    {trip.strikePrice && (
+                    {Number(trip.strikePrice) > Number(trip.price) && (
                       <Typography
                         sx={{
                           color: "#8A8073",
