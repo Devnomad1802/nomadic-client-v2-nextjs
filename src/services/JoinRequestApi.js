@@ -6,10 +6,10 @@ const JoinRequestApi = api.injectEndpoints({
   endpoints: (builder) => ({
     // Submit a Request to Join an approval-required trip.
     applyToTrip: builder.mutation({
-      query: ({ tripId, batchIndex, partySize, bookingOption, answers }) => ({
+      query: ({ tripId, batchIndex, partySize, bookingOption, contact, answers }) => ({
         url: "/join-requests/apply",
         method: "POST",
-        body: { tripId, batchIndex, partySize, bookingOption, answers },
+        body: { tripId, batchIndex, partySize, bookingOption, contact, answers },
       }),
       invalidatesTags: ["joinRequests"],
     }),
