@@ -34,6 +34,26 @@ const splitList = (s) => {
   if (Array.isArray(s)) return s.filter(Boolean);
   return `${s}`.replace(/<[^>]+>/g, "\n").split(/\r?\n|;/).map((x) => x.trim()).filter(Boolean);
 };
+// Free-text notes (Important information, Terms & notes) -> one block per line:
+// "1. ..." keeps its number, a short line with no closing punctuation is a
+// sub-heading, everything else is a bullet. Text is never changed, only laid out.
+const splitNotes = (s) => {
+  if (!s) return [];
+  return `${s}`
+    .replace(/<\s*(br|\/p|\/li|\/div|\/h[1-6])\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .split(/\r?\n/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const num = line.match(/^(\d{1,2})[.)]\s+(.+)$/);
+      if (num) return { type: "num", n: num[1], text: num[2] };
+      const bullet = line.match(/^[-•*–]\s+(.+)$/);
+      if (bullet) return { type: "item", text: bullet[1] };
+      if (line.length <= 60 && !/[.:;!?,)]$/.test(line)) return { type: "head", text: line };
+      return { type: "item", text: line };
+    });
+};
 const parseArr = (v) => { try { const p = typeof v === "string" ? JSON.parse(v) : v; return Array.isArray(p) ? p : []; } catch { return []; } };
 const parseCats = (c) => (Array.isArray(c) ? c : []).flatMap((x) => { try { const p = JSON.parse(x); return Array.isArray(p) ? p : [x]; } catch { return [x]; } });
 const parseItinerary = (item) => {
@@ -99,8 +119,8 @@ const mapTrip = (raw, allReviews) => {
   const infoGroups = [
     thingsToCarry.length && { title: "Things to carry", kind: "list", items: thingsToCarry, open: true },
     cancellation.length && { title: "Cancellation policy", kind: "list", items: cancellation },
-    raw.importantInfo && { title: "Important information", kind: "text", text: raw.importantInfo },
-    raw.termsNotes && { title: "Terms & notes", kind: "text", text: raw.termsNotes },
+    raw.importantInfo && { title: "Important information", kind: "notes", blocks: splitNotes(raw.importantInfo) },
+    raw.termsNotes && { title: "Terms & notes", kind: "notes", blocks: splitNotes(raw.termsNotes) },
     faqs.length && { title: "Frequently asked", kind: "faq", faqs },
   ].filter(Boolean);
 
@@ -620,6 +640,20 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                         {g.kind === "list" && (
                           <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
                             {g.items.map((it, j) => <li key={j} style={{ display: "flex", alignItems: "flex-start", gap: "10px", font: `400 14.5px/1.6 ${BODY}`, color: "#5A5247" }}><span style={{ flex: "none", width: 6, height: 6, marginTop: 8, borderRadius: "50%", background: ACCENT }} /><span>{typeof it === "string" ? it : it.label}</span></li>)}
+                          </ul>
+                        )}
+                        {g.kind === "notes" && (
+                          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", maxWidth: "70ch" }}>
+                            {g.blocks.map((b, j) => b.type === "head" ? (
+                              <li key={j} style={{ margin: j ? "8px 0 0" : 0, font: `600 14.5px/1.4 ${BODY}`, color: "#221C17" }}>{b.text}</li>
+                            ) : (
+                              <li key={j} style={{ display: "flex", alignItems: "flex-start", gap: "10px", font: `400 14.5px/1.6 ${BODY}`, color: "#5A5247" }}>
+                                {b.type === "num"
+                                  ? <span style={{ flex: "none", minWidth: 18, font: `600 13.5px/1.75 ${BODY}`, color: ACCENT }}>{b.n}.</span>
+                                  : <span style={{ flex: "none", width: 6, height: 6, marginTop: 8, borderRadius: "50%", background: ACCENT }} />}
+                                <span>{b.text}</span>
+                              </li>
+                            ))}
                           </ul>
                         )}
                         {g.kind === "text" && <p style={{ margin: 0, font: `400 14.5px/1.7 ${BODY}`, color: "#5A5247", whiteSpace: "pre-line", maxWidth: "70ch" }}>{g.text}</p>}
