@@ -648,10 +648,11 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                   {trip.hasOff && <span style={{ padding: "4px 10px", borderRadius: "99px", background: "#E0EFE4", color: "#2E7D4F", font: `700 10px/1 ${BODY}` }}>✦ {trip.off}% OFF</span>}
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "9px", flexWrap: "wrap", marginBottom: "16px" }}>
-                  <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "32px", letterSpacing: "-.02em", color: "#221C17" }}>₹ {trip.price}</span>
+                  <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "32px", letterSpacing: "-.02em", color: "#221C17" }}>₹ {trip.price}<sup style={{ fontSize: ".6em", fontWeight: 700, lineHeight: 0, verticalAlign: ".6em", marginLeft: "1px" }}>*</sup></span>
                   {trip.hasStrike && <span style={{ font: `600 13px/1 ${BODY}`, color: "#B3ABA3", textDecoration: "line-through" }}>₹ {trip.strikePrice}</span>}
                   <span style={{ font: `500 12px/1 ${BODY}`, color: "#9A9080" }}>/ person</span>
                 </div>
+                <p style={{ margin: "-10px 0 14px", font: `400 11.5px/1.4 ${BODY}`, color: "#726A5E" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</p>
                 <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", padding: "15px", font: `700 15px/1 ${BODY}`, color: "#fff", background: cta.disabled ? "#C9BDB0" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer", boxShadow: cta.disabled ? "none" : "0 8px 20px rgba(205,72,42,.26)" }}>{cta.label} {!cta.disabled && <span style={{ fontSize: "16px" }}>→</span>}</button>
                 {cta.isApproval && <div style={{ marginTop: "8px", font: `500 11px/1.4 ${BODY}`, color: "#9A9080", textAlign: "center" }}>Host-approved trip · no payment to request</div>}
                 {trip.partialEnabled && (
@@ -683,7 +684,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
 
       {/* MOBILE STICKY CTA */}
       <div className="td-mcta" style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, display: "flex", alignItems: "center", gap: "12px", padding: "12px 16px", background: "#FFFFFF", borderTop: "1px solid #E6DDCF" }}>
-        <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "19px", color: "#221C17" }}>₹ {trip.price}</div><div style={{ font: `400 11px/1 ${BODY}`, color: "#9A9080" }}>per person</div></div>
+        <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "19px", color: "#221C17" }}>₹ {trip.price}<sup style={{ fontSize: ".6em", fontWeight: 700, lineHeight: 0, verticalAlign: ".6em", marginLeft: "1px" }}>*</sup></div><div style={{ font: `400 11px/1 ${BODY}`, color: "#726A5E" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</div></div>
         <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ flex: "none", padding: "14px 30px", font: `700 14px/1 ${BODY}`, color: "#fff", background: cta.disabled ? "#C9BDB0" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer" }}>{cta.label}{!cta.disabled && " →"}</button>
       </div>
       {cta.isApproval && (
