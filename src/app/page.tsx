@@ -53,6 +53,7 @@ export default async function HomePage() {
   return (
     <HomeV3
       homebg={activeBanner.home}
+      homeLinks={activeBanner.homeLinks}
       toggle={activeBanner.toggle}
       homeVideo={activeBanner.homeVideo}
       categorySectionTitle={activeBanner.categorySectionTitle}

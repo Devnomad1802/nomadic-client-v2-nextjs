@@ -61,11 +61,21 @@ const hostPerks = [
   { title: "Book in minutes", text: "Reserve your spot fast — simple, secure checkout." },
 ];
 
-const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySectionSubtitle, initialTrips = [], initialBlogs = [], initialCategories = [] }) => {
+const HomeV3 = ({ homebg, homeLinks = [], homeVideo, toggle, categorySectionTitle, categorySectionSubtitle, initialTrips = [], initialBlogs = [], initialCategories = [] }) => {
   const navigate = useNavigate();
   const [opene, setOpene] = useState(false);
   const toggelModele = () => setOpene(!opene);
   const heroImg = Array.isArray(homebg) ? homebg[0] : homebg;
+  // Optional click-through link per banner image (same order as homebg).
+  // Only site paths ("/trips/...") or https:// links are used.
+  const [slide, setSlide] = useState(0);
+  const safeLink = (v) => {
+    const s = typeof v === "string" ? v.trim() : "";
+    return (s.startsWith("/") && !s.startsWith("//")) || /^https:\/\//i.test(s) ? s : "";
+  };
+  const showingImages = !(toggle && homeVideo) && Array.isArray(homebg) && homebg.length > 0;
+  const heroLink = showingImages ? safeLink(Array.isArray(homeLinks) ? homeLinks[slide] : "") : "";
+  const heroLinkExternal = /^https:\/\//i.test(heroLink) && !/^https:\/\/(www\.)?nomadictownies\.com(\/|$)/i.test(heroLink);
 
   return (
     <div className="ntv3">
@@ -74,7 +84,7 @@ const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySecti
       <EnquirNow opene={opene} setOpene={setOpene} toggelModele={toggelModele} />
 
       {/* ── HERO ── */}
-      <section className="hero">
+      <section className={`hero${heroLink ? " has-link" : ""}`}>
         {toggle && homeVideo ? (
           <video className="hero-media" src={homeVideo} autoPlay muted loop playsInline />
         ) : Array.isArray(homebg) && homebg.length > 0 ? (
@@ -85,6 +95,7 @@ const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySecti
             loop={homebg.length > 1}
             allowTouchMove={false}
             autoplay={{ delay: 4500, disableOnInteraction: false }}
+            onSlideChange={(s) => setSlide(s.realIndex)}
           >
             {homebg.map((img, i) => (
               <SwiperSlide key={i}>
@@ -98,6 +109,14 @@ const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySecti
           <div className="hero-media" style={{ background: "linear-gradient(145deg,#1a1410,#2c2018 40%,#3d2b1a 70%,#1a1208)" }} />
         )}
         <div className="hero-overlay" />
+        {heroLink && (
+          <a
+            className="hero-link"
+            href={heroLink}
+            aria-label="Open this banner's page"
+            {...(heroLinkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          />
+        )}
         <div className="hero-content">
           <div className="wrap">
             <h1 className="hero-h1">The best journeys aren&apos;t places.<br />They&apos;re <em>people</em>.</h1>
@@ -106,6 +125,11 @@ const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySecti
               trip, you find someone worth travelling with. Real hosts, small communities, and
               journeys that change how you see a place.
             </p>
+            {heroLink && (
+              <a className="hero-banner-cta" href={heroLink} {...(heroLinkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                View this trip <ArrowForwardIcon sx={{ fontSize: 15 }} />
+              </a>
+            )}
             <div className="hero-ctas">
               <button className="btn btn-orange btn-xl" onClick={() => navigate("/experiences")}>
                 Explore Experiences <ArrowForwardIcon sx={{ fontSize: 18 }} />
