@@ -10,6 +10,10 @@ import { redirect, notFound } from "next/navigation";
 const FALLBACK_IMAGE =
   "https://nomadic-townies-assets.sgp1.cdn.digitaloceanspaces.com/about-images/aboutbg1.jpg";
 
+// Ensure trip detail routes revalidate within 60s so admin bookingMode updates
+// show promptly without waiting on a stale Full Route Cache entry.
+export const revalidate = 60;
+
 type Props = {
   params: Promise<{ slug: string[] }>;
 };

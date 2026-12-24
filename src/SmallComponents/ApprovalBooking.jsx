@@ -301,6 +301,11 @@ export function RequestToJoinModal({ open, onClose, trip, batchIndex = null, par
         batchIndex: form.batchIndex ?? 0,
         partySize: travellerCount,
         bookingOption,
+        contact: {
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim() ? `${form.countryCode} ${form.phone.trim()}` : "",
+        },
         answers: {
           currentCity: form.currentCity,
           groupType: form.groupType,
