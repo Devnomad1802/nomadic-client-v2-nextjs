@@ -221,8 +221,27 @@ const READINESS = [
  *  Replaces the old single-screen form. Same submit API; preferences
  *  travel inside `answers`. No payment, no seat hold.
  * ───────────────────────────────────────────────────────────────── */
-export function RequestToJoinModal({ open, onClose, trip, batchIndex = null, partySize = 1, bookingOption = "" }) {
+// Answers are kept in this tab if the request has to wait for a fresh sign-in.
+const draftKey = (tripId) => `ntJoinDraft:${tripId}`;
+const readDraft = (tripId) => {
+  try { return JSON.parse(sessionStorage.getItem(draftKey(tripId)) || "null"); } catch { return null; }
+};
+const saveDraft = (tripId, form) => { try { sessionStorage.setItem(draftKey(tripId), JSON.stringify(form)); } catch { /* ignore */ } };
+const clearDraft = (tripId) => { try { sessionStorage.removeItem(draftKey(tripId)); } catch { /* ignore */ } };
+
+// Turn a failed submit into a message the traveller can act on. Some failures
+// (expired sign-in, rate limit, network) come back without a JSON message.
+function submitErrorMessage(e) {
+  if (e?.status === 401) return "Your sign-in has expired. Please sign in again to send your request. Your answers are kept.";
+  if (e?.status === 429) return "Too many tries in a short time. Please wait about 10 minutes, then press Request to Join again. Your answers are kept.";
+  if (e?.status === "FETCH_ERROR") return "We couldn't reach our server. Please check your connection and try again. Your answers are kept.";
+  return e?.data?.message || e?.data?.error?.message ||
+    "Could not submit your request. Please try again — your answers are saved.";
+}
+
+export function RequestToJoinModal({ open, onClose, onRequireLogin, trip, batchIndex = null, partySize = 1, bookingOption = "" }) {
   const tripId = trip?._id || trip?.id;
+  const [needLogin, setNeedLogin] = useState(false);
   const user = useSelector((s) => s.global?.userDbData) || null;
   const [apply, { isLoading }] = useApplyToTripMutation();
 
@@ -245,7 +264,7 @@ export function RequestToJoinModal({ open, onClose, trip, batchIndex = null, par
     // One-time seed when the modal opens; guarded by `prev ||` so re-renders
     // never clobber in-progress edits.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setForm((prev) => prev || {
+    setForm((prev) => prev || readDraft(tripId) || {
       name: user?.name || "",
       email: user?.email || "",
       countryCode: "+91",
@@ -267,7 +286,7 @@ export function RequestToJoinModal({ open, onClose, trip, batchIndex = null, par
   // Reset transient UI when fully closed (keeps form only while open).
   useEffect(() => {
     if (open) return;
-    const t = setTimeout(() => { setStep(0); setDone(false); setErr(""); setRef(""); setForm(null); setTouched(false); }, 200);
+    const t = setTimeout(() => { setStep(0); setDone(false); setErr(""); setRef(""); setForm(null); setTouched(false); setNeedLogin(false); }, 200);
     return () => clearTimeout(t);
   }, [open]);
 
@@ -293,7 +312,7 @@ export function RequestToJoinModal({ open, onClose, trip, batchIndex = null, par
 
   const submit = async () => {
     if (isLoading) return; // guard duplicate submit
-    setErr("");
+    setErr(""); setNeedLogin(false);
     const travellerCount = form.groupType === "solo" ? 1 : Math.max(1, Number(form.travellerCount) || 1);
     try {
       const res = await apply({
@@ -319,9 +338,11 @@ export function RequestToJoinModal({ open, onClose, trip, batchIndex = null, par
         },
       }).unwrap();
       setRef(res?.data?.id || res?.id || "");
+      clearDraft(tripId);
       setDone(true);
     } catch (e) {
-      setErr(e?.data?.message || "Could not submit your request. Please try again — your answers are saved.");
+      if (e?.status === 401) { saveDraft(tripId, form); setNeedLogin(true); }
+      setErr(submitErrorMessage(e));
     }
   };
 
@@ -508,6 +529,11 @@ export function RequestToJoinModal({ open, onClose, trip, batchIndex = null, par
               <button type="button" onClick={next}
                 style={{ flex: 1, padding: "12px 20px", borderRadius: 12, border: "none", background: ACCENT, color: "#fff", font: `700 14px ${BODY}`, cursor: "pointer", opacity: stepValid(step) ? 1 : 0.55 }}>
                 Continue
+              </button>
+            ) : needLogin ? (
+              <button type="button" onClick={() => { onClose?.(); onRequireLogin?.(); }}
+                style={{ flex: 1, padding: "12px 20px", borderRadius: 12, border: "none", background: ACCENT, color: "#fff", font: `700 14px ${BODY}`, cursor: "pointer" }}>
+                Sign in again
               </button>
             ) : (
               <button type="button" onClick={submit} disabled={isLoading}

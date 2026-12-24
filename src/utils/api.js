@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { setUserDbData, setAuthenticated } from "../slices/globalSlice";
 export const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001/api";
 export const baseImage = baseUrl.replace("/api", "");
 
@@ -35,8 +36,19 @@ const rawBaseQuery = fetchBaseQuery({
 });
 
 const baseQueryWithCdn = async (args, apiArg, extra) => {
+  const hadToken = typeof window !== "undefined" && !!localStorage.getItem("token");
   const result = await rawBaseQuery(args, apiArg, extra);
   if (result?.data) result.data = cdnifyDeep(result.data);
+  // The sign-in token lasts 7 days, but the saved profile (redux-persist) never
+  // expires, so the header could still show the user as signed in after the
+  // token ran out and every signed-in call failed with a bare 401. When the
+  // server rejects the token, clear the stale session so the site shows the
+  // user as signed out and asks them to sign in again.
+  if (hadToken && result?.error?.status === 401) {
+    localStorage.removeItem("token");
+    apiArg.dispatch(setUserDbData(null));
+    apiArg.dispatch(setAuthenticated(false));
+  }
   return result;
 };
 
