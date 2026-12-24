@@ -17,6 +17,7 @@ import LoginModal from "../Modals/LoginModal";
 import { fmtDueDate, resolveBalanceDueDays } from "../utils/balanceDue";
 import { ensureRazorpay } from "../utils/razorpay";
 import Footer from "../Component/Footer";
+import { trackFunnel, tripParams, FUNNEL_EVENTS } from "../utils/funnelEvents";
 
 // Brand tokens — kept consistent with the rest of the website
 // (terracotta #CF4A2C, Inter body + Playfair display headings).
@@ -363,6 +364,12 @@ const BookingOverview = () => {
       rzp1.on("payment.failed", (resp) => {
         console.error("Payment failed:", resp?.error);
         navigate("/paymentfail", { state: { reason: "failed" } });
+      });
+      trackFunnel(FUNNEL_EVENTS.CHECKOUT_START, {
+        ...tripParams(paymentDetail),
+        payment_type: paymentStatus === "firstPayment" ? "first_payment" : "full",
+        value: Number(so.amount) || undefined,
+        currency: so.currency || "INR",
       });
       rzp1.open();
     } catch (error) {

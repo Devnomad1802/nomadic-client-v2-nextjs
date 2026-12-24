@@ -5,6 +5,7 @@ import { Helmet } from "react-helmet-async";
 import { useState, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Footer from "../Component/Footer";
+import { trackFunnel, tripParams, FUNNEL_EVENTS } from "../utils/funnelEvents";
 
 // Brand tokens — consistent with the rest of the website
 // (terracotta #CF4A2C, Inter body + Playfair display headings).
@@ -244,6 +245,12 @@ const Payment = () => {
 
   const handleProceed = () => {
     if (!canProceed) return;
+    trackFunnel(FUNNEL_EVENTS.BOOKING_START, {
+      ...tripParams(paymentDetail),
+      travellers: totalTravelers,
+      value: Number(finalAmount) || undefined,
+      currency: "INR",
+    });
     navigate("/booking_overview", {
       state: {
         paymentDetail,
@@ -349,7 +356,13 @@ const Payment = () => {
                       type="button"
                       className="bs-row"
                       disabled={soldOut}
-                      onClick={() => !soldOut && setSelectedBatch(b.id)}
+                      onClick={() => {
+                        if (soldOut) return;
+                        if (selectedBatch !== b.id) {
+                          trackFunnel(FUNNEL_EVENTS.BATCH_SELECT, { ...tripParams(paymentDetail), batch_start: b.startDate ? new Date(b.startDate).toISOString().slice(0, 10) : undefined });
+                        }
+                        setSelectedBatch(b.id);
+                      }}
                       style={{ display: "flex", alignItems: "center", gap: "14px", width: "100%", textAlign: "left", padding: "15px 18px", border: sel ? `1.5px solid ${ACCENT}` : "1px solid #E6DDCF", borderRadius: "14px", background: soldOut ? "#F6F2EC" : sel ? "#FDF1EC" : "#FFFFFF", cursor: soldOut ? "not-allowed" : "pointer", opacity: soldOut ? 0.6 : 1 }}
                     >
                       <span style={{ width: 21, height: 21, flex: "none", borderRadius: "50%", border: sel ? `6px solid ${ACCENT}` : "2px solid #CDC4B5", display: "flex", alignItems: "center", justifyContent: "center" }}>
