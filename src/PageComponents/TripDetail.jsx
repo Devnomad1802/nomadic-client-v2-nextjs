@@ -16,6 +16,7 @@ import { useGetUserReviewsByTripIdQuery } from "../services";
 import LoginModal from "../Modals/LoginModal";
 import Footer from "../Component/Footer";
 import { useApprovalCta, RequestToJoinModal } from "../SmallComponents/ApprovalBooking";
+import { trackFunnel, tripParams, FUNNEL_EVENTS } from "../utils/funnelEvents";
 
 // Brand tokens — consistent with the rest of the site.
 const ACCENT = "#CF4A2C";
@@ -281,6 +282,15 @@ export default function TripDetail({ initialRaw, initialReviews }) {
     return () => window.removeEventListener("scroll", onScroll);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trip?.id]);
+
+  // Booking funnel, step 1: one experience_view per trip per page visit.
+  const viewedTripRef = useRef(null);
+  useEffect(() => {
+    const id = raw?._id;
+    if (!id || viewedTripRef.current === String(id)) return;
+    viewedTripRef.current = String(id);
+    trackFunnel(FUNNEL_EVENTS.EXPERIENCE_VIEW, tripParams(raw));
+  }, [raw]);
 
   // Gallery lightbox: keyboard nav + lock body scroll while open.
   useEffect(() => {
