@@ -26,6 +26,7 @@ import MessagesNavButton from "./MessagesNavButton";
 import { openChat } from "../../utils/chatDrawerStore";
 import CloseIcon from "@mui/icons-material/Close";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import FestiveLogoAccent from "../Festive/FestiveLogoAccent";
 import { useGetTripsByCagtegoryMutation } from "../../services/categoriesApis";
 import { useGetAllBlogsQuery } from "../../services/blogApi";
 
@@ -338,8 +339,19 @@ const Navbar = () => {
               gap: { xs: "0px 16px", md: "0px 30px" },
             }}
           >
-            <Box onClick={goHome} sx={{ cursor: "pointer", mt: { xs: 0, md: 1 } }}>
+            <Box
+              onClick={goHome}
+              className="nt-festive-logo-wrap"
+              sx={{
+                cursor: "pointer",
+                mt: { xs: 0, md: 1 },
+                position: "relative",
+                display: "inline-flex",
+                alignItems: "center",
+              }}
+            >
               <img width="160px" height="21px" src={logo} alt="Nomadic Townies - Adventure Travel" />
+              <FestiveLogoAccent />
             </Box>
 
             <Box

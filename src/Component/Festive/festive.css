@@ -13,12 +13,23 @@
   contain: strict;
 }
 
+/* Snowflakes: crisp warm-white core (--surface #FFFDF9) for dark hero photos,
+   paired with a subtle cool grey-blue edge (--info-tint #EAF1F6 / --info #3D6B8A)
+   and faint soft shadow so flakes stay visible on white/light sections. */
 .nt-snow-flake {
   position: absolute;
   top: -12px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, rgba(255, 253, 249, 0.95), rgba(244, 238, 228, 0.55) 70%, rgba(255, 253, 249, 0) 100%);
-  box-shadow: 0 0 6px rgba(255, 253, 249, 0.25);
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 253, 249, 0.96) 0%,
+    rgba(234, 241, 246, 0.9) 55%,
+    rgba(61, 107, 138, 0.28) 100%
+  );
+  box-shadow:
+    0 0 0 0.5px rgba(61, 107, 138, 0.22),
+    0 1px 4px rgba(61, 107, 138, 0.28),
+    0 0 6px rgba(255, 253, 249, 0.35);
   will-change: transform, opacity;
   animation-name: nt-snow-fall;
   animation-timing-function: linear;
@@ -27,7 +38,8 @@
 
 .nt-snow-sparkle {
   position: absolute;
-  color: #E7C873;
+  color: #D8B454;
+  filter: drop-shadow(0 0 2px rgba(200, 148, 30, 0.25));
   opacity: 0;
   line-height: 1;
   user-select: none;
@@ -37,19 +49,44 @@
   animation-iteration-count: infinite;
 }
 
+/* Small static logo accent (e.g. Santa hat) — never shifts header layout */
+.nt-festive-logo-accent {
+  position: absolute;
+  top: -11px;
+  left: -9px;
+  width: 24px;
+  height: 19px;
+  pointer-events: none;
+  transform: rotate(-16deg);
+  transform-origin: 55% 82%;
+  z-index: 2;
+}
+
+.nt-festive-logo-wrap:hover .nt-festive-logo-accent {
+  animation: nt-hat-wiggle 0.55s ease-in-out 1;
+}
+
+@keyframes nt-hat-wiggle {
+  0%   { transform: rotate(-16deg); }
+  25%  { transform: rotate(-23deg); }
+  55%  { transform: rotate(-10deg); }
+  80%  { transform: rotate(-19deg); }
+  100% { transform: rotate(-16deg); }
+}
+
 @keyframes nt-snow-fall {
   0% {
     transform: translate3d(0, -16px, 0);
     opacity: 0;
   }
   10% {
-    opacity: var(--flake-opacity, 0.65);
+    opacity: var(--flake-opacity, 0.72);
   }
   50% {
     transform: translate3d(var(--flake-drift, 18px), 52vh, 0);
   }
   90% {
-    opacity: var(--flake-opacity, 0.65);
+    opacity: var(--flake-opacity, 0.72);
   }
   100% {
     transform: translate3d(calc(var(--flake-drift, 18px) * -0.4), 104vh, 0);
@@ -63,15 +100,15 @@
     transform: scale(0.75) rotate(0deg);
   }
   50% {
-    opacity: var(--sparkle-opacity, 0.55);
-    transform: scale(1.05) rotate(18deg);
+    opacity: var(--sparkle-opacity, 0.5);
+    transform: scale(1.06) rotate(18deg);
   }
 }
 
-/* Lighter layer on mobile: hide secondary flakes & ambient sparkles */
+/* Lighter layer on mobile: fewer flakes and sparkles */
 @media (max-width: 768px) {
   .nt-snow-flake--desktop-only,
-  .nt-snow-sparkle {
+  .nt-snow-sparkle--desktop-only {
     display: none;
   }
 }
@@ -114,5 +151,8 @@
 @media (prefers-reduced-motion: reduce) {
   .nt-festive-overlay {
     display: none !important;
+  }
+  .nt-festive-logo-wrap:hover .nt-festive-logo-accent {
+    animation: none !important;
   }
 }
