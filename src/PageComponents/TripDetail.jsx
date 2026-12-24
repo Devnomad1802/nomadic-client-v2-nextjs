@@ -233,7 +233,11 @@ export default function TripDetail({ initialRaw, initialReviews }) {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { userDbData } = useSelector((s) => s.global);
-  const { data: tripsRes } = useGetTripsQuery(undefined, { skip: !!initialRaw });
+  // Always refresh trips on mount so admin bookingMode changes take effect
+  // immediately instead of staying stuck on the SSR-cached `initialRaw`.
+  const { data: tripsRes } = useGetTripsQuery(undefined, {
+    refetchOnMountOrArgChange: true,
+  });
   const [active, setActive] = useState("Overview");
   const [itineraryOpen, setItineraryOpen] = useState(false);
   const [openL, setOpenL] = useState(false);
@@ -241,9 +245,13 @@ export default function TripDetail({ initialRaw, initialReviews }) {
   const rootRef = useRef(null);
 
   const raw = useMemo(() => {
-    if (initialRaw) return initialRaw;
     const list = Array.isArray(tripsRes?.data) ? tripsRes.data : [];
-    return list.find((t) => t.seoSlug === slug) || list.find((t) => t._id === slug);
+    const targetId = initialRaw?._id;
+    const fresh =
+      (targetId && list.find((t) => String(t._id) === String(targetId))) ||
+      list.find((t) => t.seoSlug === slug) ||
+      list.find((t) => t._id === slug);
+    return fresh || initialRaw || null;
   }, [tripsRes, slug, initialRaw]);
 
   // Reviews for THIS trip only, by stable _id (never the global review list).

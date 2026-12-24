@@ -62,7 +62,7 @@ export async function getBlogs() {
 }
 
 export async function getTrips() {
-  return fetchServer("/GetAllTripsForUser", {}, 180); // Cache trips for 3 minutes
+  return fetchServer("/GetAllTripsForUser", {}, 30); // Cache trips briefly so admin bookingMode updates show within ~1 min
 }
 
 export async function getReviews() {
