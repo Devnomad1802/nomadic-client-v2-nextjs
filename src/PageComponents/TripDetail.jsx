@@ -740,7 +740,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
         <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ flex: "none", padding: "14px 30px", font: `700 14px/1 ${BODY}`, color: "#fff", background: cta.disabled ? "#C9BDB0" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer" }}>{cta.label}{!cta.disabled && " →"}</button>
       </div>
       {cta.isApproval && (
-        <RequestToJoinModal open={cta.modalOpen} onClose={() => cta.setModalOpen(false)} trip={raw} />
+        <RequestToJoinModal open={cta.modalOpen} onClose={() => cta.setModalOpen(false)} onRequireLogin={() => setOpenL(true)} trip={raw} />
       )}
 
       {/* GALLERY LIGHTBOX */}
