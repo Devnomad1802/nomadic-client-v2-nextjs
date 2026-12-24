@@ -17,13 +17,17 @@ import ChatDrawer from "@/Component/Chat/ChatDrawer";
 import ConsentBanner from "@/Component/ConsentBanner";
 import ProfileGate from "@/Component/ProfileGate";
 import Loading from "@/SmallComponents/Loading";
+import FestiveProvider from "@/Component/Festive/FestiveProvider";
+import FestiveOverlay from "@/Component/Festive/FestiveOverlay";
 
 const persistor = persistStore(store);
 
 export default function ClientProviders({
   children,
+  initialFestiveTheme = "off",
 }: {
   children: React.ReactNode;
+  initialFestiveTheme?: string;
 }) {
   const [mounted, setMounted] = React.useState(false);
   const pathname = usePathname();
@@ -38,6 +42,7 @@ export default function ClientProviders({
     // reducedMotion="user" → every framer-motion animation honours the OS
     // "reduce motion" setting app-wide (pairs with the CSS guard in globals.css).
     <MotionConfig reducedMotion="user">
+    <FestiveProvider initialTheme={initialFestiveTheme}>
     <ThemeProvider theme={theme}>
       <CssBaseline />
       {bare ? (
@@ -52,6 +57,7 @@ export default function ClientProviders({
               </Suspense>
             </Box>
           </Box>
+          <FestiveOverlay />
           <ChatNotifier />
           <ChatDrawer />
           <ConsentBanner />
@@ -59,6 +65,7 @@ export default function ClientProviders({
         </Box>
       )}
     </ThemeProvider>
+    </FestiveProvider>
     </MotionConfig>
   );
 

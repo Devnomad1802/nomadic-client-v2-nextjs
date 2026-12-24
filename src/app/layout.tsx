@@ -5,6 +5,7 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Script from "next/script";
 import ClientProviders from "./providers";
 import SeoFooterLinks from "@/Component/SeoFooterLinks";
+import { getFestiveTheme } from "@/utils/serverFetch";
 import "./globals.css";
 
 const inter = Inter({
@@ -84,11 +85,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialFestiveTheme = await getFestiveTheme();
   return (
     <html
       lang="en"
@@ -168,7 +170,7 @@ export default function RootLayout({
         </Script>
 
         <AppRouterCacheProvider>
-          <ClientProviders>
+          <ClientProviders initialFestiveTheme={initialFestiveTheme}>
             {children}
           </ClientProviders>
         </AppRouterCacheProvider>
