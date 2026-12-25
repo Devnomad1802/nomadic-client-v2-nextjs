@@ -113,16 +113,11 @@
   }
 }
 
-/* Subtle footer holiday strip (tuned for light tinted footers) */
+/* Subtle footer holiday strip (adapts via tokens: classic dark footer vs light themes) */
 .nt-festive-strip {
   width: 100%;
-  border-bottom: 1px solid var(--ink-200);
-  background: linear-gradient(
-    90deg,
-    rgba(46, 125, 79, 0.10) 0%,
-    rgba(207, 74, 44, 0.08) 50%,
-    rgba(46, 125, 79, 0.10) 100%
-  );
+  border-bottom: 1px solid var(--festive-strip-border);
+  background: var(--festive-strip-bg);
   padding: 9px 16px;
 }
 
@@ -138,11 +133,11 @@
   font-size: 12.5px;
   line-height: 1.4;
   letter-spacing: 0.02em;
-  color: var(--ink-800);
+  color: var(--festive-strip-color);
 }
 
 .nt-festive-strip-accent {
-  color: var(--brand-600);
+  color: var(--festive-strip-accent);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;

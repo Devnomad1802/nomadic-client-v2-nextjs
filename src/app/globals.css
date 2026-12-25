@@ -49,6 +49,93 @@
   --rating:  #F0A03C;  /* stars only */
   --accent-secondary: var(--brand-600);
 
+  /* Classic production parity tokens (match live nomadictownies.com exactly;
+     charcoal/ivory/navy override these to soft light tints). */
+  --footer-bg: #1A1A1A;
+  --footer-border: transparent;
+  --footer-divider: #3C3228;
+  --footer-link: #A89C8A;
+  --footer-link-hover: #FFFFFF;
+  --footer-contact: #D8CFC0;
+  --footer-contact-hover: #FFFFFF;
+  --footer-text: #A89C8A;
+
+  --siteindex-bg: #211B16;
+  --siteindex-border: #3A312A;
+  --siteindex-heading: #C9BEAE;
+  --siteindex-link: #D8CFC0;
+  --siteindex-hover: #FFFFFF;
+
+  --festive-strip-bg: linear-gradient(90deg, rgba(46, 93, 70, 0.26) 0%, rgba(207, 74, 44, 0.14) 50%, rgba(46, 93, 70, 0.26) 100%);
+  --festive-strip-border: rgba(231, 200, 115, 0.22);
+  --festive-strip-color: #F4EEE4;
+  --festive-strip-accent: #E7C873;
+
+  --about-bg: linear-gradient(135deg, #FDF0EB 0%, #FBDDD0 55%, #F5C4AE 100%);
+  --about-border: transparent;
+
+  --hero-btn-bg: #221C17;
+  --hero-btn-bg-hover: #332A22;
+
+  --hostband-bg: linear-gradient(145deg, #1a1208 0%, #2c2018 60%, #1a0e06 100%);
+  --hostband-border: transparent;
+  --hostband-scrim: linear-gradient(90deg, rgba(20, 15, 8, .96) 42%, rgba(20, 15, 8, .6) 100%);
+  --hostband-eyebrow: #F0B59F;
+  --hostband-heading: #FFFFFF;
+  --hostband-em: #F0B59F;
+  --hostband-text: rgba(255, 255, 255, .75);
+  --hostband-perk-bg: rgba(255, 255, 255, .07);
+  --hostband-perk-border: rgba(255, 255, 255, .12);
+  --hostband-perk-title: #FFFFFF;
+  --hostband-perk-text: rgba(255, 255, 255, .6);
+  --hostband-check: #5FCF9B;
+  --hostband-sec-bg: rgba(0, 0, 0, .6);
+  --hostband-sec-color: #FFFFFF;
+  --hostband-sec-border: rgba(255, 255, 255, .55);
+
+  --ctaband-bg: #CF4A2C;
+  --ctaband-border: transparent;
+  --ctaband-pill-bg: rgba(255, 255, 255, .15);
+  --ctaband-pill-color: rgba(255, 255, 255, .9);
+  --ctaband-pill-border: rgba(255, 255, 255, .25);
+  --ctaband-heading: #FFFFFF;
+  --ctaband-text: rgba(255, 255, 255, .82);
+  --ctaband-pri-bg: #FFFFFF;
+  --ctaband-pri-color: #CF4A2C;
+  --ctaband-sec-bg: rgba(255, 255, 255, .12);
+  --ctaband-sec-color: #FFFFFF;
+  --ctaband-sec-border: rgba(255, 255, 255, .3);
+
+  --tdhost-bg: #221C17;
+  --tdhost-border: transparent;
+  --tdhost-eyebrow: #F0B49C;
+  --tdhost-name: #F8F4ED;
+  --tdhost-stat: #E6DDCF;
+  --tdhost-stat-muted: #9C9388;
+  --tdhost-bio: #C9BFAE;
+  --tdhost-badge-bg: rgba(91, 191, 122, .18);
+  --tdhost-badge-border: rgba(91, 191, 122, .4);
+  --tdhost-badge-color: #A8E6BC;
+  --tdhost-chip-bg: transparent;
+  --tdhost-chip-border: rgba(244, 238, 228, .22);
+  --tdhost-chip-color: #E6DDCF;
+  --tdhost-sec-bg: transparent;
+  --tdhost-sec-color: #F4EEE4;
+  --tdhost-sec-border: rgba(244, 238, 228, .3);
+
+  --become-bg: #1A1612;
+  --become-border: transparent;
+  --become-img-opacity: .42;
+  --become-scrim: linear-gradient(120deg, rgba(26, 22, 18, .92), rgba(205, 72, 42, .55));
+  --become-eyebrow: rgba(255, 255, 255, .8);
+  --become-heading: #FFFFFF;
+  --become-text: rgba(255, 255, 255, .88);
+  --become-pri-bg: #FFFFFF;
+  --become-pri-color: #3C3228;
+  --become-sec-bg: transparent;
+  --become-sec-color: #FFFFFF;
+  --become-sec-border: rgba(255, 255, 255, .4);
+
   /* Swiper controls follow brand orange across every theme */
   --swiper-theme-color: var(--brand-600);
 
@@ -173,6 +260,107 @@ html[data-theme="navy"] {
   --ink-100: #EAEFF4;
   --ink-50:  #F2F5F8;
 }
+
+/* Light calm overrides shared by charcoal, ivory, and navy (classic stays
+   100% identical to today's live nomadictownies.com). */
+html[data-theme="charcoal"],
+html[data-theme="ivory"],
+html[data-theme="navy"] {
+  --footer-bg: var(--surface-deep);
+  --footer-border: var(--ink-200);
+  --footer-divider: var(--ink-200);
+  --footer-link: var(--ink-600);
+  --footer-link-hover: var(--brand-600);
+  --footer-contact: var(--ink-800);
+  --footer-contact-hover: var(--brand-600);
+  --footer-text: var(--ink-600);
+
+  --siteindex-bg: var(--surface-deep);
+  --siteindex-border: var(--ink-200);
+  --siteindex-heading: var(--ink-900);
+  --siteindex-link: var(--ink-600);
+  --siteindex-hover: var(--brand-600);
+
+  --festive-strip-bg: linear-gradient(90deg, rgba(46, 125, 79, 0.10) 0%, rgba(207, 74, 44, 0.08) 50%, rgba(46, 125, 79, 0.10) 100%);
+  --festive-strip-border: var(--ink-200);
+  --festive-strip-color: var(--ink-800);
+  --festive-strip-accent: var(--brand-600);
+
+  --about-bg: var(--surface-soft);
+  --about-border: var(--ink-100);
+
+  --hero-btn-bg: var(--brand-600);
+  --hero-btn-bg-hover: var(--brand-700);
+
+  --hostband-bg: var(--surface-deep);
+  --hostband-border: var(--ink-200);
+  --hostband-scrim: none;
+  --hostband-eyebrow: var(--brand-600);
+  --hostband-heading: var(--ink-900);
+  --hostband-em: var(--brand-600);
+  --hostband-text: var(--ink-700);
+  --hostband-perk-bg: var(--surface-card);
+  --hostband-perk-border: var(--ink-200);
+  --hostband-perk-title: var(--ink-900);
+  --hostband-perk-text: var(--ink-600);
+  --hostband-check: var(--success);
+  --hostband-sec-bg: var(--surface-soft);
+  --hostband-sec-color: var(--brand-600);
+  --hostband-sec-border: var(--brand-600);
+
+  --ctaband-bg: var(--surface-soft);
+  --ctaband-border: var(--ink-200);
+  --ctaband-pill-bg: var(--surface-card);
+  --ctaband-pill-color: var(--ink-700);
+  --ctaband-pill-border: var(--ink-200);
+  --ctaband-heading: var(--ink-900);
+  --ctaband-text: var(--ink-700);
+  --ctaband-pri-bg: var(--brand-600);
+  --ctaband-pri-color: #FFFFFF;
+  --ctaband-sec-bg: var(--surface-soft);
+  --ctaband-sec-color: var(--brand-600);
+  --ctaband-sec-border: var(--brand-600);
+
+  --tdhost-bg: var(--surface-deep);
+  --tdhost-border: var(--ink-200);
+  --tdhost-eyebrow: var(--brand-600);
+  --tdhost-name: var(--ink-900);
+  --tdhost-stat: var(--ink-900);
+  --tdhost-stat-muted: var(--ink-600);
+  --tdhost-bio: var(--ink-700);
+  --tdhost-badge-bg: var(--success-tint);
+  --tdhost-badge-border: var(--success);
+  --tdhost-badge-color: var(--success);
+  --tdhost-chip-bg: var(--surface-card);
+  --tdhost-chip-border: var(--ink-200);
+  --tdhost-chip-color: var(--ink-800);
+  --tdhost-sec-bg: var(--surface-card);
+  --tdhost-sec-color: var(--ink-900);
+  --tdhost-sec-border: var(--ink-200);
+
+  --become-bg: var(--surface-deep);
+  --become-border: var(--ink-200);
+  --become-img-opacity: .14;
+  --become-scrim: linear-gradient(120deg, var(--surface-deep) 35%, transparent 100%);
+  --become-eyebrow: var(--brand-600);
+  --become-heading: var(--ink-900);
+  --become-text: var(--ink-700);
+  --become-pri-bg: var(--brand-600);
+  --become-pri-color: #FFFFFF;
+  --become-sec-bg: var(--surface-card);
+  --become-sec-color: var(--ink-900);
+  --become-sec-border: var(--ink-300);
+}
+
+/* Footer logo swap: white logo on classic's dark footer, dark logo on light themes */
+.nt-footer-logo-light { display: none; }
+.nt-footer-logo-dark { display: block; }
+html[data-theme="charcoal"] .nt-footer-logo-dark,
+html[data-theme="ivory"] .nt-footer-logo-dark,
+html[data-theme="navy"] .nt-footer-logo-dark { display: none; }
+html[data-theme="charcoal"] .nt-footer-logo-light,
+html[data-theme="ivory"] .nt-footer-logo-light,
+html[data-theme="navy"] .nt-footer-logo-light { display: block; }
 
 /* Visible keyboard focus everywhere (a11y) */
 :focus-visible {

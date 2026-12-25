@@ -111,7 +111,7 @@ export default async function SeoFooterLinks() {
           visible hover/focus, responsive columns, reduced-motion aware. All links
           stay in the server-rendered markup (SEO). */}
       <style>{`
-        .nt-siteindex { background:var(--surface-deep); border-top:1px solid var(--ink-200); color:var(--ink-700); }
+        .nt-siteindex { background:var(--siteindex-bg); border-top:1px solid var(--siteindex-border); color:var(--siteindex-link); }
         .nt-siteindex .nt-si-wrap {
           max-width:1280px; margin:0 auto; padding:44px clamp(16px,4vw,48px);
           display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
@@ -120,18 +120,18 @@ export default async function SeoFooterLinks() {
         .nt-siteindex .nt-si-col { min-width:0; }
         .nt-siteindex h2.nt-si-h {
           margin:0 0 14px; font-size:14px; font-weight:600; line-height:1.3;
-          letter-spacing:.05em; text-transform:uppercase; color:var(--ink-900);
+          letter-spacing:.05em; text-transform:uppercase; color:var(--siteindex-heading);
         }
         .nt-siteindex ul.nt-si-list {
           list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;
         }
         .nt-siteindex a.nt-si-link {
-          display:inline-block; font-size:13.5px; line-height:1.45; color:var(--ink-600);
+          display:inline-block; font-size:13.5px; line-height:1.45; color:var(--siteindex-link);
           text-decoration:none; transition:color .15s ease; max-width:34ch;
         }
-        .nt-siteindex a.nt-si-link:hover { color:var(--brand-600); }
+        .nt-siteindex a.nt-si-link:hover { color:var(--siteindex-hover); }
         .nt-siteindex a.nt-si-link:focus-visible {
-          outline:2px solid var(--brand-600); outline-offset:3px; border-radius:2px; color:var(--brand-600);
+          outline:2px solid var(--siteindex-heading); outline-offset:3px; border-radius:2px; color:var(--siteindex-hover);
         }
         @media (prefers-reduced-motion: reduce) { .nt-siteindex a.nt-si-link { transition:none; } }
         @media (max-width:600px) {

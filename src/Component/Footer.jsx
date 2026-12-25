@@ -7,7 +7,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Link } from "react-router-dom";
-import { logo } from "../Images";
+import { logo, logof } from "../Images";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
@@ -29,7 +29,7 @@ const footerLinks = [
 
 const Footer = () => {
   return (
-    <Box sx={{ background: "var(--surface-deep)", borderTop: "1px solid var(--ink-200)" }}>
+    <Box sx={{ background: "var(--footer-bg)", borderTop: "1px solid var(--footer-border)" }}>
       <FestiveFooterStrip />
       <Container maxWidth="md" sx={{ py: { xs: 5, md: 6 } }}>
         <Box
@@ -44,6 +44,13 @@ const Footer = () => {
           {/* Logo */}
           <Box sx={{ width: { xs: "180px", md: "220px" } }}>
             <img
+              className="nt-footer-logo-dark"
+              src={logof}
+              alt="Nomadic Townies"
+              style={{ width: "100%", objectFit: "contain" }}
+            />
+            <img
+              className="nt-footer-logo-light"
               src={logo}
               alt="Nomadic Townies"
               style={{ width: "100%", objectFit: "contain" }}
@@ -65,13 +72,13 @@ const Footer = () => {
                 to={item.link}
                 onClick={() => window.scrollTo(0, 0)}
                 style={{
-                  color: "var(--ink-600)",
+                  color: "var(--footer-link)",
                   textDecoration: "none",
                   fontSize: "13px",
                   fontFamily: "Inter",
                 }}
-                onMouseEnter={(e) => (e.target.style.color = "var(--brand-600)")}
-                onMouseLeave={(e) => (e.target.style.color = "var(--ink-600)")}
+                onMouseEnter={(e) => (e.target.style.color = "var(--footer-link-hover)")}
+                onMouseLeave={(e) => (e.target.style.color = "var(--footer-link)")}
               >
                 {item.name}
               </Link>
@@ -79,13 +86,13 @@ const Footer = () => {
           </Box>
 
           {/* Divider */}
-          <Box sx={{ height: "1px", background: "var(--ink-200)", width: "100%" }} />
+          <Box sx={{ height: "1px", background: "var(--footer-divider)", width: "100%" }} />
 
           {/* GST + Address */}
           <Box>
             <Typography
               sx={{
-                color: "var(--ink-600)",
+                color: "var(--footer-text)",
                 fontSize: "13px",
                 fontFamily: "Inter",
               }}
@@ -110,11 +117,11 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "var(--ink-800)",
+                color: "var(--footer-contact)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
-                "&:hover": { color: "var(--brand-600)" },
+                "&:hover": { color: "var(--footer-contact-hover)" },
               }}
             >
               <EmailOutlinedIcon sx={{ fontSize: 16 }} />
@@ -127,11 +134,11 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "var(--ink-800)",
+                color: "var(--footer-contact)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
-                "&:hover": { color: "var(--brand-600)" },
+                "&:hover": { color: "var(--footer-contact-hover)" },
               }}
             >
               <PhoneOutlinedIcon sx={{ fontSize: 16 }} />
@@ -144,11 +151,11 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "var(--ink-800)",
+                color: "var(--footer-contact)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
-                "&:hover": { color: "var(--brand-600)" },
+                "&:hover": { color: "var(--footer-contact-hover)" },
               }}
             >
               <LanguageOutlinedIcon sx={{ fontSize: 16 }} />
@@ -164,7 +171,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              sx={{ color: "var(--ink-600)", "&:hover": { color: "#E1306C" } }}
+              sx={{ color: "var(--footer-text)", "&:hover": { color: "#E1306C" } }}
               size="small"
             >
               <InstagramIcon fontSize="small" />
@@ -175,7 +182,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              sx={{ color: "var(--ink-600)", "&:hover": { color: "#1877F2" } }}
+              sx={{ color: "var(--footer-text)", "&:hover": { color: "#1877F2" } }}
               size="small"
             >
               <FacebookRoundedIcon fontSize="small" />
@@ -185,7 +192,7 @@ const Footer = () => {
           {/* Copyright */}
           <Typography
             sx={{
-              color: "var(--ink-600)",
+              color: "var(--footer-text)",
               fontSize: "12px",
               fontFamily: "Inter",
             }}

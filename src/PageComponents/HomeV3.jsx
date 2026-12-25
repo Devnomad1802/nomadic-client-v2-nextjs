@@ -332,33 +332,34 @@ const HomeV3 = ({
 
       {/* ── HOST BAND ── */}
       <section className="host-band">
+        <div className="host-band-scrim" />
         <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
           <div className="host-grid">
             <div>
-              <div className="section-label" style={{ color: "var(--brand-600)" }}>
-                <span style={{ width: 22, height: 2, background: "var(--brand-600)", borderRadius: 2, display: "block" }} />
+              <div className="section-label" style={{ color: "var(--hostband-eyebrow)" }}>
+                <span style={{ width: 22, height: 2, background: "var(--hostband-eyebrow)", borderRadius: 2, display: "block" }} />
                 Community-led travel
               </div>
-              <h2 style={{ fontFamily: "var(--playfair)", color: "var(--ink-900)", fontSize: "clamp(26px,3.5vw,46px)", fontWeight: 700, margin: "14px 0 16px", lineHeight: 1.1, letterSpacing: "-.02em" }}>
+              <h2 style={{ fontFamily: "var(--playfair)", color: "var(--hostband-heading)", fontSize: "clamp(26px,3.5vw,46px)", fontWeight: 700, margin: "14px 0 16px", lineHeight: 1.1, letterSpacing: "-.02em" }}>
                 Real trips, real people.<br />
-                <em style={{ color: "var(--brand-600)", fontStyle: "italic" }}>Find your next adventure.</em>
+                <em style={{ color: "var(--hostband-em)", fontStyle: "italic" }}>Find your next adventure.</em>
               </h2>
-              <p style={{ fontSize: 17, color: "var(--ink-700)", lineHeight: 1.65, maxWidth: 500, marginBottom: 32 }}>
+              <p style={{ fontSize: 17, color: "var(--hostband-text)", lineHeight: 1.65, maxWidth: 500, marginBottom: 32 }}>
                 Discover community-led experiences hosted by people who live them.
                 Browse curated trips, join a like-minded crew, and book your spot in minutes.
               </p>
               <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
                 <button className="btn btn-orange btn-lg" onClick={() => navigate("/experiences")}>Explore Trips</button>
-                <button className="btn btn-lg btn-outline" onClick={() => navigate("/hosts")}>Meet Our Hosts</button>
+                <button className="btn btn-lg" style={{ background: "var(--hostband-sec-bg)", color: "var(--hostband-sec-color)", border: "1.5px solid var(--hostband-sec-border)" }} onClick={() => navigate("/hosts")}>Meet Our Hosts</button>
               </div>
             </div>
             <div className="host-perks">
               {hostPerks.map((p, i) => (
                 <div className="host-perk" key={i}>
-                  <CheckCircleIcon sx={{ color: "var(--success)", flexShrink: 0, mt: "2px", fontSize: 22 }} />
+                  <CheckCircleIcon sx={{ color: "var(--hostband-check)", flexShrink: 0, mt: "2px", fontSize: 22 }} />
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: 15, color: "var(--ink-900)", marginBottom: 3 }}>{p.title}</div>
-                    <div style={{ fontSize: 13.5, color: "var(--ink-600)", lineHeight: 1.5 }}>{p.text}</div>
+                    <div style={{ fontWeight: 700, fontSize: 15, color: "var(--hostband-perk-title)", marginBottom: 3 }}>{p.title}</div>
+                    <div style={{ fontSize: 13.5, color: "var(--hostband-perk-text)", lineHeight: 1.5 }}>{p.text}</div>
                   </div>
                 </div>
               ))}
@@ -370,18 +371,18 @@ const HomeV3 = ({
       {/* ── FINAL CTA ── */}
       <section className="cta-band">
         <div className="wrap">
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--surface-card)", color: "var(--ink-700)", fontSize: 13, fontWeight: 600, padding: "7px 16px", borderRadius: 999, border: "1px solid var(--ink-200)", marginBottom: 24 }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--ctaband-pill-bg)", color: "var(--ctaband-pill-color)", fontSize: 13, fontWeight: 600, padding: "7px 16px", borderRadius: 999, border: "1px solid var(--ctaband-pill-border)", marginBottom: 24 }}>
             Join our growing community of travellers
           </span>
-          <h2 style={{ fontFamily: "var(--playfair)", color: "var(--ink-900)", fontSize: "clamp(28px,4vw,54px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-.02em", marginBottom: 16 }}>
+          <h2 style={{ fontFamily: "var(--playfair)", color: "var(--ctaband-heading)", fontSize: "clamp(28px,4vw,54px)", fontWeight: 700, lineHeight: 1.08, letterSpacing: "-.02em", marginBottom: 16 }}>
             Somewhere, a host is waiting to show you their world.
           </h2>
-          <p style={{ fontSize: 17, color: "var(--ink-700)", lineHeight: 1.6, maxWidth: 500, margin: "0 auto 36px" }}>
+          <p style={{ fontSize: 17, color: "var(--ctaband-text)", lineHeight: 1.6, maxWidth: 500, margin: "0 auto 36px" }}>
             Not a package. Not a tour. A person who&apos;ll turn a place into a story you keep. Come find them.
           </p>
           <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
-            <button className="btn btn-orange btn-lg" onClick={() => navigate("/hosts")}>Meet the hosts</button>
-            <button className="btn btn-lg btn-outline" onClick={() => navigate("/experiences")}>Explore experiences</button>
+            <button className="btn btn-lg" style={{ background: "var(--ctaband-pri-bg)", color: "var(--ctaband-pri-color)", fontWeight: 700, boxShadow: "0 6px 20px rgba(0,0,0,.16)" }} onClick={() => navigate("/hosts")}>Meet the hosts</button>
+            <button className="btn btn-lg" style={{ background: "var(--ctaband-sec-bg)", color: "var(--ctaband-sec-color)", border: "1.5px solid var(--ctaband-sec-border)" }} onClick={() => navigate("/experiences")}>Explore experiences</button>
           </div>
         </div>
       </section>
