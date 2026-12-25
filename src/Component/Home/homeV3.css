@@ -212,6 +212,33 @@
   background: rgba(255, 255, 255, .26);
 }
 
+/* Small "Explore →" pill for photo-only banners that have a link set in admin.
+   Bottom-left keeps it clear of Nomi (bottom-right) and any center dots. */
+.ntv3 .hero-photo-pill {
+  position: absolute;
+  left: clamp(16px, 4vw, 48px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface, #FFFDF9);
+  color: var(--ink-900, #221C17);
+  font: 600 13px/1 var(--inter);
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .24);
+  border: 1px solid rgba(34, 28, 23, .08);
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+.ntv3 .hero-photo-pill:hover {
+  background: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+}
+
 .ntv3 .hero-media {
   position: absolute;
   inset: 0;

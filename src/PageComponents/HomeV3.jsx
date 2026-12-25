@@ -122,7 +122,18 @@ const HomeV3 = ({ homebg, homeLinks = [], homeTexts = [], homeVideo, toggle, cat
             </div>
           </div>
         ) : (
-          <h1 className="sr-only">Nomadic Townies — Curated Travel Experiences &amp; Community Trips</h1>
+          <>
+            <h1 className="sr-only">Nomadic Townies — Curated Travel Experiences &amp; Community Trips</h1>
+            {heroLink && (
+              <a
+                className="hero-photo-pill"
+                href={heroLink}
+                {...(heroLinkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                Explore <ArrowForwardIcon sx={{ fontSize: 14 }} />
+              </a>
+            )}
+          </>
         )}
       </section>
 
