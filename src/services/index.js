@@ -6,6 +6,7 @@ export * from "./BannerApis";
 export * from "./ReviewsApis";
 export * from "./TrendingApi";
 export * from "./blogApi";
+export * from "./travelEssentialsApi";
 export * from "./FavriotApis";
 export * from "./host";
 export * from "./HostChatApi";

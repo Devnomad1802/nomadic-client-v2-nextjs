@@ -61,6 +61,11 @@ export async function getBlogs() {
   return fetchServer("/getAllBlogs", {}, 600); // Cache blogs for 10 minutes
 }
 
+// Travel Essentials — published affiliate partners, in page order.
+export async function getTravelPartners() {
+  return fetchServer("/travel-essentials", {}, 600); // Cache for 10 minutes
+}
+
 export async function getTrips() {
   return fetchServer("/GetAllTripsForUser", {}, 30); // Cache trips briefly so admin bookingMode updates show within ~1 min
 }
