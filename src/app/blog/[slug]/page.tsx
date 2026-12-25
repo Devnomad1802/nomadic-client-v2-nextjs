@@ -1,7 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import BlogDetail from "@/Component/BlogDetail";
-import { getBlogs, getTrips } from "@/utils/serverFetch";
+import { getBlogs, getTrips, getTravelPartners } from "@/utils/serverFetch";
 import { Metadata } from "next";
 
 const SITE = "https://www.nomadictownies.com";
@@ -89,7 +89,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const [blogsRes, tripsRes] = await Promise.all([getBlogs(), getTrips()]);
+  const [blogsRes, tripsRes, essentialsRes] = await Promise.all([
+    getBlogs(),
+    getTrips(),
+    getTravelPartners().catch(() => null),
+  ]);
   const blogs = blogsRes?.data || [];
   const item = blogs.find((b: any) => b.seoSlug === slug || b._id === slug);
 
@@ -99,6 +103,14 @@ export default async function Page({ params }: Props) {
   const trips = Array.isArray(tripsRes?.data) ? tripsRes.data : [];
   const linkedTrip = findLinkedTrip(item, trips);
   const linkedTripUrl = tripHref(linkedTrip);
+
+  const allEssentials = Array.isArray(essentialsRes?.data) ? essentialsRes.data : [];
+  const essById = new Map(allEssentials.map((e: any) => [String(e._id), e]));
+  const rawLinkedIds = Array.isArray(item.recommendedEssentials) ? item.recommendedEssentials : [];
+  const packedEssentials = rawLinkedIds
+    .map((id: any) => essById.get(String(id?._id || id)))
+    .filter(Boolean)
+    .slice(0, 3);
 
   const activeSlug = item.seoSlug || item._id;
   const pageUrl = `${SITE}/blog/${activeSlug}`;
@@ -139,7 +151,11 @@ export default async function Page({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      <BlogDetail initialBlog={item} initialAllBlogs={blogs} {...({ linkedTrip, linkedTripUrl } as any)} />
+      <BlogDetail
+        initialBlog={item}
+        initialAllBlogs={blogs}
+        {...({ linkedTrip, linkedTripUrl, packedEssentials } as any)}
+      />
     </>
   );
 }

@@ -1,0 +1,409 @@
+/* ──────────────────────────────────────────────────────────────────────────
+ * Travel Essentials — calm, editorial host-curated recommendations list.
+ * Uses only design tokens from globals.css (passes npm run lint:colors).
+ * Zero e-commerce chrome: no prices, no carts, no discount badges.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+.te-page {
+  background: var(--surface, #FFFDF9);
+  color: var(--ink-800, #3C3228);
+  font-family: var(--inter);
+  min-height: 75vh;
+  overflow-x: clip;
+  text-align: left;
+}
+
+.te-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(92px, 11vw, 128px) clamp(18px, 4vw, 32px) clamp(48px, 7vw, 84px);
+  box-sizing: border-box;
+}
+
+/* ── Simple editorial header ── */
+.te-header {
+  max-width: 620px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.te-title {
+  margin: 0;
+  font-family: var(--playfair), "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink-900, #221C17);
+}
+
+.te-subtitle {
+  margin: 12px 0 0;
+  font-size: clamp(15px, 1.8vw, 17px);
+  line-height: 1.6;
+  color: var(--ink-600, #726A5E);
+}
+
+/* ── Category filter chips (horizontal scroll on phones, wraps on desktop) ── */
+.te-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 0 20px;
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--ink-200, #E6DDCF);
+}
+
+.te-filters::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .te-filters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+.te-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-200, #E6DDCF);
+  background: var(--surface, #FFFDF9);
+  color: var(--ink-700, #5A5247);
+  font-family: var(--inter);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.te-chip:hover {
+  border-color: var(--ink-400, #A89C8A);
+  color: var(--ink-900, #221C17);
+}
+
+.te-chip--active {
+  background: var(--ink-900, #221C17);
+  border-color: var(--ink-900, #221C17);
+  color: var(--surface, #FFFDF9);
+}
+
+.te-chip--active:hover {
+  color: var(--surface, #FFFDF9);
+}
+
+.te-chip-count {
+  font-size: 11.5px;
+  opacity: 0.65;
+}
+
+/* ── Category sections ── */
+.te-groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 5vw, 56px);
+  padding-top: 8px;
+}
+
+.te-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.te-group-title {
+  margin: 0;
+  font-family: var(--playfair), "Playfair Display", Georgia, serif;
+  font-size: clamp(22px, 2.8vw, 27px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-900, #221C17);
+}
+
+.te-group-desc {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-600, #726A5E);
+}
+
+.te-group-count {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  color: var(--ink-500, #8A8073);
+}
+
+/* ── Clean responsive card grid (stays tidy with 50+ items) ── */
+.te-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .te-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .te-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* ── Calm item card (shared with blog "What we packed for this trip") ── */
+.te-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface, #FFFDF9);
+  border: 1px solid var(--ink-200, #E6DDCF);
+  border-radius: var(--radius-lg, 16px);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.te-card:hover {
+  border-color: var(--ink-300, #D8CFC0);
+  box-shadow: var(--elevation-2, 0 6px 16px -8px rgba(34, 28, 23, 0.18));
+}
+
+.te-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-soft, #FBF6EE);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.te-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.te-card:hover .te-card-img {
+  transform: scale(1.02);
+}
+
+.te-card-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--ink-50, #F4EEE4);
+  color: var(--ink-500, #8A8073);
+  font-family: var(--playfair), "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.te-card-fallback--logo {
+  padding: 22px;
+  box-sizing: border-box;
+  background: var(--surface-soft, #FBF6EE);
+}
+
+.te-card-logo {
+  max-width: 68%;
+  max-height: 54%;
+  object-fit: contain;
+  display: block;
+}
+
+.te-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+  gap: 8px;
+  text-align: left;
+}
+
+.te-card--compact .te-card-body {
+  padding: 13px 14px 14px;
+  gap: 6px;
+}
+
+.te-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.te-card--compact .te-card-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.te-card-title {
+  margin: 0;
+  font-family: var(--inter);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-900, #221C17);
+}
+
+.te-card--compact .te-card-title {
+  font-size: 14.5px;
+}
+
+.te-card-tag {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ink-50, #F4EEE4);
+  color: var(--ink-700, #5A5247);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.te-card-note {
+  margin: 0;
+  font-size: 13.75px;
+  line-height: 1.52;
+  color: var(--ink-600, #726A5E);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.te-card--compact .te-card-note {
+  font-size: 13px;
+}
+
+.te-card-link {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  color: var(--brand-600, #CF4A2C);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.te-card-link:hover {
+  color: var(--brand-700, #B83F23);
+  border-bottom-color: var(--brand-700, #B83F23);
+}
+
+/* ── Calm empty state ── */
+.te-empty {
+  padding: 56px 24px;
+  text-align: center;
+  border: 1px solid var(--ink-200, #E6DDCF);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface-soft, #FBF6EE);
+}
+
+.te-empty-title {
+  margin: 0;
+  font-family: var(--playfair), "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  color: var(--ink-900, #221C17);
+}
+
+.te-empty-text {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-600, #726A5E);
+}
+
+/* ── Small honest disclosure line ── */
+.te-disclosure {
+  margin-top: clamp(44px, 6vw, 68px);
+  padding-top: 20px;
+  border-top: 1px solid var(--ink-200, #E6DDCF);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-500, #8A8073);
+}
+
+/* ── Subtle "What we packed for this trip" box inside BlogDetail ── */
+.te-blog-packed {
+  margin: 36px 0;
+  padding: 20px;
+  border-radius: var(--radius-lg, 16px);
+  border: 1px solid var(--ink-200, #E6DDCF);
+  background: var(--surface-soft, #FBF6EE);
+  text-align: left;
+}
+
+.te-blog-packed-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.te-blog-packed-title {
+  margin: 0;
+  font-family: var(--playfair), "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-900, #221C17);
+}
+
+.te-blog-packed-more {
+  font-family: var(--inter);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--brand-600, #CF4A2C);
+  text-decoration: none;
+}
+
+.te-blog-packed-more:hover {
+  text-decoration: underline;
+}
+
+.te-blog-packed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .te-blog-packed-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.te-blog-packed-note {
+  margin: 12px 0 0;
+  font-family: var(--inter);
+  font-size: 12px;
+  color: var(--ink-500, #8A8073);
+}

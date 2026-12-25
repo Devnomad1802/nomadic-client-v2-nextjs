@@ -40,6 +40,8 @@ import "swiper/css/pagination";
 
 import { useGetAllBlogsQuery } from "../services";
 import RelatedBlogs from "./Blog/RelatedBlogs";
+import EssentialCard from "./TravelEssentials/EssentialCard";
+import "../PageComponents/travelEssentials.css";
 import Footer from "./Footer";
 
 // ─── Brand tokens ─────────────────────────────────────────────
@@ -478,7 +480,7 @@ const NewsletterInline = () => {
 };
 
 // ─── Main ────────────────────────────────────────────────────
-const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTripUrl = null }) => {
+const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTripUrl = null, packedEssentials = [] }) => {
   let slugOrId;
   try {
     const params = useParams();
@@ -708,6 +710,25 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
                   Book this trip →
                 </Box>
               </Box>
+            )}
+
+            {Array.isArray(packedEssentials) && packedEssentials.length > 0 && (
+              <section className="te-blog-packed" aria-label="What we packed for this trip">
+                <div className="te-blog-packed-head">
+                  <h2 className="te-blog-packed-title">What we packed for this trip</h2>
+                  <a href="/travel-essentials" className="te-blog-packed-more">
+                    See all essentials →
+                  </a>
+                </div>
+                <div className="te-blog-packed-grid">
+                  {packedEssentials.slice(0, 3).map((ess) => (
+                    <EssentialCard key={ess._id || ess.slug || ess.name} item={ess} compact />
+                  ))}
+                </div>
+                <p className="te-blog-packed-note">
+                  We may earn a small commission at no extra cost to you.
+                </p>
+              </section>
             )}
 
             <AuthorBio author={item.author} location={item.location} bio={item.authorBio} />
