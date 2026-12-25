@@ -17,6 +17,8 @@ import LoginModal from "../Modals/LoginModal";
 import Footer from "../Component/Footer";
 import { useApprovalCta, RequestToJoinModal } from "../SmallComponents/ApprovalBooking";
 import { trackFunnel, tripParams, FUNNEL_EVENTS } from "../utils/funnelEvents";
+import { setActiveTrip, clearActiveTrip } from "../utils/activeTripStore";
+import { isCustomized } from "../utils/tripVisibility";
 
 // Brand tokens — consistent with the rest of the site.
 const ACCENT = "#CF4A2C";
@@ -72,6 +74,54 @@ const parseItinerary = (item) => {
 };
 
 const STAR_STR = (n) => { const f = Math.round(n); return "★★★★★".slice(0, f) + "☆☆☆☆☆".slice(0, 5 - f); };
+
+const formatHostYears = (rawExp, foundedYear) => {
+  const exp = String(rawExp ?? "").trim();
+  if (exp) {
+    if (/\byr(s)?\b|\byear(s)?\b/i.test(exp)) return exp;
+    const n = parseInt(exp, 10);
+    if (Number.isFinite(n) && String(n) === exp) return `${n} ${n === 1 ? "yr" : "yrs"}`;
+    return `${exp} yrs`;
+  }
+  if (foundedYear) {
+    const yrs = Math.max(1, new Date().getFullYear() - parseInt(foundedYear, 10));
+    if (Number.isFinite(yrs)) return `${yrs} ${yrs === 1 ? "yr" : "yrs"}`;
+  }
+  return "";
+};
+
+const fmtBatchDate = (d) =>
+  d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+const parseUpcomingBatches = (raw) => {
+  if (!raw) return [];
+  const starts = parseArr(raw.selectDate);
+  const ends = parseArr(raw.endSelectDate);
+  const avail = Array.isArray(raw.batchAvailability) ? raw.batchAvailability : [];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  return starts
+    .map((s, i) => {
+      const start = s?.BatchDate ? new Date(s.BatchDate) : null;
+      if (!start || Number.isNaN(start.getTime()) || start < today) return null;
+      const endRaw = ends[i]?.EndBatchDate ? new Date(ends[i].EndBatchDate) : null;
+      const validEnd = endRaw && !Number.isNaN(endRaw.getTime()) && endRaw >= start ? endRaw : null;
+      const slot = avail.find((a) => Number(a?.batchIndex) === i) || avail[i] || null;
+      const label = validEnd
+        ? `${start.toLocaleDateString("en-IN", { day: "numeric", month: "short" })} – ${fmtBatchDate(validEnd)}`
+        : fmtBatchDate(start);
+      let status = "";
+      if (slot?.soldOut) status = "Sold out";
+      else if (slot?.label) status = slot.label;
+      else if (Number.isFinite(slot?.remaining) && slot.remaining > 0 && slot.remaining <= 5) {
+        status = `${slot.remaining} ${slot.remaining === 1 ? "seat" : "seats"} left`;
+      }
+      return { key: `${s.BatchDate}-${i}`, startTs: start.getTime(), label, status, soldOut: !!slot?.soldOut };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.startTs - b.startTs);
+};
 
 const mapTrip = (raw, allReviews) => {
   if (!raw) return null;
@@ -129,7 +179,9 @@ const mapTrip = (raw, allReviews) => {
     ? raw.gallaryImages
     : [raw.bannerImage, raw.cardImage]).filter(Boolean);
 
-  const hostYears = host?.experience || (host?.foundedYear ? `${Math.max(1, new Date().getFullYear() - parseInt(host.foundedYear, 10))} yrs` : "");
+  const hostYears = formatHostYears(host?.experience, host?.foundedYear);
+  const upcomingBatches = parseUpcomingBatches(raw);
+  const customized = isCustomized(raw);
 
   return {
     id: raw._id,
@@ -164,6 +216,8 @@ const mapTrip = (raw, allReviews) => {
     reviews,
     ratingBars,
     infoGroups,
+    upcomingBatches,
+    customized,
     host: host && {
       id: host._id,
       name: host.hostTitle || host.hostName || "Verified Host",
@@ -282,6 +336,12 @@ export default function TripDetail({ initialRaw, initialReviews }) {
     return () => window.removeEventListener("scroll", onScroll);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trip?.id]);
+
+  // Share current trip title with Nomi WhatsApp button and Navbar's EnquirNow modal.
+  useEffect(() => {
+    if (trip?.title) setActiveTrip({ title: trip.title, slug: trip.slug });
+    return () => clearActiveTrip();
+  }, [trip?.title, trip?.slug]);
 
   // Booking funnel, step 1: one experience_view per trip per page visit.
   const viewedTripRef = useRef(null);
@@ -451,6 +511,13 @@ export default function TripDetail({ initialRaw, initialReviews }) {
             <div style={{ display: "flex", alignItems: "center", gap: "20px", flexWrap: "wrap", marginTop: "14px" }}>
               {trip.location && <span style={{ display: "flex", alignItems: "center", gap: "6px", font: `500 14.5px/1 ${BODY}`, color: "#726A5E" }}><span style={{ color: ACCENT, display: "flex" }}><Ic w={15} paths={["M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z", "M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"]} /></span>{trip.location}</span>}
               {trip.duration && <span style={{ display: "flex", alignItems: "center", gap: "6px", font: `500 14.5px/1 ${BODY}`, color: "#726A5E" }}><span style={{ color: ACCENT, display: "flex" }}><Ic w={15} paths={["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z", "M12 7v5l3 2"]} /></span>{trip.duration}</span>}
+              {(trip.upcomingBatches.length > 0 || trip.customized) && (
+                <span style={{ display: "flex", alignItems: "center", gap: "6px", font: `500 14.5px/1 ${BODY}`, color: "#726A5E" }}>
+                  <span style={{ color: ACCENT, display: "flex" }}><Ic w={15} paths={FACT_ICONS.season} /></span>
+                  {trip.upcomingBatches.length > 0 ? trip.upcomingBatches[0].label : "Flexible dates"}
+                  {trip.upcomingBatches.length > 1 ? ` (+${trip.upcomingBatches.length - 1})` : ""}
+                </span>
+              )}
               {trip.hasReviews ? (
                 <span style={{ display: "flex", alignItems: "center", gap: "6px", font: `600 14.5px/1 ${BODY}`, color: "#221C17" }}><span style={{ color: "#E0922F", display: "flex" }}><Ic w={15} fill="#E0922F" paths={["m12 2 3 6.5 7 .6-5.3 4.6 1.6 6.8L12 17l-6.2 3.5 1.6-6.8L2 9.1l7-.6L12 2Z"]} /></span>{trip.rating} <span style={{ color: "#9A9080", fontWeight: 500 }}>({trip.reviewCount} reviews)</span></span>
               ) : (
@@ -705,6 +772,39 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                   <span style={{ font: `500 12px/1 ${BODY}`, color: "#9A9080" }}>/ person</span>
                 </div>
                 <p style={{ margin: "-10px 0 14px", font: `400 11.5px/1.4 ${BODY}`, color: "#726A5E" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</p>
+
+                {/* Upcoming dates shown before sign-in */}
+                {(trip.upcomingBatches.length > 0 || trip.customized) && (
+                  <div style={{ margin: "0 0 14px", padding: "11px 13px", borderRadius: "12px", background: "var(--surface-soft, #FBF6EE)", border: "1px solid #E6DDCF" }}>
+                    <div style={{ font: `700 10.5px/1 ${BODY}`, letterSpacing: ".08em", textTransform: "uppercase", color: "#8A8073", marginBottom: "8px" }}>
+                      Upcoming dates
+                    </div>
+                    {trip.upcomingBatches.length > 0 ? (
+                      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                        {trip.upcomingBatches.slice(0, 4).map((b) => (
+                          <div key={b.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", font: `600 12.5px/1.3 ${BODY}`, color: b.soldOut ? "#9A9080" : "#221C17" }}>
+                            <span style={{ textDecoration: b.soldOut ? "line-through" : "none" }}>{b.label}</span>
+                            {b.status && (
+                              <span style={{ flex: "none", font: `600 10.5px/1 ${BODY}`, padding: "3px 7px", borderRadius: "99px", background: b.soldOut ? "#F4EEE4" : "#E0EFE4", color: b.soldOut ? "#8A8073" : "#2E7D4F" }}>
+                                {b.status}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                        {trip.upcomingBatches.length > 4 && (
+                          <div style={{ font: `500 11.5px/1.3 ${BODY}`, color: "#726A5E" }}>
+                            +{trip.upcomingBatches.length - 4} more dates at checkout
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div style={{ font: `600 12.5px/1.35 ${BODY}`, color: "#221C17" }}>
+                        Flexible dates — pick what works for you
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", padding: "15px", font: `700 15px/1 ${BODY}`, color: "#fff", background: cta.disabled ? "#C9BDB0" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer", boxShadow: cta.disabled ? "none" : "0 8px 20px rgba(205,72,42,.26)" }}>{cta.label} {!cta.disabled && <span style={{ fontSize: "16px" }}>→</span>}</button>
                 {cta.isApproval && <div style={{ marginTop: "8px", font: `500 11px/1.4 ${BODY}`, color: "#9A9080", textAlign: "center" }}>Host-approved trip · no payment to request</div>}
                 {trip.partialEnabled && (
@@ -712,7 +812,9 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                     Book now for ₹ {inr(trip.firstBookingPrice)} — balance due {trip.balanceDueDays > 0 ? trip.balanceDueDays : 15} days before departure
                   </p>
                 )}
-                <p style={{ margin: "10px 0 0", textAlign: "center", font: `400 11.5px/1.4 ${BODY}`, color: "#9A9080" }}>Select a batch date on the next step</p>
+                <p style={{ margin: "10px 0 0", textAlign: "center", font: `400 11.5px/1.4 ${BODY}`, color: "#9A9080" }}>
+                  {trip.upcomingBatches.length > 0 ? "Choose your date when booking" : "Select a batch date on the next step"}
+                </p>
               </div>
               <div style={{ padding: "14px 22px", borderTop: "1px solid #E6DDCF", background: "var(--brand-100, #F6E4DC)", display: "flex", flexDirection: "column", gap: "10px" }}>
                 {["Secure payments · verified host", "Hand-picked, community-first trip", "On-platform host support"].map((t, i) => (

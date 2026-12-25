@@ -88,7 +88,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const hostUrls: MetadataRoute.Sitemap = hosts
     .map((h) => {
-      const slug = (h.seoSlug as string) || (h._id as string);
+      const slug = String(h.seoSlug || h._id || "")
+        .trim()
+        .replace(/^\/+/, "")
+        .replace(/^hosts?\//i, "");
       return slug ? { url: `${SITE}/hosts/${slug}`, lastModified: date(h), changeFrequency: "weekly" as const, priority: 0.6 } : null;
     })
     .filter(Boolean) as MetadataRoute.Sitemap;

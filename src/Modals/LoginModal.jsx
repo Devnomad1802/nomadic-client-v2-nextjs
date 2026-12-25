@@ -403,7 +403,8 @@ export default function LoginModal({ openL, setOpenL, setOpens }) {
           {/* ── RIGHT: LOGIN ── */}
           {step === 'login' && (
             <div style={S.form}>
-              <h2 style={S.h2}>Login</h2>
+              <h2 style={S.h2}>Sign up or log in</h2>
+              <p style={{ fontSize: 13.5, color: T.muted, lineHeight: 1.5, margin: '4px 0 18px', fontFamily: 'Inter, sans-serif' }}>Save your seat and get trip updates.</p>
               <div style={{ marginBottom: 18 }}>
                 <label style={S.label}>Email</label>
                 <input style={{ ...S.inp, ...(focusedInp === 'email' ? S.inpFocus : {}) }}

@@ -104,8 +104,9 @@ const CategoriesV3 = ({ sectionTitle, sectionSubtitle, showViewAll = true, carou
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && go(item)}
       >
         <div className="cat-illus" style={{ background: tpl.gradient }}>
-          <span className={`cat-count${empty ? " cat-count--soon" : ""}`}>
-            {empty ? "Coming soon" : count === 1 ? (
+          {!empty && (
+          <span className="cat-count">
+            {count === 1 ? (
               // A lone trip signals a thin marketplace — show "New" instead of "1 trip".
               <><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>New</>
             ) : (
@@ -115,6 +116,7 @@ const CategoriesV3 = ({ sectionTitle, sectionSubtitle, showViewAll = true, carou
               </>
             )}
           </span>
+          )}
           {!empty && from > 0 && (
             <span className="cat-price-tag">
               <span className="cat-price-from">From</span>
@@ -134,7 +136,7 @@ const CategoriesV3 = ({ sectionTitle, sectionSubtitle, showViewAll = true, carou
             <div className="cat-tags">
               {tpl.tags.map((t) => <span className="cat-tag" key={t}>{t}</span>)}
             </div>
-            <span className="cat-explore">{empty ? "Get notified" : "Explore"} <ChevSvg /></span>
+            <span className="cat-explore">Explore <ChevSvg /></span>
           </div>
         </div>
       </div>

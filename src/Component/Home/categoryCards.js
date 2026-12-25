@@ -39,7 +39,7 @@ export const CATEGORY_TEMPLATES = {
     name: "International",
     gradient: "linear-gradient(160deg,#EEF3FB,#DCE6F7)",
     desc: "Cross borders with a community. Curated group trips beyond the map's edge.",
-    tags: ["Bali", "Vietnam"],
+    tags: [],
     scene: `<svg class="scene" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
       <g fill="none" stroke="#2d4b9f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="150" cy="120" r="56"></circle>

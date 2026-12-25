@@ -42,13 +42,6 @@ const trustBadges = [
   { icon: <SupportAgentOutlinedIcon />, title: "24/7", sub: "Traveller Support" },
 ];
 
-const heroTrust = [
-  { num: "Verified", label: "Hosts" },
-  { num: "Curated", label: "Experiences" },
-  { num: "Secure", label: "Payments" },
-  { num: "Trusted", label: "Community" },
-];
-
 const whyCards = [
   { icon: <LayersOutlinedIcon />, title: "Curated, not collected", text: "We don't list everything. We list what we'd join ourselves. Every host is vetted, every experience reviewed, and only the ones that pass become part of Nomadic Townies. Fewer options, chosen with care." },
   { icon: <GroupsOutlinedIcon />, title: "Led by people, not itineraries", text: "Behind every experience is a real host with a face, a name, and a reason they do this. You're not travelling with a company. You're travelling with a person — and often, a community you'll stay in touch with long after you're home." },
@@ -61,11 +54,21 @@ const hostPerks = [
   { title: "Book in minutes", text: "Reserve your spot fast — simple, secure checkout." },
 ];
 
-const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySectionSubtitle, initialTrips = [], initialBlogs = [], initialCategories = [] }) => {
+const HomeV3 = ({ homebg, homeLinks = [], homeTexts = [], homeVideo, toggle, categorySectionTitle, categorySectionSubtitle, initialTrips = [], initialBlogs = [], initialCategories = [] }) => {
   const navigate = useNavigate();
   const [opene, setOpene] = useState(false);
   const toggelModele = () => setOpene(!opene);
   const heroImg = Array.isArray(homebg) ? homebg[0] : homebg;
+  // Per-banner link & optional text (same order as homebg). Photo-only by default.
+  const [slide, setSlide] = useState(0);
+  const safeLink = (v) => {
+    const s = typeof v === "string" ? v.trim() : "";
+    return (s.startsWith("/") && !s.startsWith("//")) || /^https:\/\//i.test(s) ? s : "";
+  };
+  const showingImages = !(toggle && homeVideo) && Array.isArray(homebg) && homebg.length > 0;
+  const heroLink = showingImages ? safeLink(Array.isArray(homeLinks) ? homeLinks[slide] : "") : "";
+  const heroText = showingImages && Array.isArray(homeTexts) ? String(homeTexts[slide] || "").trim() : "";
+  const heroLinkExternal = /^https:\/\//i.test(heroLink) && !/^https:\/\/(www\.)?nomadictownies\.com(\/|$)/i.test(heroLink);
 
   return (
     <div className="ntv3">
@@ -73,8 +76,8 @@ const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySecti
 
       <EnquirNow opene={opene} setOpene={setOpene} toggelModele={toggelModele} />
 
-      {/* ── HERO ── */}
-      <section className="hero">
+      {/* ── HERO (photo-only by default; shows text overlay only if set in admin) ── */}
+      <section className={`hero${heroLink ? " has-link" : ""}${heroText ? " has-text" : " hero--photo"}`}>
         {toggle && homeVideo ? (
           <video className="hero-media" src={homeVideo} autoPlay muted loop playsInline />
         ) : Array.isArray(homebg) && homebg.length > 0 ? (
@@ -85,6 +88,7 @@ const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySecti
             loop={homebg.length > 1}
             allowTouchMove={false}
             autoplay={{ delay: 4500, disableOnInteraction: false }}
+            onSlideChange={(s) => setSlide(s.realIndex)}
           >
             {homebg.map((img, i) => (
               <SwiperSlide key={i}>
@@ -97,39 +101,40 @@ const HomeV3 = ({ homebg, homeVideo, toggle, categorySectionTitle, categorySecti
         ) : (
           <div className="hero-media" style={{ background: "linear-gradient(145deg,#1a1410,#2c2018 40%,#3d2b1a 70%,#1a1208)" }} />
         )}
-        <div className="hero-overlay" />
-        <div className="hero-content">
-          <div className="wrap">
-            <h1 className="hero-h1">The best journeys aren&apos;t places.<br />They&apos;re <em>people</em>.</h1>
-            <p className="hero-sub">
-              A curated marketplace for host-led experiences — where you don&apos;t just book a
-              trip, you find someone worth travelling with. Real hosts, small communities, and
-              journeys that change how you see a place.
-            </p>
-            <div className="hero-ctas">
-              <button className="btn btn-orange btn-xl" onClick={() => navigate("/experiences")}>
-                Explore Experiences <ArrowForwardIcon sx={{ fontSize: 18 }} />
-              </button>
-              <button
-                className="btn btn-lg btn-glass"
-                onClick={() => navigate("/hosts")}
-              >
-                Meet Our Hosts
-              </button>
-            </div>
-            <div className="hero-trust">
-              {heroTrust.map((t, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "center", gap: 20 }}>
-                  <div>
-                    <div className="hero-trust-num">{t.num}</div>
-                    <div className="hero-trust-label">{t.label}</div>
-                  </div>
-                  {i < heroTrust.length - 1 && <div className="hero-trust-div" />}
-                </div>
-              ))}
+        {heroText && <div className="hero-overlay" />}
+        {heroLink && (
+          <a
+            className="hero-link"
+            href={heroLink}
+            aria-label={heroText || "Open this banner's page"}
+            {...(heroLinkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          />
+        )}
+        {heroText ? (
+          <div className="hero-content">
+            <div className="wrap">
+              <h1 className="hero-h1">{heroText}</h1>
+              {heroLink && (
+                <a className="hero-banner-cta" href={heroLink} {...(heroLinkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  Explore <ArrowForwardIcon sx={{ fontSize: 15 }} />
+                </a>
+              )}
             </div>
           </div>
-        </div>
+        ) : (
+          <>
+            <h1 className="sr-only">Nomadic Townies — Curated Travel Experiences &amp; Community Trips</h1>
+            {heroLink && (
+              <a
+                className="hero-photo-pill"
+                href={heroLink}
+                {...(heroLinkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                Explore <ArrowForwardIcon sx={{ fontSize: 14 }} />
+              </a>
+            )}
+          </>
+        )}
       </section>
 
       {/* ── MARQUEE ── */}
