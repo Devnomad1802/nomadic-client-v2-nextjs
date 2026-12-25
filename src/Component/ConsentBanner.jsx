@@ -8,7 +8,7 @@
  *   essential tags. (Actual tag gating is configured GTM-side.)
  * - Dismissing without choosing keeps the banner (no implied consent).
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const STORAGE_KEY = "nt_cookie_consent"; // "granted" | "denied"
 
@@ -28,6 +28,7 @@ const pushConsent = (value) => {
 
 export default function ConsentBanner() {
   const [visible, setVisible] = useState(false);
+  const bannerRef = useRef(null);
 
   useEffect(() => {
     let saved = null;
@@ -53,10 +54,42 @@ export default function ConsentBanner() {
     setVisible(false);
   };
 
+  // Publish open state + exact height on <html> so floating chrome (Nomi
+  // WhatsApp button) can sit cleanly above the consent banner on mobile.
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+    const root = document.documentElement;
+    if (!visible) {
+      delete root.dataset.consentOpen;
+      root.style.removeProperty("--nt-consent-h");
+      return undefined;
+    }
+    const update = () => {
+      const el = bannerRef.current;
+      if (!el) return;
+      root.dataset.consentOpen = "true";
+      root.style.setProperty("--nt-consent-h", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    };
+    update();
+    let ro;
+    if (typeof ResizeObserver !== "undefined" && bannerRef.current) {
+      ro = new ResizeObserver(update);
+      ro.observe(bannerRef.current);
+    }
+    window.addEventListener("resize", update, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", update);
+      delete root.dataset.consentOpen;
+      root.style.removeProperty("--nt-consent-h");
+    };
+  }, [visible]);
+
   if (!visible) return null;
 
   return (
     <div
+      ref={bannerRef}
       role="dialog"
       aria-modal="false"
       aria-label="Cookie consent"
