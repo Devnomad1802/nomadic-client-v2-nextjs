@@ -13,7 +13,7 @@ import {
   CircularProgress,
 } from "@mui/material";
 import { NavLink, useNavigate } from "react-router-dom";
-import { logo, logof } from "../../Images";
+import { logo } from "../../Images";
 import dynamic from "next/dynamic";
 const SignUpModal = dynamic(() => import("../../Modals/SignUpModal"), { ssr: false });
 const EnquirNow = dynamic(() => import("../../Modals/EnquirNow"), { ssr: false });
@@ -350,8 +350,7 @@ const Navbar = () => {
                 alignItems: "center",
               }}
             >
-              <img className="nt-logo-light" width="160px" height="21px" src={logo} alt="Nomadic Townies - Adventure Travel" />
-              <img className="nt-logo-dark" width="160px" height="21px" src={logof} alt="Nomadic Townies - Adventure Travel" />
+              <img width="160px" height="21px" src={logo} alt="Nomadic Townies - Adventure Travel" />
               <FestiveLogoAccent />
             </Box>
 
@@ -471,8 +470,7 @@ const Navbar = () => {
       <Drawer anchor="right" open={mobileOpen} onClose={() => setMobileOpen(false)}>
         <Box sx={{ width: 280, p: 2 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
-            <img className="nt-logo-light" width="130px" src={logo} alt="Nomadic Townies" />
-            <img className="nt-logo-dark" width="130px" src={logof} alt="Nomadic Townies" />
+            <img width="130px" src={logo} alt="Nomadic Townies" />
             <IconButton aria-label="Close menu" onClick={() => setMobileOpen(false)}>
               <CloseIcon />
             </IconButton>
