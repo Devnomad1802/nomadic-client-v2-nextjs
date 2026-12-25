@@ -346,6 +346,14 @@ html[data-theme="midnight"] .nt-logo-dark {
   display: block;
 }
 
+/* Override dark inline colors pasted from rich-text editors inside blog articles */
+html[data-theme="midnight"] .nt-article-body [style*="color"] {
+  color: var(--ink-700) !important;
+}
+html[data-theme="midnight"] .nt-article-body a {
+  color: var(--brand-600) !important;
+}
+
 /* Better image rendering */
 img {
   max-width: 100%;

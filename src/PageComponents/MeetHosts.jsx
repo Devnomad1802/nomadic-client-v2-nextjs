@@ -194,7 +194,7 @@ const MeetHosts = ({ initialHosts }) => {
                 type="button"
                 aria-pressed={typeFilter === v}
                 onClick={() => setTypeFilter(v)}
-                style={{ cursor: "pointer", padding: "7px 13px", borderRadius: 999, fontSize: 13, fontWeight: 700, fontFamily: "inherit", border: typeFilter === v ? "1.5px solid #CF4A2C" : "1px solid #e2d8c9", background: typeFilter === v ? "#CF4A2C" : "#fff", color: typeFilter === v ? "#fff" : "#5B5147" }}
+                style={{ cursor: "pointer", padding: "7px 13px", borderRadius: 999, fontSize: 13, fontWeight: 700, fontFamily: "inherit", border: typeFilter === v ? "1.5px solid var(--brand-600)" : "1px solid var(--ink-200)", background: typeFilter === v ? "var(--brand-600)" : "var(--surface-card)", color: typeFilter === v ? "var(--brand-on)" : "var(--ink-700)" }}
               >
                 {l}
               </button>

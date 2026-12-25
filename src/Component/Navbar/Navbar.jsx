@@ -411,7 +411,14 @@ const Navbar = () => {
           <Box sx={{ display: "flex", alignItems: "center", gap: "0px 12px" }}>
             <Button
               variant="simplebtn"
-              sx={{ display: { xs: "none", sm: "inline-flex" }, fontSize: "13px" }}
+              sx={{
+                display: { xs: "none", sm: "inline-flex" },
+                fontSize: "13px",
+                background: "var(--surface-soft)",
+                color: ORANGE,
+                border: "1.5px solid " + ORANGE,
+                "&:hover": { background: "var(--ink-900)", color: "var(--surface)", border: "1.5px solid var(--ink-900)" },
+              }}
               onClick={() => setOpene(true)}
             >
               Enquire Now
@@ -567,7 +574,16 @@ const Navbar = () => {
           </List>
 
           <Box sx={{ mt: 3, display: "flex", flexDirection: "column", gap: 1.5 }}>
-            <Button variant="simplebtn" onClick={() => { setMobileOpen(false); setOpene(true); }}>
+            <Button
+              variant="simplebtn"
+              onClick={() => { setMobileOpen(false); setOpene(true); }}
+              sx={{
+                background: "var(--surface-soft)",
+                color: ORANGE,
+                border: "1.5px solid " + ORANGE,
+                "&:hover": { background: "var(--ink-900)", color: "var(--surface)", border: "1.5px solid var(--ink-900)" },
+              }}
+            >
               Enquire Now
             </Button>
             {mounted && !userDbData && (

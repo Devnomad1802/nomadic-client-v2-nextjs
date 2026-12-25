@@ -75,29 +75,36 @@
 }
 
 .ntv3 .btn-orange {
-  /* was --orange-light (#E9622F): white text on it = 3.35:1 (fails AA).
-     --orange (brand-600) with white = the site-standard primary CTA. */
-  background: var(--orange);
-  color: #fff;
+  background: var(--brand-600);
+  color: var(--brand-on);
   box-shadow: 0 4px 14px rgba(205, 72, 42, .35)
 }
 
 .ntv3 .btn-orange:hover {
-  background: var(--orange-hover);
+  background: var(--brand-700);
+  color: #fff;
   transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(205, 72, 42, .4)
 }
 
 .ntv3 .btn-outline {
   background: var(--surface-soft);
-  color: var(--orange);
-  border: 1.5px solid var(--orange)
+  color: var(--brand-600);
+  border: 1.5px solid var(--brand-600)
 }
 
 .ntv3 .btn-outline:hover {
-  background: var(--charcoal);
-  color: #fff;
-  border-color: var(--charcoal)
+  background: var(--ink-900);
+  color: var(--surface);
+  border-color: var(--ink-900)
+}
+
+.ntv3 .about-band {
+  background: linear-gradient(135deg, #FDF0EB 0%, #FBDDD0 55%, #F5C4AE 100%);
+}
+
+html[data-theme="midnight"] .ntv3 .about-band {
+  background: linear-gradient(135deg, #241914 0%, #2E2019 55%, #38251C 100%);
 }
 
 /* UX-001: secondary CTA placed OVER a photo. Dark glass fill (>=.6 black)
@@ -374,8 +381,8 @@
   min-height: 48px;
   padding: 0 28px;
   border-radius: 999px;
-  background: var(--ink-900, #221C17);
-  color: var(--surface, #FFFDF9);
+  background: var(--ink-900);
+  color: var(--surface);
   border: 1px solid rgba(255, 253, 249, .18);
   box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .48);
   font-family: var(--inter);
@@ -407,7 +414,7 @@
 
   .ntv3 .hero-trip-overlay {
     background:
-      linear-gradient(180deg, rgba(16, 12, 9, .14) 0%, rgba(16, 12, 9, .45) 45%, rgba(16, 12, 9, .9) 100%);
+      linear-gradient(180deg, rgba(16, 12, 9, .24) 0%, rgba(16, 12, 9, .62) 42%, rgba(16, 12, 9, .94) 100%);
   }
 
   .ntv3 .hero-trip-content {

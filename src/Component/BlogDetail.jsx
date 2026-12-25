@@ -182,7 +182,7 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
 
   return (
     <Box ref={containerRef} className="nt-article-body" sx={{
-      fontFamily: SERIF, fontSize: 19.5, lineHeight: 1.78, color: "#2b3441",
+      fontFamily: SERIF, fontSize: 19.5, lineHeight: 1.78, color: TEXT,
       maxWidth: 680, width: "100%", letterSpacing: ".003em",
       overflowWrap: "break-word", wordBreak: "break-word",
       "& *": { maxWidth: "100%" },
@@ -428,7 +428,7 @@ const AuthorBio = ({ author, location, bio }) => {
           justifyContent: { xs: "center", sm: "flex-start" },
         }}>
           <Button component={RouterLink} to="/blog" sx={{
-            bgcolor: ORANGE, color: "#fff", fontSize: 13, fontWeight: 600, px: 2.2, py: 1,
+            bgcolor: ORANGE, color: "var(--brand-on)", fontSize: 13, fontWeight: 600, px: 2.2, py: 1,
             borderRadius: "999px", textTransform: "none",
             "&:hover": { bgcolor: ORANGE_HOVER },
           }}>More from the journal →</Button>
@@ -470,7 +470,7 @@ const NewsletterInline = () => {
           "&:focus": { borderColor: ORANGE },
         }} />
         <Button type="submit" sx={{
-          bgcolor: ORANGE, color: "#fff", px: 3, py: 1.5, borderRadius: "999px",
+          bgcolor: ORANGE, color: "var(--brand-on)", px: 3, py: 1.5, borderRadius: "999px",
           fontSize: 14, fontWeight: 700, textTransform: "none", whiteSpace: "nowrap",
           "&:hover": { bgcolor: ORANGE_HOVER },
         }}>{done ? "Subscribed ✓" : "Subscribe"}</Button>
@@ -524,7 +524,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
             Story not found
           </Typography>
           <Button onClick={() => navigate("/blog")} sx={{
-            mt: 2, bgcolor: ORANGE, color: "#fff", px: 3, py: 1.2, borderRadius: "999px",
+            mt: 2, bgcolor: ORANGE, color: "var(--brand-on)", px: 3, py: 1.2, borderRadius: "999px",
             textTransform: "none", fontWeight: 700,
             "&:hover": { bgcolor: ORANGE_HOVER },
           }}>Back to journal</Button>
