@@ -59,6 +59,12 @@ export default async function HomePage() {
       homebg={activeBanner.home}
       homeLinks={activeBanner.homeLinks}
       homeTexts={activeBanner.homeTexts}
+      homeEyebrows={activeBanner.homeEyebrows}
+      homeHeadlines={activeBanner.homeHeadlines}
+      homeHighlights={activeBanner.homeHighlights}
+      homeFacts={activeBanner.homeFacts}
+      homeButtonLabels={activeBanner.homeButtonLabels}
+      homeShowPrices={activeBanner.homeShowPrices}
       toggle={activeBanner.toggle}
       homeVideo={activeBanner.homeVideo}
       categorySectionTitle={activeBanner.categorySectionTitle}

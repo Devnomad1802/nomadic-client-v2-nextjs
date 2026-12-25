@@ -18,6 +18,7 @@ export const FUNNEL_EVENTS = Object.freeze({
   BATCH_SELECT: "batch_select",
   BOOKING_START: "booking_start",
   CHECKOUT_START: "checkout_start",
+  HERO_CTA_CLICK: "hero_cta_click",
 });
 
 const ALLOWED = new Set(Object.values(FUNNEL_EVENTS));
