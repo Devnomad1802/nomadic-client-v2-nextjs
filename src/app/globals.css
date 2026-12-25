@@ -5,10 +5,10 @@
   --zingscript: var(--font-zingscript), "ZingScriptRust-SemiBoldDemo", cursive;
 
   /* ── Design tokens (single source of truth) — Terracotta Classic (default) ──
-     Two light, calm themes: Terracotta Classic [classic] and Charcoal & White [charcoal].
-     Both share brand orange (#CF4A2C / #B83F23) and warm charcoal ink (#221C17 / #4A423B).
-     Orange is reserved strictly for buttons, prices, and key highlights (60-30-10 rule).
-     Footers and feature bands use --surface-deep (a slightly deeper tint). */
+     Four light, calm themes: classic, charcoal, ivory, and navy.
+     All share brand orange (#CF4A2C / #B83F23) reserved strictly for buttons,
+     prices, and key highlights (60-30-10 rule).
+     Footers and feature bands use --surface-deep (a soft tint). */
 
   /* Brand (only accent across all themes) */
   --brand-50:  #FDF3EE;
@@ -132,6 +132,46 @@ html[data-theme="charcoal"] {
   --ink-200: #E6E4E0;
   --ink-100: #EFEEEB;
   --ink-50:  #F5F5F3;
+}
+
+/* ── Theme 3: Ivory & Stone ─────────────────────────────────────────────── */
+html[data-theme="ivory"] {
+  --surface:      #FFFDF8;
+  --surface-card: #FFFFFF;
+  --surface-soft: #F3F0EA;
+  --surface-deep: #F3F0EA;
+  --surface-dark: var(--surface-deep);
+
+  --ink-900: #221C17;
+  --ink-800: #332B24;
+  --ink-700: #4A423B;
+  --ink-600: #6F665D;
+  --ink-500: #6F665D;
+  --ink-400: #8D847B;
+  --ink-300: #D7D0C4;
+  --ink-200: #E7E2D9;
+  --ink-100: #EFEBE4;
+  --ink-50:  #F3F0EA;
+}
+
+/* ── Theme 4: Navy & White ──────────────────────────────────────────────── */
+html[data-theme="navy"] {
+  --surface:      #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-soft: #F2F5F8;
+  --surface-deep: #F2F5F8;
+  --surface-dark: var(--surface-deep);
+
+  --ink-900: #1E2A3A;
+  --ink-800: #2D3B4D;
+  --ink-700: #3E4A59;
+  --ink-600: #66717E;
+  --ink-500: #66717E;
+  --ink-400: #85909D;
+  --ink-300: #CBD4DD;
+  --ink-200: #E1E7ED;
+  --ink-100: #EAEFF4;
+  --ink-50:  #F2F5F8;
 }
 
 /* Visible keyboard focus everywhere (a11y) */

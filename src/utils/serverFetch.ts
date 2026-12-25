@@ -113,7 +113,7 @@ export async function getFestiveTheme(): Promise<string> {
   return typeof data?.activeTheme === "string" ? data.activeTheme : "off";
 }
 
-const VALID_SITE_THEMES = new Set(["classic", "charcoal"]);
+const VALID_SITE_THEMES = new Set(["classic", "charcoal", "ivory", "navy"]);
 
 export async function getSiteTheme(): Promise<string> {
   const data = await fetchServer(
