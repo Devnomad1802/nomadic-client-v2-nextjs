@@ -28,6 +28,17 @@
   .nomi-wa.nomi-wa--trip {
     bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
+
+  /* While the cookie consent banner is open (bottom: 16px), lift Nomi cleanly above it. */
+  html[data-consent-open="true"] .nomi-wa {
+    bottom: calc(var(--nt-consent-h, 150px) + 28px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 767px) {
+  html[data-consent-open="true"] .nomi-wa.nomi-wa--home-top {
+    bottom: calc(max(148px, var(--nt-consent-h, 150px) + 28px) + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (min-width: 768px) {

@@ -137,7 +137,7 @@ const HomeV3 = ({ homebg, homeLinks = [], homeTexts = [], homeVideo, toggle, cat
         )}
       </section>
 
-      {/* ── MARQUEE ── */}
+      {/* ── MARQUEE (hidden for now; uncomment to restore) ──
       <div className="marquee-strip">
         <div className="marquee-inner">
           {[...marqueeTags, ...marqueeTags].map((tag, i) => (
@@ -145,6 +145,7 @@ const HomeV3 = ({ homebg, homeLinks = [], homeTexts = [], homeVideo, toggle, cat
           ))}
         </div>
       </div>
+      */}
 
       {/* ── TRUST BADGES BAR ── */}
       <div className="trust-bar">
