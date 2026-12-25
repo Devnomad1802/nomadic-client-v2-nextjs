@@ -24,6 +24,7 @@ import HostHighlight from "../Component/Home/HostHighlight";
 import ReviewsV3 from "../Component/Home/ReviewsV3";
 import BlogV3 from "../Component/Home/BlogV3";
 import Footer from "../Component/Footer";
+import { trackFunnel, tripParams, FUNNEL_EVENTS } from "../utils/funnelEvents";
 import dynamic from "next/dynamic";
 const EnquirNow = dynamic(() => import("../Modals/EnquirNow"), { ssr: false });
 import compass_import from "../assets/compass.png";
@@ -54,12 +55,53 @@ const hostPerks = [
   { title: "Book in minutes", text: "Reserve your spot fast — simple, secure checkout." },
 ];
 
-const HomeV3 = ({ homebg, homeLinks = [], homeTexts = [], homeVideo, toggle, categorySectionTitle, categorySectionSubtitle, initialTrips = [], initialBlogs = [], initialCategories = [] }) => {
+const matchTripFromLink = (link, trips) => {
+  if (!link || !Array.isArray(trips) || trips.length === 0) return null;
+  let path = link;
+  if (/^https?:\/\//i.test(path)) {
+    try {
+      const u = new URL(path);
+      if (!/nomadictownies\.com$/i.test(u.hostname)) return null;
+      path = u.pathname;
+    } catch {
+      return null;
+    }
+  }
+  const m = path.split("?")[0].split("#")[0].match(/^\/trips\/(.+?)\/?$/i);
+  if (!m) return null;
+  const parts = m[1].split("/").filter(Boolean);
+  const slug = decodeURIComponent(parts[parts.length - 1] || "").toLowerCase().trim();
+  if (!slug) return null;
+  return (
+    trips.find((t) => String(t?.seoSlug || "").toLowerCase().trim() === slug) ||
+    trips.find((t) => String(t?._id || "").toLowerCase().trim() === slug) ||
+    null
+  );
+};
+
+const HomeV3 = ({
+  homebg,
+  homeLinks = [],
+  homeTexts = [],
+  homeEyebrows = [],
+  homeHeadlines = [],
+  homeHighlights = [],
+  homeFacts = [],
+  homeButtonLabels = [],
+  homeShowPrices = [],
+  homeVideo,
+  toggle,
+  categorySectionTitle,
+  categorySectionSubtitle,
+  initialTrips = [],
+  initialBlogs = [],
+  initialCategories = [],
+}) => {
   const navigate = useNavigate();
   const [opene, setOpene] = useState(false);
   const toggelModele = () => setOpene(!opene);
   const heroImg = Array.isArray(homebg) ? homebg[0] : homebg;
-  // Per-banner link & optional text (same order as homebg). Photo-only by default.
+  // Per-banner link, legacy text & coded "trip hero" copy (same order as homebg).
   const [slide, setSlide] = useState(0);
   const safeLink = (v) => {
     const s = typeof v === "string" ? v.trim() : "";
@@ -68,7 +110,28 @@ const HomeV3 = ({ homebg, homeLinks = [], homeTexts = [], homeVideo, toggle, cat
   const showingImages = !(toggle && homeVideo) && Array.isArray(homebg) && homebg.length > 0;
   const heroLink = showingImages ? safeLink(Array.isArray(homeLinks) ? homeLinks[slide] : "") : "";
   const heroText = showingImages && Array.isArray(homeTexts) ? String(homeTexts[slide] || "").trim() : "";
-  const heroLinkExternal = /^https:\/\//i.test(heroLink) && !/^https:\/\/(www\.)?nomadictownies\.com(\/|$)/i.test(heroLink);
+  const heroEyebrow = showingImages && Array.isArray(homeEyebrows) ? String(homeEyebrows[slide] || "").trim() : "";
+  const heroHeadline = showingImages && Array.isArray(homeHeadlines) ? String(homeHeadlines[slide] || "").trim() : "";
+  const heroHighlight = showingImages && Array.isArray(homeHighlights) ? String(homeHighlights[slide] || "").trim() : "";
+  const heroFacts = showingImages && Array.isArray(homeFacts) ? String(homeFacts[slide] || "").trim() : "";
+  const heroButtonLabel =
+    showingImages && Array.isArray(homeButtonLabels) && String(homeButtonLabels[slide] || "").trim()
+      ? String(homeButtonLabels[slide]).trim()
+      : "Book now";
+  const heroShowPrice = showingImages && Array.isArray(homeShowPrices) ? Boolean(homeShowPrices[slide]) : false;
+  const isTripHero = Boolean(heroHeadline);
+  const matchedTrip = isTripHero && heroShowPrice ? matchTripFromLink(heroLink, initialTrips) : null;
+  const heroPrice = matchedTrip && Number(matchedTrip.price) > 0 ? Number(matchedTrip.price) : 0;
+  const heroCtaHref = heroLink || "/experiences";
+  const heroLinkExternal = /^https:\/\//i.test(heroCtaHref) && !/^https:\/\/(www\.)?nomadictownies\.com(\/|$)/i.test(heroCtaHref);
+  const onHeroCtaClick = () => {
+    trackFunnel(FUNNEL_EVENTS.HERO_CTA_CLICK, {
+      banner_index: slide,
+      button_label: heroButtonLabel,
+      destination_url: heroCtaHref,
+      ...(matchedTrip ? tripParams(matchedTrip) : {}),
+    });
+  };
 
   return (
     <div className="ntv3">
@@ -76,8 +139,8 @@ const HomeV3 = ({ homebg, homeLinks = [], homeTexts = [], homeVideo, toggle, cat
 
       <EnquirNow opene={opene} setOpene={setOpene} toggelModele={toggelModele} />
 
-      {/* ── HERO (photo-only by default; shows text overlay only if set in admin) ── */}
-      <section className={`hero${heroLink ? " has-link" : ""}${heroText ? " has-text" : " hero--photo"}`}>
+      {/* ── HERO (coded Trip Hero if Headline set; legacy text if homeTexts set; else photo + Explore pill) ── */}
+      <section className={`hero${heroLink ? " has-link" : ""}${isTripHero ? " hero--trip" : heroText ? " has-text" : " hero--photo"}`}>
         {toggle && homeVideo ? (
           <video className="hero-media" src={homeVideo} autoPlay muted loop playsInline />
         ) : Array.isArray(homebg) && homebg.length > 0 ? (
@@ -101,16 +164,49 @@ const HomeV3 = ({ homebg, homeLinks = [], homeTexts = [], homeVideo, toggle, cat
         ) : (
           <div className="hero-media" style={{ background: "linear-gradient(145deg,#1a1410,#2c2018 40%,#3d2b1a 70%,#1a1208)" }} />
         )}
-        {heroText && <div className="hero-overlay" />}
+        {isTripHero ? <div className="hero-trip-overlay" /> : heroText ? <div className="hero-overlay" /> : null}
         {heroLink && (
           <a
             className="hero-link"
             href={heroLink}
-            aria-label={heroText || "Open this banner's page"}
+            aria-label={isTripHero ? `${heroHeadline}${heroHighlight ? ` ${heroHighlight}` : ""}` : heroText || "Open this banner's page"}
+            onClick={isTripHero ? onHeroCtaClick : undefined}
             {...(heroLinkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           />
         )}
-        {heroText ? (
+        {isTripHero ? (
+          <div className="hero-content hero-trip-content">
+            <div className="wrap">
+              <div className="hero-trip-block">
+                {heroEyebrow && <div className="hero-trip-eyebrow">{heroEyebrow}</div>}
+                <h1 className="hero-trip-h1">
+                  <span className="hero-trip-line1">{heroHeadline}</span>
+                  {heroHighlight && <span className="hero-trip-line2">{heroHighlight}</span>}
+                </h1>
+                {heroFacts && <p className="hero-trip-facts">{heroFacts}</p>}
+                <div className="hero-trip-actions">
+                  {heroPrice > 0 && (
+                    <div className="hero-trip-price">
+                      <span className="hero-trip-price-val">
+                        ₹{heroPrice.toLocaleString("en-IN")}
+                        <sup className="hero-trip-price-star">*</sup>
+                      </span>
+                      <span className="hero-trip-price-note">*Starting price per person</span>
+                    </div>
+                  )}
+                  <a
+                    className="hero-trip-btn"
+                    href={heroCtaHref}
+                    onClick={onHeroCtaClick}
+                    {...(heroLinkExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    {heroButtonLabel}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : heroText ? (
           <div className="hero-content">
             <div className="wrap">
               <h1 className="hero-h1">{heroText}</h1>
