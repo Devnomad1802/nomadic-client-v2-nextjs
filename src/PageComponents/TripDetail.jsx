@@ -841,7 +841,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
       {/* MOBILE STICKY CTA */}
       <div className="td-mcta" style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, display: "flex", alignItems: "center", gap: "12px", padding: "12px 16px", background: "var(--surface-card)", borderTop: "1px solid var(--ink-200)" }}>
         <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "19px", color: "var(--ink-900)" }}>₹ {trip.price}<sup style={{ fontSize: ".6em", fontWeight: 700, lineHeight: 0, verticalAlign: ".6em", marginLeft: "1px" }}>*</sup></div><div style={{ font: `400 11px/1 ${BODY}`, color: "var(--ink-600)" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</div></div>
-        <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ flex: "none", padding: "14px 30px", font: `700 14px/1 ${BODY}`, color: "#fff", background: cta.disabled ? "#C9BDB0" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer" }}>{cta.label}{!cta.disabled && " →"}</button>
+        <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ flex: "none", padding: "14px 30px", font: `700 14px/1 ${BODY}`, color: "var(--brand-on)", background: cta.disabled ? "var(--ink-300)" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer" }}>{cta.label}{!cta.disabled && " →"}</button>
       </div>
       {cta.isApproval && (
         <RequestToJoinModal open={cta.modalOpen} onClose={() => cta.setModalOpen(false)} onRequireLogin={() => setOpenL(true)} trip={raw} />
