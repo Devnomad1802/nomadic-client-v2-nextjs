@@ -11,9 +11,19 @@
   align-items: flex-end;
   gap: 6px;
   pointer-events: none;
+  transition: bottom 0.24s ease;
 }
 
-/* On mobile trip pages, keep Nomi well above the sticky Book/Enquire bar (.td-mcta). */
+/* On mobile homepage above the fold, sit cleanly above the Upcoming Trips
+ * filter chips and to the right of "View All Experiences →". Once scrolled,
+ * tuck smoothly back to the bottom-right corner. */
+@media (max-width: 767px) {
+  .nomi-wa.nomi-wa--home-top {
+    bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* On mobile trip pages, keep Nomi well above the sticky Book/Request bar (.td-mcta). */
 @media (max-width: 1039px) {
   .nomi-wa.nomi-wa--trip {
     bottom: calc(88px + env(safe-area-inset-bottom, 0px));
@@ -33,8 +43,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  max-width: 210px;
-  padding: 9px 11px 9px 13px;
+  max-width: 230px;
+  padding: 9px 10px 9px 13px;
   border-radius: 14px 14px 4px 14px;
   background: var(--surface, #FFFDF9);
   border: 1px solid var(--ink-200, #E6DDCF);
@@ -111,6 +121,43 @@
   animation: none;
 }
 
+/* Official WhatsApp badge on Nomi's top-right edge (22px mobile / 26px desktop). */
+.nomi-wa-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #25D366;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.nomi-wa-badge svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .nomi-wa-badge {
+    width: 26px;
+    height: 26px;
+    top: 2px;
+    right: 2px;
+  }
+  .nomi-wa-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 @keyframes nomi-bob {
   0%, 100% {
     transform: translateY(0);
@@ -132,6 +179,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nomi-wa {
+    transition: none !important;
+  }
   .nomi-wa-img {
     animation: none !important;
   }
