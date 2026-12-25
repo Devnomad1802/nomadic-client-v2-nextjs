@@ -263,7 +263,7 @@ const css = `
 .ps2-ghost{padding:14px;font-weight:700;font-size:14px;line-height:1;color:#221C17;background:#FFFDF9;border:1px solid #E6DDCF;border-radius:12px;cursor:pointer}
 .ps2-foot{margin:22px 0 0;text-align:center;font-size:12px;line-height:1.5;color:#9A9080}
 .ps-cta{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-.ps-cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(207,74,44,.3);background:#C0421F}
+.ps-cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(207,74,44,.3);background:var(--brand-700)}
 .ps-ghost{transition:background .16s ease,border-color .16s ease}
 .ps-ghost:hover{background:#FBF6EE;border-color:#CF4A2C}
 @keyframes psPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}

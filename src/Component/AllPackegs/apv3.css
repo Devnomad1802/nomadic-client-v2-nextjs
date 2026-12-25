@@ -72,7 +72,7 @@
 .apv3 .ap-search {
   display: flex;
   align-items: center;
-  background: #fff;
+  background: var(--surface-card);
   border-radius: 14px;
   max-width: 600px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, .22);
@@ -145,7 +145,7 @@
 
 /* stats bar */
 .apv3 .ap-stats {
-  background: #fff;
+  background: var(--surface-card);
   border-bottom: 1px solid var(--line);
   padding: 18px 0
 }
@@ -200,7 +200,7 @@
   position: sticky;
   top: 68px;
   z-index: 990;
-  background: rgba(255, 255, 255, .97);
+  background: var(--surface-card);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
   padding: 14px 0
@@ -234,7 +234,7 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat calc(100% - 12px) center;
+  background: var(--surface-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat calc(100% - 12px) center;
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -265,7 +265,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: #fff;
+  background: var(--surface-card);
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 12.5px;
@@ -317,7 +317,7 @@
   position: absolute;
   top: 14px;
   right: 0;
-  background: #fff;
+  background: var(--surface-card);
   border-radius: 8px 0 0 8px;
   padding: 6px 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
@@ -390,7 +390,7 @@
 .apv3 .trend-card {
   min-width: 320px;
   max-width: 320px;
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--r-lg);
   overflow: hidden;
   box-shadow: var(--sh);
@@ -427,7 +427,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: #fff;
+  background: var(--surface-card);
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 12.5px;

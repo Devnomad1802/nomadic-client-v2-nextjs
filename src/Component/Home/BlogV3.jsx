@@ -20,7 +20,7 @@ const BlogV3 = ({ initialBlogs = [] }) => {
   if (!blogs.length) return null;
 
   return (
-    <section className="section" style={{ background: "#fff" }}>
+    <section className="section" style={{ background: "var(--surface)" }}>
       <div className="wrap">
         <div className="sec-head" style={{ marginBottom: 36 }}>
           <div>

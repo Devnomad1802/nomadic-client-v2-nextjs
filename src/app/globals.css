@@ -4,58 +4,86 @@
   --serif: var(--font-newsreader), "Newsreader", Georgia, serif;
   --zingscript: var(--font-zingscript), "ZingScriptRust-SemiBoldDemo", cursive;
 
-  /* ── Design tokens (single source of truth) — see docs/BRAND-COLOR-AUDIT.md.
-       PR1 wires the tokens + aliases; later PRs migrate hardcoded hex to them. */
-  /* brand (clay) */
+  /* ── Design tokens (single source of truth) — Terracotta Classic (default) ──
+     Every theme overrides these core tokens on <html data-theme="...">.
+     Brand orange stays on buttons, prices, and key highlights (60-30-10). */
+
+  /* Brand (3 shades + accessible foreground) */
   --brand-50: #FDF3EE;
   --brand-100: #F6E4DC;
-  --brand-500: #E9622F;  /* bright — gradients/decor only, never text */
-  --brand-600: #CF4A2C;  /* PRIMARY — CTAs, links, active */
+  --brand-500: #E9622F;  /* bright — decor/highlights, Midnight main */
+  --brand-600: #CF4A2C;  /* PRIMARY — CTAs, links, active, prices */
   --brand-700: #B83F23;  /* hover / pressed */
+  --brand-on:  #FFFFFF;  /* text/icon on solid --brand-600 button */
 
-  /* warm ink neutrals */
-  --ink-900: #221C17;
-  --ink-800: #3C3228;
-  --ink-700: #5A5247;
-  --ink-600: #726A5E;
-  --ink-500: #8A8073;
-  --ink-400: #A89C8A;
-  --ink-300: #D8CFC0;
-  --ink-200: #E6DDCF;
-  --ink-100: #F1EADD;
-  --ink-50:  #F4EEE4;
+  /* Neutrals — surfaces */
+  --surface:      #FFFDF9;  /* page background */
+  --surface-card: #FFFFFF;  /* card background */
+  --surface-soft: #FBF6EE;  /* soft section / subtle tint */
+  --surface-dark: #221C17;  /* dark section / footer / hero backdrop */
 
-  /* surfaces */
-  --surface: #FFFDF9;
-  --surface-soft: #FBF6EE;
-  --surface-dark: #221C17;
+  /* Neutrals — ink & borders */
+  --ink-900: #221C17;  /* headings */
+  --ink-800: #3C3228;  /* strong text / charcoal */
+  --ink-700: #5A5247;  /* body text */
+  --ink-600: #726A5E;  /* muted text */
+  --ink-500: #8A8073;  /* subtle meta text */
+  --ink-400: #A89C8A;  /* placeholder */
+  --ink-300: #D8CFC0;  /* strong border */
+  --ink-200: #E6DDCF;  /* default border */
+  --ink-100: #F1EADD;  /* soft divider */
+  --ink-50:  #F4EEE4;  /* warm tint surface */
 
-  /* semantics (one each) */
+  /* Text on --surface-dark sections (footer, dark hero bands) */
+  --dark-text:  #F4EEE4;
+  --dark-muted: #A89C8A;
+
+  /* Semantics (4 status + 1 rating + secondary theme accent) */
   --success: #2E7D4F;  --success-tint: #E4F4EA;
   --warning: #C8941E;  --warning-tint: #FBF3E4;
   --error:   #C0392B;  --error-tint:   #FDF4F1;
   --info:    #3D6B8A;  --info-tint:    #EAF1F6;
   --rating:  #F0A03C;  /* stars only */
+  --accent-secondary: #2E7D4F;
 
-  /* Back-compat aliases — the 13 private token sets across the app point here.
-     Later PRs replace raw hex directly; these keep everything working meanwhile. */
+  /* Swiper controls follow brand orange across every theme */
+  --swiper-theme-color: var(--brand-600);
+
+  /* Global back-compat aliases — all page scopes read from here */
   --orange: var(--brand-600);
   --orange-hover: var(--brand-700);
   --orange-light: var(--brand-500);
+  --orange-tint: var(--brand-50);
+  --orange-tint-2: var(--brand-100);
+  --charcoal: var(--ink-800);
   --accent: var(--brand-600);
   --accent-2: var(--brand-500);
+  --accent-dark: var(--brand-700);
   --text: var(--ink-700);
-  --text-dark: var(--ink-800);
+  --text-dark: var(--ink-900);
   --text-light: var(--ink-600);
   --text-lighter: var(--ink-500);
+  --body-c: var(--ink-800);
+  --sub: var(--ink-700);
+  --ink: var(--ink-900);
+  --muted: var(--ink-600);
+  --muted2: var(--ink-500);
+  --placeholder: var(--ink-400);
   --line: var(--ink-200);
   --line-soft: var(--ink-100);
+  --bg: var(--surface);
   --bg-soft: var(--surface-soft);
+  --bg-cream: var(--surface-soft);
+  --cream: var(--ink-50);
+  --cream-soft: var(--surface);
+  --card: var(--surface-card);
   --green: var(--success);
+  --green-tint: var(--success-tint);
+  --amber: var(--rating);
+  --gold: var(--rating);
+  --err: var(--error);
 
-  /* ── Layout primitives (SYS-008) — additive foundation tokens.
-     8px spacing scale, radius scale, elevation scale. Adopt incrementally;
-     adding them changes nothing until a component references them. */
+  /* ── Layout primitives (SYS-008) ── */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -76,15 +104,177 @@
   --elevation-2: 0 6px 16px -8px rgba(34, 28, 23, .18);
   --elevation-3: 0 24px 60px -20px rgba(0, 0, 0, .35);
 
-  /* Shared card surface tokens — single source for trip/host/category cards,
-     which previously each redefined these privately per scope (SYS-008).
-     Values match the established look, so adopting them changes nothing
-     visually; they just unify the definitions. */
   --card-radius: 20px;
   --card-shadow-rest: 0 1px 3px rgba(0, 0, 0, .08), 0 4px 12px rgba(0, 0, 0, .05);
   --card-shadow-hover: 0 20px 48px rgba(0, 0, 0, .14), 0 4px 12px rgba(0, 0, 0, .06);
   --card-shadow-md: 0 4px 20px rgba(0, 0, 0, .1), 0 1px 4px rgba(0, 0, 0, .06);
   --card-shadow-soft: 0 10px 28px -14px rgba(31, 39, 51, .2), 0 1px 4px -1px rgba(31, 39, 51, .04);
+}
+
+/* ── Theme 2: Monsoon Teal ──────────────────────────────────────────────── */
+html[data-theme="monsoon"] {
+  --brand-50: #FDF3EE;
+  --brand-100: #F6E4DC;
+  --brand-500: #E9622F;
+  --brand-600: #CF4A2C;
+  --brand-700: #B83F23;
+  --brand-on:  #FFFFFF;
+
+  --surface:      #F7FBFA;
+  --surface-card: #FFFFFF;
+  --surface-soft: #EAF4F2;
+  --surface-dark: #12302E;
+
+  --ink-900: #12302E;
+  --ink-800: #1E423F;
+  --ink-700: #3E5654;
+  --ink-600: #4D6664;
+  --ink-500: #5E7674;
+  --ink-400: #87A09D;
+  --ink-300: #BDD4D0;
+  --ink-200: #D3E4E1;
+  --ink-100: #E3F0ED;
+  --ink-50:  #EAF4F2;
+
+  --dark-text:  #F4FAF9;
+  --dark-muted: #A6C1BD;
+  --accent-secondary: #1F6F6B;
+}
+
+/* ── Theme 3: Desert Sand ───────────────────────────────────────────────── */
+html[data-theme="desert"] {
+  --brand-50: #FDF3EE;
+  --brand-100: #F6E4DC;
+  --brand-500: #E9622F;
+  --brand-600: #CF4A2C;
+  --brand-700: #B83F23;
+  --brand-on:  #FFFFFF;
+
+  --surface:      #FBF5EA;
+  --surface-card: #FFFDF8;
+  --surface-soft: #F3E6D0;
+  --surface-dark: #3B2A1E;
+
+  --ink-900: #3B2A1E;
+  --ink-800: #4B3728;
+  --ink-700: #5E4A3A;
+  --ink-600: #6E5947;
+  --ink-500: #7D6855;
+  --ink-400: #A58F79;
+  --ink-300: #D8C4A6;
+  --ink-200: #E6D5BB;
+  --ink-100: #EFE2CD;
+  --ink-50:  #F3E6D0;
+
+  --dark-text:  #FBF5EA;
+  --dark-muted: #C8B49B;
+  --accent-secondary: #C8941E;
+}
+
+/* ── Theme 4: Midnight (dark) ───────────────────────────────────────────── */
+html[data-theme="midnight"] {
+  color-scheme: dark;
+
+  --brand-50:  #2E2019;
+  --brand-100: #3D291E;
+  --brand-500: #F07B4E;
+  --brand-600: #E9622F;  /* lifted for AA contrast on dark surfaces */
+  --brand-700: #CF4A2C;  /* pressed/hover on dark stays legible */
+  --brand-on:  #16130F;  /* 5.51:1 contrast on #E9622F */
+
+  --surface:      #16130F;
+  --surface-card: #221C17;
+  --surface-soft: #221C17;
+  --surface-dark: #0E0C0A;
+
+  --ink-900: #F4EEE4;
+  --ink-800: #E6DDCF;
+  --ink-700: #D8CFC0;
+  --ink-600: #BFB4A3;
+  --ink-500: #A89C8A;
+  --ink-400: #8A8073;
+  --ink-300: #4C4034;
+  --ink-200: #3C3228;
+  --ink-100: #2C241E;
+  --ink-50:  #2A231D;
+
+  --dark-text:  #F4EEE4;
+  --dark-muted: #A89C8A;
+
+  --success: #5FCF9B;  --success-tint: #173326;
+  --warning: #F0B84D;  --warning-tint: #352915;
+  --error:   #F07B6E;  --error-tint:   #3B1F1B;
+  --info:    #7BB4D9;  --info-tint:    #192B38;
+  --rating:  #F0A03C;
+  --accent-secondary: #5FCF9B;
+
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --elevation-2: 0 6px 18px -8px rgba(0, 0, 0, .55);
+  --elevation-3: 0 24px 60px -20px rgba(0, 0, 0, .75);
+  --card-shadow-rest: 0 1px 3px rgba(0, 0, 0, .45), 0 4px 12px rgba(0, 0, 0, .28);
+  --card-shadow-hover: 0 20px 48px rgba(0, 0, 0, .62), 0 4px 12px rgba(0, 0, 0, .35);
+  --card-shadow-md: 0 4px 20px rgba(0, 0, 0, .45), 0 1px 4px rgba(0, 0, 0, .3);
+  --card-shadow-soft: 0 10px 28px -14px rgba(0, 0, 0, .55), 0 1px 4px -1px rgba(0, 0, 0, .3);
+}
+
+/* ── Theme 5: Himalayan Slate ───────────────────────────────────────────── */
+html[data-theme="slate"] {
+  --brand-50: #FDF3EE;
+  --brand-100: #F6E4DC;
+  --brand-500: #E9622F;
+  --brand-600: #CF4A2C;
+  --brand-700: #B83F23;
+  --brand-on:  #FFFFFF;
+
+  --surface:      #F6F8FA;
+  --surface-card: #FFFFFF;
+  --surface-soft: #EAEFF4;
+  --surface-dark: #1E2A36;
+
+  --ink-900: #1E2A36;
+  --ink-800: #303E4D;
+  --ink-700: #4A5868;
+  --ink-600: #566575;
+  --ink-500: #667586;
+  --ink-400: #8B98A6;
+  --ink-300: #C3CFD9;
+  --ink-200: #D6DEE7;
+  --ink-100: #E5EBF1;
+  --ink-50:  #EAEFF4;
+
+  --dark-text:  #F0F4F8;
+  --dark-muted: #A9B7C6;
+  --accent-secondary: #3D6B8A;
+}
+
+/* ── Theme 6: Charcoal & White ──────────────────────────────────────────── */
+html[data-theme="charcoal"] {
+  --brand-50: #FDF3EE;
+  --brand-100: #F6E4DC;
+  --brand-500: #E9622F;
+  --brand-600: #CF4A2C;
+  --brand-700: #B83F23;
+  --brand-on:  #FFFFFF;
+
+  --surface:      #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-soft: #F5F5F4;
+  --surface-dark: #2B2B2B;
+
+  --ink-900: #1F1F1F;
+  --ink-800: #333333;
+  --ink-700: #4A4A4A;
+  --ink-600: #636363;
+  --ink-500: #737373;
+  --ink-400: #999999;
+  --ink-300: #D4D4D4;
+  --ink-200: #E5E5E5;
+  --ink-100: #EFEFEF;
+  --ink-50:  #F5F5F4;
+
+  --dark-text:  #F5F5F4;
+  --dark-muted: #B5B5B5;
+  --accent-secondary: #4A4A4A;
 }
 
 /* Missing focus system — visible keyboard focus everywhere (a11y fix). */
@@ -98,6 +288,8 @@ body {
   padding: 0px;
   box-sizing: border-box;
   font-family: var(--inter);
+  background-color: var(--surface);
+  color: var(--ink-700);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -112,6 +304,46 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  background-color: var(--surface);
+}
+
+/* Ensure form controls and Midnight theme surfaces stay legible */
+html[data-theme="midnight"] input,
+html[data-theme="midnight"] textarea,
+html[data-theme="midnight"] select {
+  background-color: var(--surface-card);
+  color: var(--ink-900);
+  border-color: var(--ink-200);
+}
+
+html[data-theme="midnight"] input::placeholder,
+html[data-theme="midnight"] textarea::placeholder {
+  color: var(--ink-400);
+}
+
+html[data-theme="midnight"] .MuiPaper-root,
+html[data-theme="midnight"] .MuiMenu-paper,
+html[data-theme="midnight"] .MuiPopover-paper,
+html[data-theme="midnight"] .MuiDialog-paper,
+html[data-theme="midnight"] .MuiDrawer-paper {
+  background-color: var(--surface-card);
+  color: var(--ink-700);
+}
+
+html[data-theme="midnight"] .MuiAppBar-root {
+  background-color: rgba(22, 19, 15, 0.94);
+  color: var(--ink-900);
+}
+
+/* Swap Navbar logo wordmark cleanly for dark mode with zero SSR flash */
+.nt-logo-dark {
+  display: none;
+}
+html[data-theme="midnight"] .nt-logo-light {
+  display: none;
+}
+html[data-theme="midnight"] .nt-logo-dark {
+  display: block;
 }
 
 /* Better image rendering */
@@ -126,16 +358,16 @@ img {
   width: 0;
   height: 3px;
   margin-top: 15px;
-  color: #CF4A2C;
-  background: #CF4A2C;
+  color: var(--brand-600);
+  background: var(--brand-600);
   transition: width 0.3s;
 }
 
 .cool-link:hover::after {
   width: 100%;
 }
-/* Custom container */
 
+/* Custom container */
 .custom-container {
   padding: 16px;
 }
@@ -147,16 +379,13 @@ img {
   font-size: 40px;
   text-align: center;
   margin-right: 12px;
-  border: 1px solid black;
+  border: 1px solid var(--ink-900);
   text-transform: uppercase;
+  background: var(--surface-card);
+  color: var(--ink-900);
 }
 
-/* Global reduced-motion guard (Phase 5, WCAG 2.3.3).
-   Single source so every CSS animation/transition/auto-scroll across the app
-   honours the OS "reduce motion" setting — not just the few components that
-   had their own @media block. Near-instant (0.01ms) rather than 0 so JS that
-   waits on transitionend/animationend still fires. framer-motion is handled
-   separately via <MotionConfig reducedMotion="user"> at the provider root. */
+/* Global reduced-motion guard (Phase 5, WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -6,7 +6,7 @@
     margin-bottom: 0 !important;
     padding-left: 48px;
     margin-left: 0;
-    background: #FFFFFF;
+    background: var(--surface-card);
     border: 1px solid #CACACA;
     border-radius: 5px;
     line-height: 25px;

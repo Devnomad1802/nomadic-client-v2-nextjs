@@ -252,7 +252,7 @@ const AllPackagesV3 = ({ allpkgbg }) => {
                       {trip.cardImage ? <img className="tc-img-inner" src={trip.cardImage} alt={trip.title} loading="lazy" onError={(e) => { const p = e.currentTarget.parentElement; if (p) p.style.background = "linear-gradient(135deg,#1a3020,#2d6b4a)"; e.currentTarget.style.display = "none"; }} /> : <div className="tc-img-inner" style={{ background: "linear-gradient(135deg,#1a3020,#2d6b4a)" }} />}
                       <button className={`tc-fav${isSaved(trip._id) ? " on" : ""}`} aria-label={isSaved(trip._id) ? "Remove from saved" : "Save"} aria-pressed={isSaved(trip._id)} onClick={(e) => toggle(trip._id, e)}><FavoriteIcon sx={{ fontSize: 14 }} /></button>
                       {trip.tripOff ? <span className="tc-off">{trip.tripOff}% OFF</span> : null}
-                      <div className="tc-rating"><StarIcon sx={{ fontSize: 12, color: "#f5a623" }} />{avgRating(trip).toFixed(1)}</div>
+                      <div className="tc-rating"><StarIcon sx={{ fontSize: 12, color: "var(--rating)" }} />{avgRating(trip).toFixed(1)}</div>
                       {tags.length > 0 && <div className="tc-tags">{tags.map((t, i) => <span className="tc-tag" key={i}>{t}</span>)}</div>}
                     </div>
                     <div className="tc-body">
@@ -304,7 +304,7 @@ const AllPackagesV3 = ({ allpkgbg }) => {
                   <div key={item?._id || i} className="trend-card">
                     <div className="trend-img">
                       {item?.cardImage ? <img src={item.cardImage} alt={item?.title} loading="lazy" onError={(e) => { const p = e.currentTarget.parentElement; if (p) p.style.background = "linear-gradient(135deg,#1a2c5c,#2d4b9f)"; e.currentTarget.style.display = "none"; }} /> : <div style={{ width: "100%", height: "100%", background: "linear-gradient(135deg,#1a2c5c,#2d4b9f)" }} />}
-                      <div className="trend-rating"><StarIcon sx={{ fontSize: 12, color: "#f5a623" }} />{avgRating(item).toFixed(1)}</div>
+                      <div className="trend-rating"><StarIcon sx={{ fontSize: 12, color: "var(--rating)" }} />{avgRating(item).toFixed(1)}</div>
                       {item?.price ? <div className="trend-price-tag"><span>₹{Number(item.price).toLocaleString("en-IN")}<sup className="price-star">*</sup> / person</span></div> : null}
                     </div>
                     <div className="trend-body">
@@ -338,7 +338,7 @@ const AllPackagesV3 = ({ allpkgbg }) => {
               {reviews.map((rev, i) => (
                 <SwiperSlide key={rev?._id || i} style={{ height: "auto" }}>
                   <div className="testi">
-                    <div className="testi-stars">{[1,2,3,4,5].map((s)=><StarIcon key={s} sx={{ fontSize: 16, color: s <= Math.round(avgRating(rev)) ? "#f5a623" : "#E6DDCF" }} />)}</div>
+                    <div className="testi-stars">{[1,2,3,4,5].map((s)=><StarIcon key={s} sx={{ fontSize: 16, color: s <= Math.round(avgRating(rev)) ? "var(--rating)" : "#E6DDCF" }} />)}</div>
                     <p className="testi-text">&ldquo;{rev?.Review}&rdquo;</p>
                     <div className="testi-person">
                       <div className="testi-avatar">{rev?.Profile_Image ? <img src={rev.Profile_Image} alt={rev?.Name} /> : initial(rev?.Name)}</div>

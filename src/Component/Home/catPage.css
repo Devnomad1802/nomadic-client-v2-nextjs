@@ -1,20 +1,20 @@
 /* Category Page — scoped under .catpg (from the Category Page design) */
 .catpg {
-  --orange: #CF4A2C;
-  --orange-hover: #B53D1F;
-  --orange-tint: #FDF3EE;
-  --orange-tint-2: #FBEAE3;
-  --charcoal: #3C3228;
-  --text-dark: #3C3228;
-  --text: #5A5247;
-  --text-light: #726A5E;
-  --text-lighter: #8A8073;
-  --line: #E6DDCF;
-  --line-soft: #F1EADD;
-  --bg: #fff;
+  --orange: var(--brand-600);
+  --orange-hover: var(--brand-700);
+  --orange-tint: var(--brand-50);
+  --orange-tint-2: var(--brand-100);
+  --charcoal: var(--ink-800);
+  --text-dark: var(--ink-900);
+  --text: var(--ink-700);
+  --text-light: var(--ink-600);
+  --text-lighter: var(--ink-500);
+  --line: var(--ink-200);
+  --line-soft: var(--ink-100);
+  --bg: var(--surface);
   --bg-soft: var(--orange-tint);
-  --bg-cream: #FAF7F2;
-  --amber: #f59e0b;
+  --bg-cream: var(--surface-soft);
+  --amber: var(--rating);
   --sh-md: var(--card-shadow-soft); /* shared card token (globals.css) */
   font-family: var(--inter);
   color: var(--text);
@@ -87,7 +87,7 @@
   min-height: 340px;
   display: flex;
   align-items: flex-end;
-  background: #0a1a24
+  background: var(--surface-dark)
 }
 
 .catpg .cat-hero img {
@@ -205,7 +205,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .9);
+  background: var(--surface-card);
+  color: var(--ink-900);
   display: grid;
   place-items: center;
   color: var(--text);
@@ -215,7 +216,7 @@
 }
 
 .catpg .back-btn:hover {
-  background: #fff
+  background: var(--surface-card)
 }
 
 /* toolbar */
@@ -251,7 +252,7 @@
   border: 1.5px solid var(--line);
   border-radius: 12px;
   padding: 9px 14px;
-  background: #fff;
+  background: var(--surface-card);
   font-size: 13.5px;
   font-weight: 600;
   color: var(--text-dark);
@@ -302,7 +303,7 @@
 .catpg .trip {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: 18px;
   overflow: hidden;
@@ -345,7 +346,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  background: rgba(255, 255, 255, .95);
+  background: var(--surface-card);
   backdrop-filter: blur(4px);
   font-size: 12.5px;
   font-weight: 700;
@@ -521,7 +522,7 @@
 }
 
 .catpg .btn-ghost {
-  background: #fff;
+  background: var(--surface-card);
   color: var(--text-dark);
   border: 1.5px solid var(--line)
 }
@@ -564,7 +565,7 @@
   min-width: 180px;
   padding: 12px 16px;
   border: 1.5px solid var(--line);
-  background: #fff;
+  background: var(--surface-card);
   border-radius: 999px;
   font-family: inherit;
   font-size: 14px;
@@ -619,7 +620,7 @@
   align-items: center;
   gap: 8px;
   border: 1.5px solid var(--line);
-  background: #fff;
+  background: var(--surface-card);
   border-radius: 999px;
   padding: 11px 20px;
   font-size: 14px;
@@ -723,7 +724,7 @@
 }
 
 .catpg .review-card {
-  background: #fff;
+  background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 26px 24px;

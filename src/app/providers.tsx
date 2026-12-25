@@ -49,7 +49,7 @@ export default function ClientProviders({
       {bare ? (
         <Suspense fallback={<Loading isLoading={true} />}>{children}</Suspense>
       ) : (
-        <Box sx={{ background: "#fff" }}>
+        <Box sx={{ background: "var(--surface)", color: "var(--ink-700)" }}>
           <Navbar />
           <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh", width: "100%" }}>
             <Box sx={{ flexGrow: 1 }}>

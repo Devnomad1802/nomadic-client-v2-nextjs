@@ -273,7 +273,7 @@ const HomeV3 = ({
       <CategoriesV3 carousel sectionTitle={categorySectionTitle} sectionSubtitle={categorySectionSubtitle} initialCategories={initialCategories} initialTrips={initialTrips} />
 
       {/* ── WHY NOMADIC TOWNIES ── */}
-      <section className="section" style={{ background: "#fff" }}>
+      <section className="section" style={{ background: "var(--surface)" }}>
         <div className="wrap">
           <div style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 52px" }}>
             <div className="section-label" style={{ justifyContent: "center" }}>
@@ -294,8 +294,8 @@ const HomeV3 = ({
         </div>
       </section>
 
-      {/* ── ABOUT (warm peach gradient, per HTML design) ── */}
-      <section className="section" style={{ background: "linear-gradient(135deg,#FDF0EB 0%,#FBDDD0 55%,#F5C4AE 100%)", position: "relative", overflow: "hidden" }}>
+      {/* ── ABOUT (warm peach gradient on light themes, deep tint on dark) ── */}
+      <section className="section about-band" style={{ position: "relative", overflow: "hidden" }}>
         <div className="wrap">
           <div className="about-grid" style={{ textAlign: "left" }}>
             <div>

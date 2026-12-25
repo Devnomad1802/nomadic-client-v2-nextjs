@@ -3,12 +3,12 @@
   /* brand + shadow point at the global single-source tokens (globals.css);
      hover was a bespoke #B53D1F, now the canonical --brand-700 like everywhere else */
   --orange:var(--brand-600); --orange-hover:var(--brand-700);
-  --orange-tint:var(--brand-50); --orange-tint-2:#FBEAE3;
-  --text-dark:#3C3228; --text:#5A5247; --text-light:#726A5E; --text-lighter:#8A8073;
-  --line:#E6DDCF; --line-soft:#F1EADD;
-  --bg-soft:var(--orange-tint); --bg-cream:#FAF7F2;
+  --orange-tint:var(--brand-50); --orange-tint-2: var(--brand-100);
+  --text-dark: var(--ink-900); --text: var(--ink-700); --text-light: var(--ink-600); --text-lighter: var(--ink-500);
+  --line: var(--ink-200); --line-soft: var(--ink-100);
+  --bg-soft:var(--orange-tint); --bg-cream: var(--surface-soft);
   --sh-md:var(--card-shadow-soft);
-  font-family:var(--inter);color:var(--text);background:#fff;text-align:left;line-height:1.5;
+  font-family:var(--inter);color:var(--text);background:var(--surface-card);text-align:left;line-height:1.5;
 }
 .blogpg *,.blogpg *::before,.blogpg *::after{box-sizing:border-box}
 .blogpg h1,.blogpg h2,.blogpg h3,.blogpg h4,.blogpg p{margin:0}
@@ -38,12 +38,12 @@
 .blogpg .toolbar{display:flex;gap:12px;align-items:center;margin-top:36px;flex-wrap:wrap}
 .blogpg .search-box{position:relative;flex:1;min-width:260px;max-width:380px}
 .blogpg .search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-lighter)}
-.blogpg .search-box input{width:100%;padding:13px 14px 13px 42px;border:1.5px solid var(--line);border-radius:999px;font-family:inherit;font-size:14px;color:var(--text-dark);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.blogpg .search-box input{width:100%;padding:13px 14px 13px 42px;border:1.5px solid var(--line);border-radius:999px;font-family:inherit;font-size:14px;color:var(--text-dark);background:var(--surface-card);outline:none;transition:border-color .15s,box-shadow .15s}
 .blogpg .search-box input::placeholder{color:var(--text-lighter)}
 .blogpg .search-box input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(205,72,42,.1)}
 .blogpg .filter-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
 .blogpg .filter-chips::-webkit-scrollbar{display:none}
-.blogpg .chip{flex-shrink:0;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:all .15s;white-space:nowrap}
+.blogpg .chip{flex-shrink:0;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-card);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:all .15s;white-space:nowrap}
 .blogpg .chip:hover{border-color:var(--text-dark);color:var(--text-dark)}
 .blogpg .chip.on{background:var(--text-dark);color:#fff;border-color:var(--text-dark)}
 
@@ -88,7 +88,7 @@
 .blogpg .story:hover .story-img{transform:translateY(-3px)}
 .blogpg .story:hover .story-img .ph,.blogpg .story:hover .story-img img{transform:scale(1.06)}
 .blogpg .story-img .ph,.blogpg .story-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.blogpg .story-pill{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.96);color:var(--text-dark);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.blogpg .story-pill{position:absolute;top:14px;left:14px;background:var(--surface-card);color:var(--ink-900);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
 .blogpg .story-body{padding:0 4px}
 .blogpg .story-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-light);font-weight:500;margin-bottom:8px;letter-spacing:.02em}
 .blogpg .story-meta-dot{width:3px;height:3px;background:var(--text-lighter);border-radius:50%}
@@ -123,7 +123,7 @@
 .blogpg .newsletter h2{font-family:var(--playfair);font-size:34px;font-weight:700;color:var(--text-dark);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
 .blogpg .newsletter p{font-size:15px;color:var(--text);line-height:1.55;max-width:380px}
 .blogpg .newsletter-form{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap}
-.blogpg .newsletter-form input{flex:1;min-width:200px;padding:15px 18px;border:1.5px solid #fff;background:#fff;border-radius:999px;font-family:inherit;font-size:14px;color:var(--text-dark);outline:none}
+.blogpg .newsletter-form input{flex:1;min-width:200px;padding:15px 18px;border:1.5px solid #fff;background:var(--surface-card);border-radius:999px;font-family:inherit;font-size:14px;color:var(--text-dark);outline:none}
 .blogpg .newsletter-form input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(205,72,42,.12)}
 .blogpg .newsletter-form button{background:var(--orange);color:#fff;padding:15px 28px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 10px 18px -8px rgba(205,72,42,.55);transition:background .15s,transform .12s;white-space:nowrap}
 .blogpg .newsletter-form button:hover{background:var(--orange-hover);transform:translateY(-1px)}
@@ -131,7 +131,7 @@
 
 /* pagination */
 .blogpg .pagination{display:flex;justify-content:center;gap:6px;margin-top:48px}
-.blogpg .pg{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:13.5px;font-weight:600;color:var(--text);border:1px solid var(--line);background:#fff;cursor:pointer;transition:all .15s}
+.blogpg .pg{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:13.5px;font-weight:600;color:var(--text);border:1px solid var(--line);background:var(--surface-card);cursor:pointer;transition:all .15s}
 .blogpg .pg:hover{border-color:var(--text-dark);color:var(--text-dark)}
 .blogpg .pg.on{background:var(--text-dark);color:#fff;border-color:var(--text-dark)}
 .blogpg .pg.arrow{color:var(--text-light)}

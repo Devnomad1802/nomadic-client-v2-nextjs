@@ -5,7 +5,7 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Script from "next/script";
 import ClientProviders from "./providers";
 import SeoFooterLinks from "@/Component/SeoFooterLinks";
-import { getFestiveTheme } from "@/utils/serverFetch";
+import { getFestiveTheme, getSiteTheme } from "@/utils/serverFetch";
 import "./globals.css";
 
 const inter = Inter({
@@ -90,10 +90,14 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialFestiveTheme = await getFestiveTheme();
+  const [initialFestiveTheme, initialSiteTheme] = await Promise.all([
+    getFestiveTheme(),
+    getSiteTheme(),
+  ]);
   return (
     <html
       lang="en"
+      data-theme={initialSiteTheme}
       className={`${inter.variable} ${playfair.variable} ${playfairDisplay.variable} ${newsreader.variable} ${zingScript.variable}`}
     >
       <head>

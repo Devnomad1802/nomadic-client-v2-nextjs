@@ -44,18 +44,18 @@ import EssentialCard from "./TravelEssentials/EssentialCard";
 import "../PageComponents/travelEssentials.css";
 import Footer from "./Footer";
 
-// ─── Brand tokens ─────────────────────────────────────────────
-const ORANGE = "#CF4A2C";       // --brand-600
-const ORANGE_HOVER = "#B83F23"; // --brand-700 (was #B53D1F) — canonical site-wide hover
-const ORANGE_TINT = "#FDF3EE";
-const ORANGE_TINT2 = "#FBEAE3";
-const TEXT_DARK = "#3C3228";
-const TEXT = "#5A5247";
-const TEXT_LIGHT = "#726A5E";
-const TEXT_LIGHTER = "#8A8073";
-const LINE = "#E6DDCF";
-const LINE_SOFT = "#F1EADD";
-const BG_CREAM = "#FAF7F2";
+// ─── Brand tokens (global CSS variables) ──────────────────────
+const ORANGE = "var(--brand-600)";
+const ORANGE_HOVER = "var(--brand-700)";
+const ORANGE_TINT = "var(--brand-50)";
+const ORANGE_TINT2 = "var(--brand-100)";
+const TEXT_DARK = "var(--ink-900)";
+const TEXT = "var(--ink-700)";
+const TEXT_LIGHT = "var(--ink-600)";
+const TEXT_LIGHTER = "var(--ink-500)";
+const LINE = "var(--ink-200)";
+const LINE_SOFT = "var(--ink-100)";
+const BG_CREAM = "var(--surface-soft)";
 const PLAYFAIR = `"Playfair Display", Georgia, serif`;
 const SERIF = `"Newsreader", Georgia, serif`;
 const INTER = `"Inter", system-ui, sans-serif`;
@@ -295,7 +295,7 @@ const ShareRail = ({ url, title }) => {
   };
   const copy = () => navigator.clipboard?.writeText(url);
   const btnSx = {
-    width: 44, height: 44, border: `1.5px solid ${LINE}`, bgcolor: "#fff",
+    width: 44, height: 44, border: `1.5px solid ${LINE}`, bgcolor: "var(--surface)",
     color: TEXT_LIGHT, transition: "all .15s",
     "&:hover": { borderColor: ORANGE, color: ORANGE, transform: "translateY(-2px)" },
   };
@@ -465,7 +465,7 @@ const NewsletterInline = () => {
       }}>
         <Box component="input" type="email" required placeholder="you@email.com" sx={{
           flex: 1, minWidth: 200, padding: "13px 18px",
-          border: "1.5px solid #fff", bgcolor: "#fff", borderRadius: "999px",
+          border: "1.5px solid #fff", bgcolor: "var(--surface)", borderRadius: "999px",
           fontFamily: INTER, fontSize: 14, color: TEXT_DARK, outline: "none",
           "&:focus": { borderColor: ORANGE },
         }} />
@@ -538,7 +538,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
   const pageUrl = typeof window !== "undefined" ? window.location.href : `https://www.nomadictownies.com/blog/${activeSlug}`;
 
   return (
-    <Box sx={{ fontFamily: INTER, color: TEXT, bgcolor: "#fff", minHeight: "100vh",
+    <Box sx={{ fontFamily: INTER, color: TEXT, bgcolor: "var(--surface)", minHeight: "100vh",
       // Theme/global CSS centers text — force left by default, let Typography inherit
       // their container (cover=left, newsletter/author cards set their own center).
       textAlign: "left",
@@ -554,7 +554,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
         <Box sx={{
           position: "relative", display: "flex", alignItems: "flex-end",
           minHeight: { xs: 480, md: 580 }, borderRadius: { xs: "20px", md: "28px" },
-          overflow: "hidden", bgcolor: "#0a1a24",
+          overflow: "hidden", bgcolor: "var(--surface-dark)",
           "&::after": {
             content: '""', position: "absolute", inset: 0, zIndex: 2,
             background: "linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.85) 100%)",
@@ -656,7 +656,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
                 <Box sx={{ fontSize: 13, color: TEXT_LIGHT, mr: 0.5, fontWeight: 500 }}>Share</Box>
                 {(() => {
                   const fb = {
-                    width: 38, height: 38, border: `1.5px solid ${LINE}`, bgcolor: "#fff",
+                    width: 38, height: 38, border: `1.5px solid ${LINE}`, bgcolor: "var(--surface)",
                     color: TEXT_LIGHT, transition: "all .15s",
                     "&:hover": { borderColor: ORANGE, color: ORANGE, transform: "translateY(-2px)" },
                   };

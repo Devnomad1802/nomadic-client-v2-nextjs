@@ -1,17 +1,17 @@
 .ntv3 {
-  --orange: #CF4A2C;
-  --orange-hover: #B83F23;
-  --orange-light: #E9622F;
-  --orange-tint: #FDF3EE;
-  --charcoal: #3C3228;
-  --text: #5A5247;
-  --text-dark: #3C3228;
-  --text-light: #726A5E;
-  --text-lighter: #8A8073;
-  --line: #E6DDCF;
-  --line-soft: #F1EADD;
+  --orange: var(--brand-600);
+  --orange-hover: var(--brand-700);
+  --orange-light: var(--brand-500);
+  --orange-tint: var(--brand-50);
+  --charcoal: var(--ink-800);
+  --text: var(--ink-700);
+  --text-dark: var(--ink-900);
+  --text-light: var(--ink-600);
+  --text-lighter: var(--ink-500);
+  --line: var(--ink-200);
+  --line-soft: var(--ink-100);
   --bg-soft: var(--orange-tint);
-  --green: #2E7D4F;
+  --green: var(--success);
   --pad: clamp(16px, 4vw, 60px);
   /* Consume the shared card tokens (globals.css) — same values, one source. */
   --r-lg: var(--card-radius);
@@ -89,7 +89,7 @@
 }
 
 .ntv3 .btn-outline {
-  background: #FBF6EE;
+  background: var(--surface-soft);
   color: var(--orange);
   border: 1.5px solid var(--orange)
 }
@@ -216,8 +216,8 @@
   gap: 5px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: var(--surface, #FFFDF9);
-  color: var(--ink-900, #221C17);
+  background: var(--surface);
+  color: var(--ink-900);
   font: 600 13px/1 var(--inter);
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .24);
@@ -226,7 +226,7 @@
 }
 
 .ntv3 .hero-photo-pill:hover {
-  background: #fff;
+  background: var(--surface-card);
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
 }
@@ -303,12 +303,12 @@
 
 .ntv3 .hero-trip-line1 {
   display: block;
-  color: var(--surface, #FFFDF9);
+  color: #FFFDF9;
 }
 
 .ntv3 .hero-trip-line2 {
   display: block;
-  color: var(--brand-500, #E9622F);
+  color: var(--brand-500);
 }
 
 .ntv3 .hero-trip-facts {
@@ -336,8 +336,8 @@
   min-height: 48px;
   padding: 6px 16px;
   border-radius: 12px;
-  background: rgba(255, 253, 249, .95);
-  border: 1px solid rgba(34, 28, 23, .08);
+  background: var(--surface-card);
+  border: 1px solid var(--ink-200);
   box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .35);
   text-align: left;
 }
@@ -347,7 +347,7 @@
   font-size: 20px;
   font-weight: 700;
   line-height: 1.1;
-  color: var(--ink-900, #221C17);
+  color: var(--ink-900);
 }
 
 .ntv3 .hero-trip-price-star {
@@ -364,7 +364,7 @@
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1.2;
-  color: var(--ink-600, #726A5E);
+  color: var(--ink-600);
 }
 
 .ntv3 .hero-trip-btn {
@@ -722,7 +722,7 @@
 }
 
 .ntv3 .why-card {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--r-lg);
   padding: 28px 24px;
   border: 1px solid var(--line-soft);
@@ -930,7 +930,7 @@
   font-size: 13px;
   padding: 8px 18px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface-card);
   color: var(--text);
   border: 1.5px solid var(--line);
   cursor: pointer;
@@ -958,7 +958,7 @@
 }
 
 .ntv3 .tc {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--r-lg);
   overflow: hidden;
   box-shadow: var(--sh);
@@ -1001,7 +1001,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .9);
+  background: var(--surface-card);
   display: grid;
   place-items: center;
   border: none;
@@ -1042,7 +1042,7 @@
   font-weight: 600;
   padding: 4px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .92);
+  background: var(--surface-card);
   color: var(--text-dark);
   backdrop-filter: blur(4px);
   letter-spacing: .01em
@@ -1190,7 +1190,7 @@
 }
 
 .ntv3 .blog-card {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--r-lg);
   overflow: hidden;
   box-shadow: var(--sh);
@@ -1284,7 +1284,7 @@
 
 .ntv3 .testi {
   height: 100%;
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--r-lg);
   padding: 22px;
   border: 1px solid var(--line-soft);
@@ -1320,7 +1320,7 @@
 .ntv3 .testi-stars {
   display: flex;
   gap: 3px;
-  color: #f5a623
+  color: var(--rating)
 }
 
 .ntv3 .testi-text {
@@ -1489,7 +1489,7 @@
   border-radius: var(--r-lg);
   overflow: hidden;
   cursor: pointer;
-  background: #fff;
+  background: var(--surface-card);
   border: 1px solid var(--line);
   box-shadow: var(--sh);
   transition: transform .22s, box-shadow .22s, border-color .22s
@@ -1528,7 +1528,7 @@
   top: 14px;
   left: 14px;
   z-index: 3;
-  background: rgba(255, 255, 255, .92);
+  background: var(--surface-card);
   backdrop-filter: blur(6px);
   font-size: 11.5px;
   font-weight: 700;
@@ -1552,7 +1552,7 @@
   top: 14px;
   right: 0;
   z-index: 3;
-  background: #fff;
+  background: var(--surface-card);
   border-radius: 8px 0 0 8px;
   padding: 7px 13px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, .12);

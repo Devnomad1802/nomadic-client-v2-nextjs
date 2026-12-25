@@ -677,7 +677,7 @@ const CSS = `
   .ferr { border-color:#C0392B !important; background:#FCF3F2 !important; }
   .fdis { background:#F1ECE2 !important; color:#9A9080 !important; cursor:not-allowed; }
   .po-cta { transition:transform .18s ease, box-shadow .18s ease, background .18s ease; }
-  .po-cta:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(207,74,44,.3); background:#C0421F; }
+  .po-cta:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(207,74,44,.3); background:var(--brand-700); }
   .po-ghost { transition:background .16s ease, border-color .16s ease; }
   .po-ghost:hover { background:#FBF6EE; border-color:#CF4A2C; }
   .po-navitem { transition:background .15s ease; }

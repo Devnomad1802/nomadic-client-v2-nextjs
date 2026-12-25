@@ -29,7 +29,7 @@ const footerLinks = [
 
 const Footer = () => {
   return (
-    <Box sx={{ background: "#1A1A1A" }}>
+    <Box sx={{ background: "var(--surface-dark)" }}>
       <FestiveFooterStrip />
       <Container maxWidth="md" sx={{ py: { xs: 5, md: 6 } }}>
         <Box
@@ -65,13 +65,13 @@ const Footer = () => {
                 to={item.link}
                 onClick={() => window.scrollTo(0, 0)}
                 style={{
-                  color: "#A89C8A",
+                  color: "var(--dark-muted)",
                   textDecoration: "none",
                   fontSize: "13px",
                   fontFamily: "Inter",
                 }}
-                onMouseEnter={(e) => (e.target.style.color = "#fff")}
-                onMouseLeave={(e) => (e.target.style.color = "#A89C8A")}
+                onMouseEnter={(e) => (e.target.style.color = "var(--dark-text)")}
+                onMouseLeave={(e) => (e.target.style.color = "var(--dark-muted)")}
               >
                 {item.name}
               </Link>
@@ -79,13 +79,13 @@ const Footer = () => {
           </Box>
 
           {/* Divider */}
-          <Box sx={{ height: "1px", background: "#3C3228", width: "100%" }} />
+          <Box sx={{ height: "1px", background: "rgba(255,255,255,0.14)", width: "100%" }} />
 
           {/* GST + Address */}
           <Box>
             <Typography
               sx={{
-                color: "#A89C8A",
+                color: "var(--dark-muted)",
                 fontSize: "13px",
                 fontFamily: "Inter",
               }}
@@ -110,7 +110,7 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "#D8CFC0",
+                color: "var(--dark-text)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
@@ -127,7 +127,7 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "#D8CFC0",
+                color: "var(--dark-text)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
@@ -144,7 +144,7 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "#D8CFC0",
+                color: "var(--dark-text)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
@@ -164,7 +164,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              sx={{ color: "#A89C8A", "&:hover": { color: "#E1306C" } }}
+              sx={{ color: "var(--dark-muted)", "&:hover": { color: "#E1306C" } }}
               size="small"
             >
               <InstagramIcon fontSize="small" />
@@ -175,7 +175,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              sx={{ color: "#A89C8A", "&:hover": { color: "#1877F2" } }}
+              sx={{ color: "var(--dark-muted)", "&:hover": { color: "#1877F2" } }}
               size="small"
             >
               <FacebookRoundedIcon fontSize="small" />
@@ -185,7 +185,7 @@ const Footer = () => {
           {/* Copyright */}
           <Typography
             sx={{
-              color: "#A89C8A",
+              color: "var(--dark-muted)",
               fontSize: "12px",
               fontFamily: "Inter",
             }}
