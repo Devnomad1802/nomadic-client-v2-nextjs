@@ -5,16 +5,22 @@ import { useCallback, useState } from "react";
 import Modal from "@mui/material/Modal";
 import { useSelector } from "react-redux";
 import { useEnquirMutation } from "../services/EnquirApi";
+import { useActiveTrip } from "../utils/activeTripStore";
 import { logo } from "../Images";
 import "./enquiryModal.css";
 
-export default function EnquirNow({ opene, setOpene }) {
+export default function EnquirNow({ opene, setOpene, tripName: tripNameProp }) {
   const { userDbData } = useSelector((store) => store.global);
+  const activeTrip = useActiveTrip();
+  const tripName = String(tripNameProp || activeTrip?.title || "").trim();
   const [enquir, { isLoading }] = useEnquirMutation();
 
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: null });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+
+  const defaultMessage = tripName ? `Hi, I'm interested in the ${tripName} trip. ` : "";
+  const messageValue = form.message !== null ? form.message : defaultMessage;
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -37,16 +43,16 @@ export default function EnquirNow({ opene, setOpene }) {
           Name: form.name.trim(),
           Phone: form.phone.trim() ? `+91 ${form.phone.trim()}` : "",
           Email: form.email.trim(),
-          Message: form.message.trim(),
+          Message: messageValue.trim(),
           userId: userDbData?._id,
         }).unwrap();
         setSuccess(true);
-        setForm({ name: "", email: "", phone: "", message: "" });
+        setForm({ name: "", email: "", phone: "", message: null });
       } catch (err) {
         setError(err?.data?.message || "Something went wrong. Please try again.");
       }
     },
-    [enquir, form, userDbData?._id]
+    [enquir, form, messageValue, userDbData]
   );
 
   return (
@@ -127,7 +133,11 @@ export default function EnquirNow({ opene, setOpene }) {
               <div className="r-head">
                 <div className="r-eyebrow">Plan your trip</div>
                 <h2>Send us an enquiry.</h2>
-                <p>Tell us a little about your trip. We&apos;ll handle the rest.</p>
+                <p>
+                  {tripName
+                    ? <>Enquiring about <strong>{tripName}</strong> — we&apos;ll handle the rest.</>
+                    : "Tell us a little about your trip. We'll handle the rest."}
+                </p>
               </div>
 
               <div className="field">
@@ -151,7 +161,7 @@ export default function EnquirNow({ opene, setOpene }) {
 
               <div className="field">
                 <label htmlFor="enq-msg">What are you dreaming of?</label>
-                <textarea className="inp" id="enq-msg" name="message" value={form.message} onChange={onChange} placeholder="Spiti in July, or maybe a yoga retreat in Goa..." />
+                <textarea className="inp" id="enq-msg" name="message" value={messageValue} onChange={onChange} placeholder="Spiti in July, or maybe a yoga retreat in Goa..." />
               </div>
 
               {error ? <p className="err-msg">{error}</p> : null}

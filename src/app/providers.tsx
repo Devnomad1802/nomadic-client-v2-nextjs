@@ -19,6 +19,7 @@ import ProfileGate from "@/Component/ProfileGate";
 import Loading from "@/SmallComponents/Loading";
 import FestiveProvider from "@/Component/Festive/FestiveProvider";
 import FestiveOverlay from "@/Component/Festive/FestiveOverlay";
+import NomiWhatsApp from "@/SmallComponents/NomiWhatsApp";
 
 const persistor = persistStore(store);
 
@@ -58,6 +59,7 @@ export default function ClientProviders({
             </Box>
           </Box>
           <FestiveOverlay />
+          <NomiWhatsApp />
           <ChatNotifier />
           <ChatDrawer />
           <ConsentBanner />
