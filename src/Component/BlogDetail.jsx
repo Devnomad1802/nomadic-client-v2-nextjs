@@ -128,6 +128,7 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
         const label = inner
           .replace(/<[^>]+>/g, "")
           .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
+          .replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"')
           .replace(/\s+/g, " ").trim();
         if (!label) return m;
         const level = tag.toLowerCase() === "h2" ? 2 : 3;
@@ -243,7 +244,7 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
             <Box key={b.key} component="figure" sx={{ margin: "44px 0", display: "block" }}>
               <Box sx={{
                 borderRadius: "18px", overflow: "hidden",
-                aspectRatio: "16/10", bgcolor: "#0e1620",
+                aspectRatio: "16/10", bgcolor: "var(--surface-soft)",
                 boxShadow: "0 6px 24px -14px rgba(0,0,0,.25)",
               }}>
                 <Box component="img" src={b.url} alt={b.caption || (item?.title ? `${item.title} — photo` : "Travel story photo")} loading="lazy" sx={{
@@ -269,7 +270,7 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
                   <SwiperSlide key={i}>
                     <Box sx={{
                       borderRadius: "18px", overflow: "hidden",
-                      aspectRatio: "16/10", bgcolor: "#0e1620",
+                      aspectRatio: "16/10", bgcolor: "var(--surface-soft)",
                     }}>
                       <img src={src} alt={item?.title ? `${item.title} — photo ${i + 1}` : `Travel story photo ${i + 1}`} loading="lazy"
                         style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />

@@ -578,44 +578,44 @@ export default function TripDetail({ initialRaw, initialReviews }) {
 
             {/* HOST */}
             {trip.host && (
-              <section id="td-host" className="td-sec" style={{ marginTop: "40px", background: "var(--surface-dark)", borderRadius: "22px", padding: "clamp(24px,3vw,34px)", color: "var(--dark-text)", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", right: -50, top: -50, width: 220, height: 220, borderRadius: "50%", background: "radial-gradient(circle,rgba(233,98,47,.26),transparent 66%)" }} />
+              <section id="td-host" className="td-sec" style={{ marginTop: "40px", background: "var(--surface-deep)", border: "1px solid var(--ink-200)", borderRadius: "22px", padding: "clamp(24px,3vw,34px)", color: "var(--ink-900)", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", right: -50, top: -50, width: 220, height: 220, borderRadius: "50%", background: "radial-gradient(circle,rgba(207,74,44,.10),transparent 66%)" }} />
                 <div style={{ position: "relative" }}>
-                  <div style={{ font: `700 12px/1 ${BODY}`, letterSpacing: ".12em", textTransform: "uppercase", color: "#F0B49C", marginBottom: "18px" }}>Meet your host</div>
+                  <div style={{ font: `700 12px/1 ${BODY}`, letterSpacing: ".12em", textTransform: "uppercase", color: "var(--brand-600)", marginBottom: "18px" }}>Meet your host</div>
                   <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", alignItems: "flex-start" }}>
                     <div style={{ position: "relative", flex: "none" }}>
                       <div style={{ width: 80, height: 80, borderRadius: "18px", background: `linear-gradient(150deg,#E9622F,${ACCENT})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontWeight: 700, fontSize: "33px", color: "#FFF6EF" }}>{trip.host.initial}</div>
-                      {trip.host.verified && <span style={{ position: "absolute", right: -8, bottom: -8, width: 30, height: 30, borderRadius: "50%", background: "var(--success)", border: "3px solid var(--surface-dark)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff" }}><Ic w={15} paths={["M20 6 9 17l-5-5"]} /></span>}
+                      {trip.host.verified && <span style={{ position: "absolute", right: -8, bottom: -8, width: 30, height: 30, borderRadius: "50%", background: "var(--success)", border: "3px solid var(--surface-deep)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff" }}><Ic w={15} paths={["M20 6 9 17l-5-5"]} /></span>}
                     </div>
                     <div style={{ flex: 1, minWidth: 240 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                        <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "24px", letterSpacing: "-.01em", color: "#F8F4ED" }}>{trip.host.name}</span>
-                        {trip.host.verified && <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", padding: "5px 10px", borderRadius: "99px", background: "rgba(91,191,122,.18)", border: "1px solid rgba(91,191,122,.4)", color: "#A8E6BC", font: `700 10px/1 ${BODY}`, letterSpacing: ".04em", textTransform: "uppercase" }}>Verified host</span>}
+                        <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "24px", letterSpacing: "-.01em", color: "var(--ink-900)" }}>{trip.host.name}</span>
+                        {trip.host.verified && <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", padding: "5px 10px", borderRadius: "99px", background: "var(--success-tint)", border: "1px solid var(--success)", color: "var(--success)", font: `700 10px/1 ${BODY}`, letterSpacing: ".04em", textTransform: "uppercase" }}>Verified host</span>}
                       </div>
                       <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", marginTop: "10px" }}>
-                        <span style={{ font: `600 13px/1 ${BODY}`, color: "#E6DDCF" }}>{trip.host.tripsHosted} <span style={{ color: "#9C9388", fontWeight: 400 }}>trips hosted</span></span>
-                        {trip.host.years && <span style={{ font: `600 13px/1 ${BODY}`, color: "#E6DDCF" }}>{trip.host.years} <span style={{ color: "#9C9388", fontWeight: 400 }}>hosting</span></span>}
+                        <span style={{ font: `600 13px/1 ${BODY}`, color: "var(--ink-900)" }}>{trip.host.tripsHosted} <span style={{ color: "var(--ink-600)", fontWeight: 400 }}>trips hosted</span></span>
+                        {trip.host.years && <span style={{ font: `600 13px/1 ${BODY}`, color: "var(--ink-900)" }}>{trip.host.years} <span style={{ color: "var(--ink-600)", fontWeight: 400 }}>hosting</span></span>}
                       </div>
                     </div>
                   </div>
-                  {trip.host.bio && <p style={{ margin: "18px 0 0", font: `400 15px/1.7 ${BODY}`, color: "#C9BFAE", maxWidth: "68ch" }}>{trip.host.bio}</p>}
+                  {trip.host.bio && <p style={{ margin: "18px 0 0", font: `400 15px/1.7 ${BODY}`, color: "var(--ink-700)", maxWidth: "68ch" }}>{trip.host.bio}</p>}
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "24px", marginTop: "20px" }}>
                     {trip.host.languages.length > 0 && (
                       <div>
                         <div style={{ font: `700 11px/1 ${BODY}`, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ink-500)", marginBottom: "8px" }}>Speaks</div>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>{trip.host.languages.map((l, i) => <span key={i} style={{ padding: "5px 11px", borderRadius: "99px", border: "1px solid rgba(244,238,228,.22)", font: `600 12px/1 ${BODY}`, color: "#E6DDCF" }}>{l.label}</span>)}</div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>{trip.host.languages.map((l, i) => <span key={i} style={{ padding: "5px 11px", borderRadius: "99px", background: "var(--surface-card)", border: "1px solid var(--ink-200)", font: `600 12px/1 ${BODY}`, color: "var(--ink-800)" }}>{l.label}</span>)}</div>
                       </div>
                     )}
                     {trip.host.regions.length > 0 && (
                       <div>
                         <div style={{ font: `700 11px/1 ${BODY}`, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ink-500)", marginBottom: "8px" }}>Regions</div>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>{trip.host.regions.map((r, i) => <span key={i} style={{ padding: "5px 11px", borderRadius: "99px", border: "1px solid rgba(244,238,228,.22)", font: `600 12px/1 ${BODY}`, color: "#E6DDCF" }}>{r.label}</span>)}</div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>{trip.host.regions.map((r, i) => <span key={i} style={{ padding: "5px 11px", borderRadius: "99px", background: "var(--surface-card)", border: "1px solid var(--ink-200)", font: `600 12px/1 ${BODY}`, color: "var(--ink-800)" }}>{r.label}</span>)}</div>
                       </div>
                     )}
                   </div>
                   <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "24px" }}>
                     <button type="button" className="td-cta" onClick={goHost} style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "12px 22px", font: `700 14px/1 ${BODY}`, color: "#fff", background: ACCENT, border: "none", borderRadius: "11px", cursor: "pointer" }}>View host profile →</button>
-                    <button type="button" onClick={goHost} style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "12px 20px", font: `700 14px/1 ${BODY}`, color: "var(--dark-text)", background: "transparent", border: "1px solid rgba(244,238,228,.3)", borderRadius: "11px", cursor: "pointer" }}>Message host</button>
+                    <button type="button" onClick={goHost} style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "12px 20px", font: `700 14px/1 ${BODY}`, color: "var(--ink-900)", background: "var(--surface-card)", border: "1px solid var(--ink-200)", borderRadius: "11px", cursor: "pointer" }}>Message host</button>
                   </div>
                 </div>
               </section>

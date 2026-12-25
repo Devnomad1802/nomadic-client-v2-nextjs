@@ -7,7 +7,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Link } from "react-router-dom";
-import { logof } from "../Images";
+import { logo } from "../Images";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
@@ -29,7 +29,7 @@ const footerLinks = [
 
 const Footer = () => {
   return (
-    <Box sx={{ background: "var(--surface-dark)" }}>
+    <Box sx={{ background: "var(--surface-deep)", borderTop: "1px solid var(--ink-200)" }}>
       <FestiveFooterStrip />
       <Container maxWidth="md" sx={{ py: { xs: 5, md: 6 } }}>
         <Box
@@ -44,7 +44,7 @@ const Footer = () => {
           {/* Logo */}
           <Box sx={{ width: { xs: "180px", md: "220px" } }}>
             <img
-              src={logof}
+              src={logo}
               alt="Nomadic Townies"
               style={{ width: "100%", objectFit: "contain" }}
             />
@@ -65,13 +65,13 @@ const Footer = () => {
                 to={item.link}
                 onClick={() => window.scrollTo(0, 0)}
                 style={{
-                  color: "var(--dark-muted)",
+                  color: "var(--ink-600)",
                   textDecoration: "none",
                   fontSize: "13px",
                   fontFamily: "Inter",
                 }}
-                onMouseEnter={(e) => (e.target.style.color = "var(--dark-text)")}
-                onMouseLeave={(e) => (e.target.style.color = "var(--dark-muted)")}
+                onMouseEnter={(e) => (e.target.style.color = "var(--brand-600)")}
+                onMouseLeave={(e) => (e.target.style.color = "var(--ink-600)")}
               >
                 {item.name}
               </Link>
@@ -79,13 +79,13 @@ const Footer = () => {
           </Box>
 
           {/* Divider */}
-          <Box sx={{ height: "1px", background: "rgba(255,255,255,0.14)", width: "100%" }} />
+          <Box sx={{ height: "1px", background: "var(--ink-200)", width: "100%" }} />
 
           {/* GST + Address */}
           <Box>
             <Typography
               sx={{
-                color: "var(--dark-muted)",
+                color: "var(--ink-600)",
                 fontSize: "13px",
                 fontFamily: "Inter",
               }}
@@ -110,11 +110,11 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "var(--dark-text)",
+                color: "var(--ink-800)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
-                "&:hover": { color: "#fff" },
+                "&:hover": { color: "var(--brand-600)" },
               }}
             >
               <EmailOutlinedIcon sx={{ fontSize: 16 }} />
@@ -127,11 +127,11 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "var(--dark-text)",
+                color: "var(--ink-800)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
-                "&:hover": { color: "#fff" },
+                "&:hover": { color: "var(--brand-600)" },
               }}
             >
               <PhoneOutlinedIcon sx={{ fontSize: 16 }} />
@@ -144,11 +144,11 @@ const Footer = () => {
                 display: "flex",
                 alignItems: "center",
                 gap: 0.5,
-                color: "var(--dark-text)",
+                color: "var(--ink-800)",
                 textDecoration: "none",
                 fontSize: "13px",
                 fontFamily: "Inter",
-                "&:hover": { color: "#fff" },
+                "&:hover": { color: "var(--brand-600)" },
               }}
             >
               <LanguageOutlinedIcon sx={{ fontSize: 16 }} />
@@ -164,7 +164,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              sx={{ color: "var(--dark-muted)", "&:hover": { color: "#E1306C" } }}
+              sx={{ color: "var(--ink-600)", "&:hover": { color: "#E1306C" } }}
               size="small"
             >
               <InstagramIcon fontSize="small" />
@@ -175,7 +175,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              sx={{ color: "var(--dark-muted)", "&:hover": { color: "#1877F2" } }}
+              sx={{ color: "var(--ink-600)", "&:hover": { color: "#1877F2" } }}
               size="small"
             >
               <FacebookRoundedIcon fontSize="small" />
@@ -185,7 +185,7 @@ const Footer = () => {
           {/* Copyright */}
           <Typography
             sx={{
-              color: "var(--dark-muted)",
+              color: "var(--ink-600)",
               fontSize: "12px",
               fontFamily: "Inter",
             }}

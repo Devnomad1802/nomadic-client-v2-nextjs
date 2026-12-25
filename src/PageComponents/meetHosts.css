@@ -84,20 +84,20 @@
 .mhpg .host-card:hover .host-view{gap:9px}
 .mhpg .empty{text-align:center;color:var(--text-light);font-size:15px;padding:60px 0}
 
-/* become */
-.mhpg .become{margin:72px 0;border-radius:28px;overflow:hidden;position:relative;background:var(--surface-dark)}
-.mhpg .become img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:.42}
-.mhpg .become::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(120deg,rgba(26,22,18,.92),rgba(205,72,42,.55))}
-.mhpg .become-inner{position:relative;z-index:3;padding:64px 56px;color:#fff;max-width:640px}
+/* become — calm deeper tint of the active theme (no dark section) */
+.mhpg .become{margin:72px 0;border-radius:28px;overflow:hidden;position:relative;background:var(--surface-deep);border:1px solid var(--ink-200)}
+.mhpg .become img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:.14}
+.mhpg .become::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(120deg,var(--surface-deep) 35%,transparent 100%);opacity:.85}
+.mhpg .become-inner{position:relative;z-index:3;padding:64px 56px;color:var(--ink-900);max-width:640px}
 @media(max-width:600px){.mhpg .become-inner{padding:44px 24px}}
-.mhpg .become-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:14px}
-.mhpg .become h2{font-family:var(--playfair);font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px;color:#fff}
-.mhpg .become p{font-size:16px;color:rgba(255,255,255,.88);line-height:1.6;margin-bottom:28px;max-width:480px}
+.mhpg .become-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-600);margin-bottom:14px}
+.mhpg .become h2{font-family:var(--playfair);font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px;color:var(--ink-900)}
+.mhpg .become p{font-size:16px;color:var(--ink-700);line-height:1.6;margin-bottom:28px;max-width:480px}
 .mhpg .become-actions{display:flex;gap:12px;flex-wrap:wrap}
-.mhpg .btn-light{background:var(--surface-card);color:var(--text-dark);padding:14px 28px;border-radius:12px;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .18s}
-.mhpg .btn-light:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(0,0,0,.4)}
-.mhpg .btn-outline{border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:14px 24px;border-radius:12px;font-size:14.5px;font-weight:600;transition:all .15s;display:inline-flex;align-items:center}
-.mhpg .btn-outline:hover{background:rgba(255,255,255,.12)}
+.mhpg .btn-light{background:var(--brand-600);color:#fff;padding:14px 28px;border-radius:12px;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .18s}
+.mhpg .btn-light:hover{background:var(--brand-700);transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(207,74,44,.4)}
+.mhpg .btn-outline{border:1.5px solid var(--ink-300);background:var(--surface-card);color:var(--ink-900);padding:14px 24px;border-radius:12px;font-size:14.5px;font-weight:600;transition:all .15s;display:inline-flex;align-items:center}
+.mhpg .btn-outline:hover{border-color:var(--brand-600);color:var(--brand-600)}
 .mhpg .cat-loading{text-align:center;padding:60px 0;color:var(--text-light)}
 
 /* ── Marketplace trust strip ── */

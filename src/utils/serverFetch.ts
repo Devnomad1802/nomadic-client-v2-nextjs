@@ -115,15 +115,19 @@ export async function getFestiveTheme(): Promise<string> {
 
 const VALID_SITE_THEMES = new Set([
   "classic",
-  "monsoon",
-  "desert",
-  "midnight",
-  "slate",
   "charcoal",
+  "sage",
+  "peach",
+  "coastal",
+  "desert",
 ]);
 
 export async function getSiteTheme(): Promise<string> {
-  const data = await fetchServer("/site-theme", {}, 60);
+  const data = await fetchServer(
+    "/site-theme",
+    { next: { tags: ["site-theme"] } },
+    60
+  );
   const raw = typeof data?.siteTheme === "string" ? data.siteTheme.trim() : "";
   return VALID_SITE_THEMES.has(raw) ? raw : "classic";
 }

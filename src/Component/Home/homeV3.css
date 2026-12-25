@@ -100,11 +100,9 @@
 }
 
 .ntv3 .about-band {
-  background: linear-gradient(135deg, #FDF0EB 0%, #FBDDD0 55%, #F5C4AE 100%);
-}
-
-html[data-theme="midnight"] .ntv3 .about-band {
-  background: linear-gradient(135deg, #241914 0%, #2E2019 55%, #38251C 100%);
+  background: var(--surface-soft);
+  border-top: 1px solid var(--ink-100);
+  border-bottom: 1px solid var(--ink-100);
 }
 
 /* UX-001: secondary CTA placed OVER a photo. Dark glass fill (>=.6 black)
@@ -381,10 +379,10 @@ html[data-theme="midnight"] .ntv3 .about-band {
   min-height: 48px;
   padding: 0 28px;
   border-radius: 999px;
-  background: var(--ink-900);
-  color: var(--surface);
-  border: 1px solid rgba(255, 253, 249, .18);
-  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .48);
+  background: var(--brand-600);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .38);
   font-family: var(--inter);
   font-size: 15px;
   font-weight: 700;
@@ -395,9 +393,9 @@ html[data-theme="midnight"] .ntv3 .about-band {
 }
 
 .ntv3 .hero-trip-btn:hover {
-  background: #332A22;
+  background: var(--brand-700);
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px -8px rgba(0, 0, 0, .55);
+  box-shadow: 0 14px 28px -8px rgba(0, 0, 0, .44);
 }
 
 @media (max-width: 767px) {
@@ -828,8 +826,10 @@ html[data-theme="midnight"] .ntv3 .about-band {
 .ntv3 .host-band {
   position: relative;
   overflow: hidden;
-  background: var(--charcoal);
-  padding: clamp(72px, 8vw, 112px) 0
+  background: var(--surface-deep);
+  border-top: 1px solid var(--ink-200);
+  border-bottom: 1px solid var(--ink-200);
+  padding: clamp(68px, 8vw, 104px) 0
 }
 
 .ntv3 .host-grid {
@@ -850,15 +850,17 @@ html[data-theme="midnight"] .ntv3 .about-band {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .12);
+  background: var(--surface-card);
+  border: 1px solid var(--ink-200);
   border-radius: 14px;
-  padding: 16px 18px
+  padding: 16px 18px;
+  box-shadow: var(--elevation-1);
 }
 
 /* final cta */
 .ntv3 .cta-band {
-  background: var(--orange);
+  background: var(--surface-soft);
+  border-top: 1px solid var(--ink-200);
   padding: clamp(56px, 6vw, 88px) 0;
   text-align: center;
   position: relative;
@@ -869,7 +871,7 @@ html[data-theme="midnight"] .ntv3 .about-band {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 30% 50%, rgba(255, 255, 255, .12), transparent 70%);
+  background: radial-gradient(ellipse at 30% 50%, rgba(207, 74, 44, .05), transparent 70%);
   pointer-events: none
 }
 
