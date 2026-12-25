@@ -6,6 +6,10 @@ import { getBanners, getTrips, getBlogs, getCategories } from "@/utils/serverFet
 const OG_IMAGE =
   "https://nomadic-townies-assets.sgp1.cdn.digitaloceanspaces.com/about-images/aboutbg1.jpg";
 
+// Revalidate the homepage every 60s so admin banner updates (images, links, text)
+// appear within ~1 min while blogs (10m) and categories (1h) stay cached.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Curated Travel Experiences, Community Trips & Retreats | Nomadic Townies",
   description:

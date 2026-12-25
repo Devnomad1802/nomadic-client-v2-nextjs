@@ -54,7 +54,7 @@ export async function getCareersJob(slug: string) {
 }
 
 export async function getBanners() {
-  return fetchServer("/getCoverImages", {}, 3600); // Cache banners for 1 hour
+  return fetchServer("/getCoverImages", {}, 60); // Refresh banners within ~1 min of admin saves
 }
 
 export async function getBlogs() {
