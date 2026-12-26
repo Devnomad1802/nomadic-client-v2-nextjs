@@ -46,8 +46,28 @@ import Footer from "./Footer";
 
 // ─── Brand tokens (global CSS variables) ──────────────────────
 const ORANGE = "var(--brand-600)";
+const ORANGE_TEXT = "var(--brand-text)";
 const ORANGE_HOVER = "var(--brand-700)";
 const ORANGE_TINT = "var(--brand-50)";
+
+// Decode named, decimal (&#39;, &#039;, &#8217;), and hex (&#x27;) HTML entities.
+// Runs up to 2 passes so double-encoded entities (e.g. &amp;#39;) become plain text.
+const NAMED_ENTITIES = {
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+  ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", hellip: "…",
+};
+const decodeHtmlEntities = (str = "") => {
+  let out = String(str);
+  for (let i = 0; i < 2; i += 1) {
+    const next = out
+      .replace(/&#x([0-9a-f]+);/gi, (_m, hex) => String.fromCodePoint(parseInt(hex, 16)))
+      .replace(/&#(\d+);/g, (_m, dec) => String.fromCodePoint(parseInt(dec, 10)))
+      .replace(/&([a-z]+);/gi, (m, name) => NAMED_ENTITIES[name.toLowerCase()] ?? m);
+    if (next === out) break;
+    out = next;
+  }
+  return out;
+};
 const ORANGE_TINT2 = "var(--brand-100)";
 const TEXT_DARK = "var(--ink-900)";
 const TEXT = "var(--ink-700)";
@@ -125,11 +145,10 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
     const toc = [];
     const addIds = (html) =>
       (html || "").replace(/<(h2|h3)\b([^>]*)>([\s\S]*?)<\/\1>/gi, (m, tag, attrs, inner) => {
-        const label = inner
-          .replace(/<[^>]+>/g, "")
-          .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
-          .replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"')
-          .replace(/\s+/g, " ").trim();
+        const label = decodeHtmlEntities(inner.replace(/<[^>]+>/g, ""))
+          .replace(/\u00a0/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
         if (!label) return m;
         const level = tag.toLowerCase() === "h2" ? 2 : 3;
         const existing = attrs.match(/\bid\s*=\s*["']([^"']+)["']/);
@@ -203,8 +222,8 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
         letterSpacing: "-.01em", lineHeight: 1.28, margin: "40px 0 14px", textAlign: "left",
         scrollMarginTop: 80,
       },
-      "& a": { color: ORANGE, fontWeight: 600, borderBottom: "1px solid rgba(205,72,42,.3)" },
-      "& a:hover": { borderBottomColor: ORANGE },
+      "& a": { color: ORANGE_TEXT, fontWeight: 600, borderBottom: "1px solid rgba(205,72,42,.3)" },
+      "& a:hover": { borderBottomColor: ORANGE_TEXT },
       "& ul, & ol": { paddingLeft: "24px", marginBottom: "28px" },
       "& li": { marginBottom: "12px", lineHeight: 1.65, textAlign: "left" },
       "& li::marker": { color: ORANGE },
@@ -353,7 +372,7 @@ const TableOfContents = ({ headings }) => {
           <Box component="li" key={h.id}>
             <Box component="a" href={`#${h.id}`} aria-current={activeId === h.id ? "location" : undefined} sx={{
               display: "block", py: 1, pl: h.level === 3 ? 3.5 : 2, fontSize: h.level === 3 ? 12.5 : 13,
-              color: activeId === h.id ? ORANGE : TEXT_LIGHT,
+              color: activeId === h.id ? ORANGE_TEXT : TEXT_LIGHT,
               fontWeight: activeId === h.id ? 600 : 400,
               borderLeft: `1.5px solid ${activeId === h.id ? ORANGE : "transparent"}`,
               marginLeft: "-1.5px", textDecoration: "none", lineHeight: 1.4,
@@ -406,7 +425,7 @@ const AuthorBio = ({ author, location, bio }) => {
         mx: { xs: "auto", sm: 0 },
       }}>{(author || "?")[0].toUpperCase()}</Box>
       <Box>
-        <Box sx={{ fontSize: 11, fontWeight: 800, letterSpacing: ".16em", textTransform: "uppercase", color: ORANGE, mb: 1.2 }}>
+        <Box sx={{ fontSize: 11, fontWeight: 800, letterSpacing: ".16em", textTransform: "uppercase", color: ORANGE_TEXT, mb: 1.2 }}>
           Written by
         </Box>
         <Typography sx={{ fontFamily: PLAYFAIR, fontSize: 24, fontWeight: 700, color: TEXT_DARK, mb: 0.7 }}>
@@ -605,7 +624,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
                   <Box sx={{
                     width: 42, height: 42, borderRadius: "50%",
                     background: `linear-gradient(135deg,${ORANGE_TINT2},${ORANGE_TINT})`,
-                    color: ORANGE, display: "grid", placeItems: "center", fontWeight: 800, fontSize: 15,
+                    color: ORANGE_TEXT, display: "grid", placeItems: "center", fontWeight: 800, fontSize: 15,
                     border: "2px solid rgba(255,255,255,.4)",
                   }}>{item.author[0].toUpperCase()}</Box>
                   <Box>

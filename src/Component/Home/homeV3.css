@@ -1,5 +1,6 @@
 .ntv3 {
   --orange: var(--brand-600);
+  --orange-text: var(--brand-text);
   --orange-hover: var(--brand-700);
   --orange-light: var(--brand-500);
   --orange-tint: var(--brand-50);
@@ -89,7 +90,7 @@
 
 .ntv3 .btn-outline {
   background: var(--surface-soft);
-  color: var(--brand-600);
+  color: var(--orange-text);
   border: 1.5px solid var(--brand-600)
 }
 
@@ -412,7 +413,7 @@
 
   .ntv3 .hero-trip-overlay {
     background:
-      linear-gradient(180deg, rgba(16, 12, 9, .24) 0%, rgba(16, 12, 9, .62) 42%, rgba(16, 12, 9, .94) 100%);
+      linear-gradient(180deg, rgba(16, 12, 9, .38) 0%, rgba(16, 12, 9, .76) 38%, rgba(16, 12, 9, .97) 100%);
   }
 
   .ntv3 .hero-trip-content {
@@ -607,7 +608,7 @@
   background: var(--orange-tint);
   display: grid;
   place-items: center;
-  color: var(--orange);
+  color: var(--orange-text);
   flex-shrink: 0
 }
 
@@ -644,7 +645,7 @@
   font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
   margin-bottom: 12px
 }
 
@@ -747,7 +748,7 @@
   background: var(--orange-tint);
   display: grid;
   place-items: center;
-  color: var(--orange);
+  color: var(--orange-text);
   margin-bottom: 18px
 }
 
@@ -1093,7 +1094,7 @@
   place-items: center;
   font-size: 10px;
   font-weight: 800;
-  color: var(--orange);
+  color: var(--orange-text);
   flex: 0 0 22px
 }
 
@@ -1192,6 +1193,16 @@
   margin-left: 3px
 }
 
+.ntv3 .tc-taxes {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-light);
+  font-family: var(--inter);
+}
+
 .ntv3 .btn-sm {
   font-size: 13px;
   padding: 8px 18px;
@@ -1252,7 +1263,7 @@
 .ntv3 .blog-cat {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--orange);
+  color: var(--orange-text);
   letter-spacing: .08em;
   text-transform: uppercase
 }
@@ -1282,7 +1293,7 @@
 
 .ntv3 .blog-readmore {
   font-size: 11.5px;
-  color: var(--orange);
+  color: var(--orange-text);
   font-weight: 600
 }
 
@@ -1365,7 +1376,7 @@
   place-items: center;
   font-size: 16px;
   font-weight: 800;
-  color: var(--orange);
+  color: var(--orange-text);
   flex-shrink: 0;
   overflow: hidden
 }
@@ -1391,7 +1402,7 @@
 .ntv3 .testi-trip {
   font-size: 11px;
   font-weight: 600;
-  color: var(--orange);
+  color: var(--orange-text);
   background: var(--orange-tint);
   padding: 3px 9px;
   border-radius: 999px;
@@ -1468,7 +1479,7 @@
   /* UX-001: on narrow screens the horizontal scrim leaves text over the
      bright side of the photo — switch to a uniform vertical floor. */
   .ntv3 .hero-overlay {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, .68) 55%, rgba(0, 0, 0, .8) 100%)
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .78) 52%, rgba(0, 0, 0, .92) 100%)
   }
 }
 
@@ -1560,7 +1571,7 @@
 }
 
 .ntv3 .cat-count svg {
-  color: var(--orange)
+  color: var(--orange-text)
 }
 
 .ntv3 .cat-price-tag {
@@ -1585,7 +1596,7 @@
 
 .ntv3 .cat-price-val {
   font-size: 16px;
-  color: var(--orange);
+  color: var(--orange-text);
   font-weight: 800;
   line-height: 1.2;
   margin-top: 2px;
@@ -1644,7 +1655,7 @@
 
 .ntv3 .cat-explore {
   font-size: 13.5px;
-  color: var(--orange);
+  color: var(--orange-text);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -1680,7 +1691,7 @@
 }
 
 .ntv3 .cat-card.is-empty:hover .cat-explore {
-  color: var(--orange)
+  color: var(--orange-text)
 }
 
 /* Uploaded category card photo — fills the illustration area, no distortion.
@@ -1714,48 +1725,97 @@
     align-items: center
   }
 }
-/* ── Choose Your Adventure — full-bleed infinite marquee (homepage) ──
-   The wrapper breaks out of the section .wrap to span the full viewport width,
-   so cards run edge-to-edge with no blank gutters. Inside, ONE track holds two
-   identical copies of the card list and is translated 0 → -50% by a single CSS
-   keyframe: because each card carries its gap as margin-right, -50% lands exactly
-   on the seam → a seamless loop with no JS, no re-renders, GPU-composited.
-   The vertical padding/negative-margin keeps the card hover shadow from clipping. */
-.ntv3 .cats-marquee-wrap {
+/* ── Choose Your Adventure — full-content-width carousel with arrows (homepage) ──
+   Stays inside .wrap so it aligns cleanly with Upcoming Trips / Hosts / Blog on
+   1440px and 1920px+ screens. Desktop shows 3 complete equal-height cards (zero
+   cut sliver), tablet shows 2 complete cards, phone shows a clear next-card peek. */
+.ntv3 .cats-carousel-shell {
   position: relative;
   width: 100%;
-  max-width: 100vw;
-  overflow: hidden;                 /* clip the off-screen half; no page scroll */
-  padding: 6px 0;                   /* room for card hover shadow (vertical) */
 }
-.ntv3 .cats-marquee {
+.ntv3 .cats-carousel-track {
   display: flex;
-  width: max-content;
+  gap: 22px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 2px 16px;
+  margin: -8px -2px -16px;
   align-items: stretch;
-  animation: cats-scroll 167s linear infinite; /* slow, calm, premium */
-  will-change: transform;
 }
-.ntv3 .cats-marquee-wrap:hover .cats-marquee { animation-play-state: paused; }
-.ntv3 .cats-marquee .cat-card {
-  flex: 0 0 340px;
-  width: 340px;
-  margin-right: 22px; /* gap as margin so the -50% seam is exact */
+.ntv3 .cats-carousel-track::-webkit-scrollbar {
+  display: none;
 }
-.ntv3 .cats-marquee .cat-card img,
-.ntv3 .cats-marquee .cat-card a { -webkit-user-drag: none; user-drag: none; }
-@keyframes cats-scroll {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-50%, 0, 0); }
+.ntv3 .cats-carousel-track .cat-card {
+  flex: 0 0 calc((100% - 44px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
 }
-@media (max-width: 900px) {
-  .ntv3 .cats-marquee .cat-card { flex-basis: 300px; width: 300px; }
-  .ntv3 .cats-marquee { animation-duration: 133s; }
+.ntv3 .cats-carousel-track .cat-card img,
+.ntv3 .cats-carousel-track .cat-card a {
+  -webkit-user-drag: none;
+  user-drag: none;
 }
-@media (max-width: 580px) {
-  .ntv3 .cats-marquee { animation-duration: 100s; }
-  .ntv3 .cats-marquee .cat-card { flex-basis: 78vw; width: 78vw; max-width: 320px; margin-right: 14px; }
+.ntv3 .cats-arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+  color: var(--text-dark);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(34, 28, 23, .2);
+  transition: transform .15s ease, opacity .15s ease, border-color .15s ease, color .15s ease;
 }
-/* honour reduced-motion: hold the track still (still readable, no auto-drift) */
-@media (prefers-reduced-motion: reduce) {
-  .ntv3 .cats-marquee { animation: none; }
+.ntv3 .cats-arrow:hover:not(:disabled) {
+  border-color: var(--brand-600);
+  color: var(--orange-text);
+  transform: translateY(-50%) scale(1.05);
+}
+.ntv3 .cats-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: 0 2px 8px rgba(34, 28, 23, .08);
+}
+.ntv3 .cats-arrow--prev {
+  left: -20px;
+}
+.ntv3 .cats-arrow--next {
+  right: -20px;
+}
+@media (max-width: 960px) {
+  .ntv3 .cats-carousel-track {
+    gap: 20px;
+  }
+  .ntv3 .cats-carousel-track .cat-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+  .ntv3 .cats-arrow--prev {
+    left: -10px;
+  }
+  .ntv3 .cats-arrow--next {
+    right: -10px;
+  }
+}
+@media (max-width: 600px) {
+  .ntv3 .cats-carousel-track {
+    gap: 14px;
+    padding-right: 4px;
+  }
+  .ntv3 .cats-carousel-track .cat-card {
+    flex: 0 0 84%;
+  }
+  .ntv3 .cats-arrow {
+    display: none;
+  }
 }

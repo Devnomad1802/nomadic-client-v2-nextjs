@@ -1,9 +1,11 @@
 "use client";
 
 /* eslint-disable react/prop-types */
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { useGetAllCategoriesQuery } from "../../services/categoriesApis";
 import { useGetTripsQuery } from "../../services/TripApis";
 import { CategoryCardSkeleton } from "../../SmallComponents/Skeletons";
@@ -84,23 +86,45 @@ const CategoriesV3 = ({ sectionTitle, sectionSubtitle, showViewAll = true, carou
 
   const go = (item) => navigate(`/trips/${slugify(item?.Category)}`, { state: { item } });
 
-  // ── Infinite marquee (homepage): a full-bleed track rendered TWICE and driven
-  // by a single CSS transform keyframe (translateX 0 → -50%). Because both copies
-  // are identical and each card carries its gap as margin, -50% lands exactly on
-  // the seam — the loop is seamless with no JS, no re-renders, GPU-composited.
-  // Pauses on hover and honours prefers-reduced-motion (both via CSS). ──
-  const renderCard = (item, i, copy) => {
+  // Horizontal arrow-controlled carousel (homepage) — stays aligned inside .wrap
+  // with exact complete cards on desktop (3) and tablet (2), clear peek on phone.
+  const trackRef = useRef(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const syncArrows = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  };
+
+  useEffect(() => {
+    if (!carousel) return undefined;
+    syncArrows();
+    window.addEventListener("resize", syncArrows, { passive: true });
+    return () => window.removeEventListener("resize", syncArrows);
+  }, [carousel, cats.length]);
+
+  const scrollByCard = (dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector(".cat-card");
+    const step = card ? card.getBoundingClientRect().width + 22 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
+  const renderCard = (item, i) => {
     const tpl = matchTemplate(item?.Category);
     const { count = 0, from = 0 } = stats[item?.Category] || {};
     const empty = count <= 0;
     return (
       <div
         className={`cat-card${empty ? " is-empty" : ""}`}
-        key={`${copy}-${item?._id || i}`}
+        key={item?._id || i}
         onClick={() => go(item)}
         role="button"
-        tabIndex={copy === 0 ? 0 : -1}
-        aria-hidden={copy === 1 ? true : undefined}
+        tabIndex={0}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && go(item)}
       >
         <div className="cat-illus" style={{ background: tpl.gradient }}>
@@ -162,18 +186,45 @@ const CategoriesV3 = ({ sectionTitle, sectionSubtitle, showViewAll = true, carou
         {isLoading ? (
           <CategoryCardSkeleton count={6} />
         ) : carousel ? (
-          // Homepage only: full-bleed CSS-transform infinite track (see CSS).
-          <div className="cats-marquee-wrap">
-            <div className="cats-marquee" role="group" aria-label="Browse experiences by category">
-              {/* two identical copies → seamless -50% loop; the 2nd is aria-hidden */}
-              {cats.map((item, i) => renderCard(item, i, 0))}
-              {cats.map((item, i) => renderCard(item, i, 1))}
+          // Homepage only: full-content-width carousel with Prev/Next arrows,
+          // showing exact complete cards on desktop/tablet and a clean peek on phone.
+          <div className="cats-carousel-shell">
+            {cats.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="cats-arrow cats-arrow--prev"
+                  onClick={() => scrollByCard(-1)}
+                  disabled={!canPrev}
+                  aria-label="Previous categories"
+                >
+                  <ChevronLeftIcon />
+                </button>
+                <button
+                  type="button"
+                  className="cats-arrow cats-arrow--next"
+                  onClick={() => scrollByCard(1)}
+                  disabled={!canNext}
+                  aria-label="Next categories"
+                >
+                  <ChevronRightIcon />
+                </button>
+              </>
+            )}
+            <div
+              className="cats-carousel-track"
+              ref={trackRef}
+              onScroll={syncArrows}
+              role="group"
+              aria-label="Browse experiences by category"
+            >
+              {cats.map((item, i) => renderCard(item, i))}
             </div>
           </div>
         ) : (
           // Every other page (Experiences etc.): the original static grid.
           <div className="cats-grid">
-            {cats.map((item, i) => renderCard(item, i, 0))}
+            {cats.map((item, i) => renderCard(item, i))}
           </div>
         )}
         {!isLoading && cats.length > 0 && <p className="price-note"><sup className="price-star">*</sup>Starting price per person</p>}

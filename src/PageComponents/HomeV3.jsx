@@ -89,6 +89,7 @@ const HomeV3 = ({
   homeFacts = [],
   homeButtonLabels = [],
   homeShowPrices = [],
+  homeFocusPoints = [],
   homeVideo,
   toggle,
   categorySectionTitle,
@@ -106,6 +107,12 @@ const HomeV3 = ({
   const safeLink = (v) => {
     const s = typeof v === "string" ? v.trim() : "";
     return (s.startsWith("/") && !s.startsWith("//")) || /^https:\/\//i.test(s) ? s : "";
+  };
+  const focusPos = (idx) => {
+    const v = Array.isArray(homeFocusPoints) ? String(homeFocusPoints[idx] || "").trim().toLowerCase() : "";
+    if (v === "top") return "center top";
+    if (v === "bottom") return "center bottom";
+    return "center center";
   };
   const showingImages = !(toggle && homeVideo) && Array.isArray(homebg) && homebg.length > 0;
   const heroLink = showingImages ? safeLink(Array.isArray(homeLinks) ? homeLinks[slide] : "") : "";
@@ -155,12 +162,12 @@ const HomeV3 = ({
           >
             {homebg.map((img, i) => (
               <SwiperSlide key={i}>
-                <img src={img} alt={`Nomadic Townies experiences ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img src={img} alt={`Nomadic Townies experiences ${i + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: focusPos(i) }} />
               </SwiperSlide>
             ))}
           </Swiper>
         ) : heroImg ? (
-          <img className="hero-media" src={heroImg} alt="Nomadic Townies experiences" />
+          <img className="hero-media" src={heroImg} alt="Nomadic Townies experiences" style={{ objectPosition: focusPos(0) }} />
         ) : (
           <div className="hero-media" style={{ background: "linear-gradient(145deg,#1a1410,#2c2018 40%,#3d2b1a 70%,#1a1208)" }} />
         )}
