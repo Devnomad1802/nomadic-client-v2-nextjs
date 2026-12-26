@@ -38,6 +38,23 @@ const rawBaseQuery = fetchBaseQuery({
 const baseQueryWithCdn = async (args, apiArg, extra) => {
   const hadToken = typeof window !== "undefined" && !!localStorage.getItem("token");
   const result = await rawBaseQuery(args, apiArg, extra);
+
+  // Session expiry: the server rejected the token we sent (expired or invalid).
+  // Without this, the client keeps a stale "logged in" state (userDbData) while
+  // every authenticated call 401s — so e.g. checkout fails with a generic
+  // "couldn't start the payment" page instead of asking the user to log in.
+  // Clear the dead token + auth state ONCE (only when we actually sent a token),
+  // so components gated on userDbData surface the login modal instead.
+  if (
+    result?.error?.status === 401 &&
+    typeof window !== "undefined" &&
+    localStorage.getItem("token")
+  ) {
+    try { localStorage.removeItem("token"); } catch { /* storage blocked */ }
+    apiArg.dispatch(setUserDbData(null));
+    apiArg.dispatch(setAuthenticated(false));
+  }
+
   if (result?.data) result.data = cdnifyDeep(result.data);
   // The sign-in token lasts 7 days, but the saved profile (redux-persist) never
   // expires, so the header could still show the user as signed in after the
