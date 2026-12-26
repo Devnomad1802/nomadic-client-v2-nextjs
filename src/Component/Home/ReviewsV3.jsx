@@ -15,7 +15,7 @@ const Stars = ({ rating = 5 }) => {
   return (
     <div className="testi-stars">
       {[1, 2, 3, 4, 5].map((i) =>
-        i <= r ? <StarIcon key={i} sx={{ fontSize: 16 }} /> : <StarBorderIcon key={i} sx={{ fontSize: 16, color: "#f5a623" }} />
+        i <= r ? <StarIcon key={i} sx={{ fontSize: 16 }} /> : <StarBorderIcon key={i} sx={{ fontSize: 16, color: "var(--rating)" }} />
       )}
     </div>
   );

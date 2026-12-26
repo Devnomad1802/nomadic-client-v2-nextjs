@@ -20,7 +20,7 @@ const ForHosts = () => {
               letterSpacing: "1px",
               textTransform: "uppercase",
               fontSize: { xs: "12px", md: "13px" },
-              color: "#F59E0B",
+              color: "var(--rating)",
               mb: 1.5,
             }}
           >

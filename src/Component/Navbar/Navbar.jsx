@@ -39,8 +39,8 @@ const menuItems = [
   // { name: "Workshops", category: "WORKSHOPS", comingSoon: true },
 ];
 
-const ORANGE = "#CF4A2C";
-const TEXT = "#5A5247";
+const ORANGE = "var(--brand-600)";
+const TEXT = "var(--ink-700)";
 
 const norm = (s) => (s || "").toLowerCase().trim();
 
@@ -310,9 +310,9 @@ const Navbar = () => {
         position: "sticky",
         top: 0,
         zIndex: 1100,
-        backgroundColor: "#fff",
+        backgroundColor: "var(--surface-card)",
         boxShadow: "0 5px 24px rgb(57 57 56 / 15%)",
-        borderBottom: "1px solid #F1EADD",
+        borderBottom: "1px solid var(--ink-100)",
       }}
     >
       <Container maxWidth="lg">
@@ -410,7 +410,14 @@ const Navbar = () => {
           <Box sx={{ display: "flex", alignItems: "center", gap: "0px 12px" }}>
             <Button
               variant="simplebtn"
-              sx={{ display: { xs: "none", sm: "inline-flex" }, fontSize: "13px" }}
+              sx={{
+                display: { xs: "none", sm: "inline-flex" },
+                fontSize: "13px",
+                background: "var(--surface-soft)",
+                color: ORANGE,
+                border: "1.5px solid " + ORANGE,
+                "&:hover": { background: "var(--ink-900)", color: "var(--surface)", border: "1.5px solid var(--ink-900)" },
+              }}
               onClick={() => setOpene(true)}
             >
               Enquire Now
@@ -434,9 +441,9 @@ const Navbar = () => {
                 variant="simplebtn"
                 sx={{
                   display: { xs: "none", sm: "inline-flex" },
-                  background: "#3C3228",
-                  color: "#fff",
-                  border: "1px solid #3C3228",
+                  background: "var(--ink-900)",
+                  color: "var(--surface)",
+                  border: "1px solid var(--ink-900)",
                   whiteSpace: "nowrap",
                   "&:hover": {
                     background: "transparent",
@@ -565,14 +572,23 @@ const Navbar = () => {
           </List>
 
           <Box sx={{ mt: 3, display: "flex", flexDirection: "column", gap: 1.5 }}>
-            <Button variant="simplebtn" onClick={() => { setMobileOpen(false); setOpene(true); }}>
+            <Button
+              variant="simplebtn"
+              onClick={() => { setMobileOpen(false); setOpene(true); }}
+              sx={{
+                background: "var(--surface-soft)",
+                color: ORANGE,
+                border: "1.5px solid " + ORANGE,
+                "&:hover": { background: "var(--ink-900)", color: "var(--surface)", border: "1.5px solid var(--ink-900)" },
+              }}
+            >
               Enquire Now
             </Button>
             {mounted && !userDbData && (
               <Button
                 variant="simplebtn"
                 onClick={() => { setMobileOpen(false); setOpens(true); }}
-                sx={{ background: "#3C3228", color: "#fff" }}
+                sx={{ background: "var(--ink-900)", color: "var(--surface)" }}
               >
                 Login
               </Button>

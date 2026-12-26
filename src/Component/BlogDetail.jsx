@@ -44,18 +44,18 @@ import EssentialCard from "./TravelEssentials/EssentialCard";
 import "../PageComponents/travelEssentials.css";
 import Footer from "./Footer";
 
-// ─── Brand tokens ─────────────────────────────────────────────
-const ORANGE = "#CF4A2C";       // --brand-600
-const ORANGE_HOVER = "#B83F23"; // --brand-700 (was #B53D1F) — canonical site-wide hover
-const ORANGE_TINT = "#FDF3EE";
-const ORANGE_TINT2 = "#FBEAE3";
-const TEXT_DARK = "#3C3228";
-const TEXT = "#5A5247";
-const TEXT_LIGHT = "#726A5E";
-const TEXT_LIGHTER = "#8A8073";
-const LINE = "#E6DDCF";
-const LINE_SOFT = "#F1EADD";
-const BG_CREAM = "#FAF7F2";
+// ─── Brand tokens (global CSS variables) ──────────────────────
+const ORANGE = "var(--brand-600)";
+const ORANGE_HOVER = "var(--brand-700)";
+const ORANGE_TINT = "var(--brand-50)";
+const ORANGE_TINT2 = "var(--brand-100)";
+const TEXT_DARK = "var(--ink-900)";
+const TEXT = "var(--ink-700)";
+const TEXT_LIGHT = "var(--ink-600)";
+const TEXT_LIGHTER = "var(--ink-500)";
+const LINE = "var(--ink-200)";
+const LINE_SOFT = "var(--ink-100)";
+const BG_CREAM = "var(--surface-soft)";
 const PLAYFAIR = `"Playfair Display", Georgia, serif`;
 const SERIF = `"Newsreader", Georgia, serif`;
 const INTER = `"Inter", system-ui, sans-serif`;
@@ -128,6 +128,7 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
         const label = inner
           .replace(/<[^>]+>/g, "")
           .replace(/&amp;/g, "&").replace(/&nbsp;/g, " ")
+          .replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"')
           .replace(/\s+/g, " ").trim();
         if (!label) return m;
         const level = tag.toLowerCase() === "h2" ? 2 : 3;
@@ -182,7 +183,7 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
 
   return (
     <Box ref={containerRef} className="nt-article-body" sx={{
-      fontFamily: SERIF, fontSize: 19.5, lineHeight: 1.78, color: "#2b3441",
+      fontFamily: SERIF, fontSize: 19.5, lineHeight: 1.78, color: TEXT,
       maxWidth: 680, width: "100%", letterSpacing: ".003em",
       overflowWrap: "break-word", wordBreak: "break-word",
       "& *": { maxWidth: "100%" },
@@ -243,7 +244,7 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
             <Box key={b.key} component="figure" sx={{ margin: "44px 0", display: "block" }}>
               <Box sx={{
                 borderRadius: "18px", overflow: "hidden",
-                aspectRatio: "16/10", bgcolor: "#0e1620",
+                aspectRatio: "16/10", bgcolor: "var(--surface-soft)",
                 boxShadow: "0 6px 24px -14px rgba(0,0,0,.25)",
               }}>
                 <Box component="img" src={b.url} alt={b.caption || (item?.title ? `${item.title} — photo` : "Travel story photo")} loading="lazy" sx={{
@@ -269,7 +270,7 @@ const ArticleBody = ({ item, onHeadingsExtracted }) => {
                   <SwiperSlide key={i}>
                     <Box sx={{
                       borderRadius: "18px", overflow: "hidden",
-                      aspectRatio: "16/10", bgcolor: "#0e1620",
+                      aspectRatio: "16/10", bgcolor: "var(--surface-soft)",
                     }}>
                       <img src={src} alt={item?.title ? `${item.title} — photo ${i + 1}` : `Travel story photo ${i + 1}`} loading="lazy"
                         style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -295,7 +296,7 @@ const ShareRail = ({ url, title }) => {
   };
   const copy = () => navigator.clipboard?.writeText(url);
   const btnSx = {
-    width: 44, height: 44, border: `1.5px solid ${LINE}`, bgcolor: "#fff",
+    width: 44, height: 44, border: `1.5px solid ${LINE}`, bgcolor: "var(--surface)",
     color: TEXT_LIGHT, transition: "all .15s",
     "&:hover": { borderColor: ORANGE, color: ORANGE, transform: "translateY(-2px)" },
   };
@@ -428,7 +429,7 @@ const AuthorBio = ({ author, location, bio }) => {
           justifyContent: { xs: "center", sm: "flex-start" },
         }}>
           <Button component={RouterLink} to="/blog" sx={{
-            bgcolor: ORANGE, color: "#fff", fontSize: 13, fontWeight: 600, px: 2.2, py: 1,
+            bgcolor: ORANGE, color: "var(--brand-on)", fontSize: 13, fontWeight: 600, px: 2.2, py: 1,
             borderRadius: "999px", textTransform: "none",
             "&:hover": { bgcolor: ORANGE_HOVER },
           }}>More from the journal →</Button>
@@ -465,12 +466,12 @@ const NewsletterInline = () => {
       }}>
         <Box component="input" type="email" required placeholder="you@email.com" sx={{
           flex: 1, minWidth: 200, padding: "13px 18px",
-          border: "1.5px solid #fff", bgcolor: "#fff", borderRadius: "999px",
+          border: "1.5px solid #fff", bgcolor: "var(--surface)", borderRadius: "999px",
           fontFamily: INTER, fontSize: 14, color: TEXT_DARK, outline: "none",
           "&:focus": { borderColor: ORANGE },
         }} />
         <Button type="submit" sx={{
-          bgcolor: ORANGE, color: "#fff", px: 3, py: 1.5, borderRadius: "999px",
+          bgcolor: ORANGE, color: "var(--brand-on)", px: 3, py: 1.5, borderRadius: "999px",
           fontSize: 14, fontWeight: 700, textTransform: "none", whiteSpace: "nowrap",
           "&:hover": { bgcolor: ORANGE_HOVER },
         }}>{done ? "Subscribed ✓" : "Subscribe"}</Button>
@@ -524,7 +525,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
             Story not found
           </Typography>
           <Button onClick={() => navigate("/blog")} sx={{
-            mt: 2, bgcolor: ORANGE, color: "#fff", px: 3, py: 1.2, borderRadius: "999px",
+            mt: 2, bgcolor: ORANGE, color: "var(--brand-on)", px: 3, py: 1.2, borderRadius: "999px",
             textTransform: "none", fontWeight: 700,
             "&:hover": { bgcolor: ORANGE_HOVER },
           }}>Back to journal</Button>
@@ -538,7 +539,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
   const pageUrl = typeof window !== "undefined" ? window.location.href : `https://www.nomadictownies.com/blog/${activeSlug}`;
 
   return (
-    <Box sx={{ fontFamily: INTER, color: TEXT, bgcolor: "#fff", minHeight: "100vh",
+    <Box sx={{ fontFamily: INTER, color: TEXT, bgcolor: "var(--surface)", minHeight: "100vh",
       // Theme/global CSS centers text — force left by default, let Typography inherit
       // their container (cover=left, newsletter/author cards set their own center).
       textAlign: "left",
@@ -554,7 +555,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
         <Box sx={{
           position: "relative", display: "flex", alignItems: "flex-end",
           minHeight: { xs: 480, md: 580 }, borderRadius: { xs: "20px", md: "28px" },
-          overflow: "hidden", bgcolor: "#0a1a24",
+          overflow: "hidden", bgcolor: "var(--surface-dark)",
           "&::after": {
             content: '""', position: "absolute", inset: 0, zIndex: 2,
             background: "linear-gradient(180deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.85) 100%)",
@@ -656,7 +657,7 @@ const BlogDetail = ({ initialBlog, initialAllBlogs, linkedTrip = null, linkedTri
                 <Box sx={{ fontSize: 13, color: TEXT_LIGHT, mr: 0.5, fontWeight: 500 }}>Share</Box>
                 {(() => {
                   const fb = {
-                    width: 38, height: 38, border: `1.5px solid ${LINE}`, bgcolor: "#fff",
+                    width: 38, height: 38, border: `1.5px solid ${LINE}`, bgcolor: "var(--surface)",
                     color: TEXT_LIGHT, transition: "all .15s",
                     "&:hover": { borderColor: ORANGE, color: ORANGE, transform: "translateY(-2px)" },
                   };

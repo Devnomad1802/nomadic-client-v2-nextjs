@@ -43,7 +43,7 @@ const HostHighlight = ({ hosts, trips }) => {
   if (list.length === 0) return null;
 
   return (
-    <section className="section" style={{ background: "#fff" }}>
+    <section className="section" style={{ background: "var(--surface)" }}>
       <style>{HOST_CARD_CSS}</style>
       <div className="wrap">
         <div className="sec-head" style={{ marginBottom: 32 }}>

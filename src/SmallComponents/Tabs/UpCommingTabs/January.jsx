@@ -567,7 +567,7 @@ const January = ({ activeMonth, viewAll, searchQuery = "" }) => {
                               >
                                 <StarRoundedIcon
                                   sx={{
-                                    color: "#F59E0B",
+                                    color: "var(--rating)",
                                     fontSize: "16px",
                                   }}
                                 />
@@ -1243,7 +1243,7 @@ const January = ({ activeMonth, viewAll, searchQuery = "" }) => {
                           >
                             <StarRoundedIcon
                               sx={{
-                                color: "#F59E0B",
+                                color: "var(--rating)",
                                 fontSize: "16px",
                               }}
                             />

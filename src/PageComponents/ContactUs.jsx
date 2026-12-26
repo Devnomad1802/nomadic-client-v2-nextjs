@@ -191,7 +191,7 @@ const ContactUs = ({ contactbg }) => {
               </div>
             ) : (
               <div className="form-success">
-                <div className="success-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#11875b" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4.5 12.5 5 5 10-10" /></svg></div>
+                <div className="success-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--success)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4.5 12.5 5 5 10-10" /></svg></div>
                 <h3>Message sent! 🎉</h3>
                 <p>Thanks for reaching out. Our team will get back to you within a few hours.</p>
                 <button className="submit-btn" style={{ width: "auto", padding: "0 28px" }} onClick={resetForm}>Send another</button>
