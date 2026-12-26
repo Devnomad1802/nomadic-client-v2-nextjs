@@ -150,6 +150,7 @@ const TripsV3 = ({ initialTrips = [], initialCategories = [] }) => {
                         <b>₹{Number(trip.price || 0).toLocaleString("en-IN")}<sup className="price-star">*</sup></b>
                         {SHOW_DISCOUNT && Number(trip.strikePrice) > Number(trip.price) ? <s>₹{Number(trip.strikePrice).toLocaleString("en-IN")}</s> : null}
                         <em>/ person</em>
+                        {trip.showTaxes && <span className="tc-taxes">+ 5% GST + 2% TCS</span>}
                       </div>
                       <span className="btn btn-outline btn-sm" onClick={(e) => { e.preventDefault(); navigate(`/trips/${trip.seoSlug || trip._id}`); }}>View</span>
                     </div>

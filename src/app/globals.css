@@ -16,6 +16,7 @@
   --brand-500: #E9622F;  /* photo-overlay decor / highlight line */
   --brand-600: #CF4A2C;  /* PRIMARY — buttons, prices, active links */
   --brand-700: #B83F23;  /* hover / pressed */
+  --brand-text: #B83F23; /* orange text on pale/white tints (WCAG AA >=4.5:1 on #F6E4DC) */
   --brand-on:  #FFFFFF;
 
   /* Surfaces (no pure black anywhere; footer & feature bands = --surface-deep) */
@@ -352,15 +353,16 @@ html[data-theme="navy"] {
   --become-sec-border: var(--ink-300);
 }
 
-/* Footer logo swap: white logo on classic's dark footer, dark logo on light themes */
-.nt-footer-logo-light { display: none; }
-.nt-footer-logo-dark { display: block; }
-html[data-theme="charcoal"] .nt-footer-logo-dark,
-html[data-theme="ivory"] .nt-footer-logo-dark,
-html[data-theme="navy"] .nt-footer-logo-dark { display: none; }
-html[data-theme="charcoal"] .nt-footer-logo-light,
-html[data-theme="ivory"] .nt-footer-logo-light,
-html[data-theme="navy"] .nt-footer-logo-light { display: block; }
+/* Footer logo swap: white logo on classic's dark footer, dark logo on light themes.
+   Higher specificity beats page-scope resets like `.ntv3 img { display: block }`. */
+html body img.nt-footer-logo-light { display: none; }
+html body img.nt-footer-logo-dark { display: block; }
+html[data-theme="charcoal"] body img.nt-footer-logo-dark,
+html[data-theme="ivory"] body img.nt-footer-logo-dark,
+html[data-theme="navy"] body img.nt-footer-logo-dark { display: none; }
+html[data-theme="charcoal"] body img.nt-footer-logo-light,
+html[data-theme="ivory"] body img.nt-footer-logo-light,
+html[data-theme="navy"] body img.nt-footer-logo-light { display: block; }
 
 /* Visible keyboard focus everywhere (a11y) */
 :focus-visible {

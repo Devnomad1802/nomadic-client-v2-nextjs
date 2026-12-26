@@ -1,6 +1,7 @@
 /* Category Page — scoped under .catpg (from the Category Page design) */
 .catpg {
   --orange: var(--brand-600);
+  --orange-text: var(--brand-text);
   --orange-hover: var(--brand-700);
   --orange-tint: var(--brand-50);
   --orange-tint-2: var(--brand-100);
@@ -447,7 +448,7 @@
   gap: 5px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--orange);
+  color: var(--orange-text);
   transition: gap .18s
 }
 
@@ -670,7 +671,7 @@
   font-weight: 800;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
   margin-bottom: 12px
 }
 
@@ -761,7 +762,7 @@
   height: 42px;
   border-radius: 50%;
   background: var(--orange-tint);
-  color: var(--orange);
+  color: var(--orange-text);
   display: grid;
   place-items: center;
   font-weight: 800;

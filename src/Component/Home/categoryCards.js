@@ -168,6 +168,24 @@ export const CATEGORY_TEMPLATES = {
       <circle cx="232" cy="70" r="2.6" fill="#6D4B9F" stroke="none"></circle>
     </svg>`,
   },
+  community: {
+    name: "Community Trips",
+    gradient: "linear-gradient(160deg,#FDF3EE,#F6E4DC)",
+    desc: "Host-led journeys with a handpicked crew. Solo-friendly, warm, and built around connection.",
+    tags: ["Small group", "Community"],
+    scene: `<svg class="scene" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#CF4A2C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="150" cy="88" r="16"></circle>
+        <path d="M126 170 q0 -36 24 -36 q24 0 24 36"></path>
+        <circle cx="100" cy="102" r="13"></circle>
+        <path d="M80 170 q0 -30 20 -30 q20 0 20 30"></path>
+        <circle cx="200" cy="102" r="13"></circle>
+        <path d="M180 170 q0 -30 20 -30 q20 0 20 30"></path>
+        <line x1="62" y1="178" x2="238" y2="178" stroke-width="3.5"></line>
+      </g>
+      <path d="M118 58 q32 -20 64 0" fill="none" stroke="#E9622F" stroke-width="2.5" stroke-dasharray="4,6" stroke-linecap="round"></path>
+    </svg>`,
+  },
 };
 
 // Generic fallback for any DB category that doesn't match a known template.
@@ -195,6 +213,7 @@ export const matchTemplate = (categoryName) => {
   if (n.includes("workshop")) return CATEGORY_TEMPLATES.workshops;
   if (n.includes("retreat")) return CATEGORY_TEMPLATES.retreats;
   if (n.includes("trek")) return CATEGORY_TEMPLATES.trekking;
+  if (n.includes("community")) return CATEGORY_TEMPLATES.community;
   if (n.includes("group")) return CATEGORY_TEMPLATES.group;
   return FALLBACK_TEMPLATE;
 };

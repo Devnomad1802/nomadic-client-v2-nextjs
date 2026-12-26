@@ -14,6 +14,7 @@ import { useSelector } from "react-redux";
 import { useGetTripsQuery } from "../services/TripApis";
 import { useGetUserReviewsByTripIdQuery } from "../services";
 import LoginModal from "../Modals/LoginModal";
+import VisaHelpModal from "../Modals/VisaHelpModal";
 import Footer from "../Component/Footer";
 import { useApprovalCta, RequestToJoinModal } from "../SmallComponents/ApprovalBooking";
 import { trackFunnel, tripParams, FUNNEL_EVENTS } from "../utils/funnelEvents";
@@ -22,6 +23,7 @@ import { isCustomized } from "../utils/tripVisibility";
 
 // Brand tokens — consistent with the rest of the site.
 const ACCENT = "var(--brand-600)";
+const ACCENT_TEXT = "var(--brand-text)";
 const DISPLAY = "'Playfair Display','Playfair',serif";
 const BODY = "'Inter',sans-serif";
 
@@ -206,6 +208,8 @@ const mapTrip = (raw, allReviews) => {
     hasStrike: toNum(raw.strikePrice) > toNum(raw.price) && toNum(raw.strikePrice) > 0,
     off: toNum(raw.tripOff),
     hasOff: toNum(raw.tripOff) > 0,
+    showTaxes: Boolean(raw.showTaxes),
+    visaHelpEnabled: Boolean(raw.visaHelpEnabled),
     overview: raw.overview || "",
     categories: parseCats(raw.categories).map((label) => ({ label })),
     highlights: splitList(raw.highlights).map((label) => ({ label })),
@@ -298,6 +302,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
   const [active, setActive] = useState("Overview");
   const [itineraryOpen, setItineraryOpen] = useState(false);
   const [openL, setOpenL] = useState(false);
+  const [visaOpen, setVisaOpen] = useState(false);
   const [lbIndex, setLbIndex] = useState(null); // gallery lightbox: null = closed
   const rootRef = useRef(null);
 
@@ -529,7 +534,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
 
             {trip.categories.length > 0 && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
-                {trip.categories.map((c, i) => <span key={i} style={{ padding: "7px 14px", borderRadius: "99px", background: "var(--brand-100)", border: "1px solid var(--ink-200)", color: ACCENT, font: `600 13px/1 ${BODY}` }}>{c.label}</span>)}
+                {trip.categories.map((c, i) => <span key={i} style={{ padding: "7px 14px", borderRadius: "99px", background: "var(--brand-100)", border: "1px solid var(--ink-200)", color: ACCENT_TEXT, font: `600 13px/1 ${BODY}` }}>{c.label}</span>)}
               </div>
             )}
 
@@ -550,7 +555,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
             <div style={{ position: "sticky", top: 64, zIndex: 20, background: "var(--surface-soft)", paddingTop: "16px", marginTop: "30px" }}>
               <div className="td-tabs-scroll" style={{ display: "flex", gap: "28px", borderBottom: "1px solid var(--ink-200)", overflowX: "auto" }}>
                 {TABS.filter(([id]) => id !== "td-reviews" || trip.hasReviews).map(([id, label]) => (
-                  <button key={id} type="button" className="td-tab" onClick={goTo(id, label)} style={{ padding: "14px 2px", font: `600 14px/1 ${BODY}`, color: active === label ? ACCENT : "var(--ink-500)", borderBottom: `2px solid ${active === label ? ACCENT : "transparent"}`, whiteSpace: "nowrap" }}>{label}</button>
+                  <button key={id} type="button" className="td-tab" onClick={goTo(id, label)} style={{ padding: "14px 2px", font: `600 14px/1 ${BODY}`, color: active === label ? ACCENT_TEXT : "var(--ink-500)", borderBottom: `2px solid ${active === label ? ACCENT : "transparent"}`, whiteSpace: "nowrap" }}>{label}</button>
                 ))}
               </div>
             </div>
@@ -566,7 +571,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "12px" }}>
                       {trip.highlights.map((h, i) => (
                         <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "11px", font: `400 15px/1.55 ${BODY}`, color: "var(--ink-800)" }}>
-                          <span style={{ flex: "none", width: 22, height: 22, marginTop: 1, borderRadius: "7px", background: "var(--brand-50)", color: ACCENT, display: "flex", alignItems: "center", justifyContent: "center" }}><Ic w={13} paths={["M20 6 9 17l-5-5"]} /></span>
+                          <span style={{ flex: "none", width: 22, height: 22, marginTop: 1, borderRadius: "7px", background: "var(--brand-50)", color: ACCENT_TEXT, display: "flex", alignItems: "center", justifyContent: "center" }}><Ic w={13} paths={["M20 6 9 17l-5-5"]} /></span>
                           <span>{h.label}</span>
                         </div>
                       ))}
@@ -628,12 +633,12 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                 <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                   {itinerary.map((d, i) => (
                     <div key={i} style={{ display: "flex", gap: "16px", background: "var(--surface-card)", border: "1px solid var(--ink-200)", borderRadius: "16px", padding: "20px 22px", boxShadow: "0 1px 2px rgba(60,42,28,.04)" }}>
-                      <span style={{ flex: "none", width: 44, height: 44, borderRadius: "12px", background: "var(--brand-50)", color: ACCENT, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontWeight: 700, fontSize: "16px" }}>{d.num}</span>
+                      <span style={{ flex: "none", width: 44, height: 44, borderRadius: "12px", background: "var(--brand-50)", color: ACCENT_TEXT, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: DISPLAY, fontWeight: 700, fontSize: "16px" }}>{d.num}</span>
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <div style={{ font: `700 10.5px/1 ${BODY}`, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--ink-400)", marginBottom: "5px" }}>Day {Number(d.num)}</div>
                         <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "18px", lineHeight: 1.25, color: "var(--ink-900)" }}>{d.title}</div>
                         {d.desc && <p style={{ margin: "8px 0 0", font: `400 14.5px/1.7 ${BODY}`, color: "var(--ink-700)", whiteSpace: "pre-line" }}>{d.desc}</p>}
-                        {d.tags.length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "12px" }}>{d.tags.map((t, j) => <span key={j} style={{ padding: "4px 10px", borderRadius: "99px", background: "var(--brand-100)", border: "1px solid var(--ink-200)", font: `600 11px/1 ${BODY}`, color: ACCENT }}>{typeof t === "string" ? t : t.label}</span>)}</div>}
+                        {d.tags.length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "12px" }}>{d.tags.map((t, j) => <span key={j} style={{ padding: "4px 10px", borderRadius: "99px", background: "var(--brand-100)", border: "1px solid var(--ink-200)", font: `600 11px/1 ${BODY}`, color: ACCENT_TEXT }}>{typeof t === "string" ? t : t.label}</span>)}</div>}
                       </div>
                     </div>
                   ))}
@@ -676,7 +681,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
             <section id="td-reviews" className="td-sec" style={{ marginTop: "40px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
                 <h2 style={{ ...sectionH2, margin: 0 }}>Trip reviews</h2>
-                <span style={{ padding: "4px 11px", borderRadius: "99px", background: "var(--brand-100)", border: "1px solid var(--ink-200)", color: ACCENT, font: `600 11px/1 ${BODY}` }}>This experience only</span>
+                <span style={{ padding: "4px 11px", borderRadius: "99px", background: "var(--brand-100)", border: "1px solid var(--ink-200)", color: ACCENT_TEXT, font: `600 11px/1 ${BODY}` }}>This experience only</span>
               </div>
               {!trip.hasReviews ? (
                 <div style={{ marginTop: "14px", textAlign: "center", padding: "44px 24px", background: "var(--surface-card)", border: "1px dashed var(--ink-200)", borderRadius: "16px" }}>
@@ -702,7 +707,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                     {trip.reviews.map((rv, i) => (
                       <div key={i} style={{ padding: "18px 20px", border: "1px solid var(--ink-200)", borderRadius: "14px", background: "var(--surface-card)" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "11px" }}>
-                          <span style={{ width: 38, height: 38, flex: "none", borderRadius: "50%", background: "var(--brand-50)", color: ACCENT, display: "flex", alignItems: "center", justifyContent: "center", font: `700 15px/1 ${BODY}` }}>{rv.initial}</span>
+                          <span style={{ width: 38, height: 38, flex: "none", borderRadius: "50%", background: "var(--brand-50)", color: ACCENT_TEXT, display: "flex", alignItems: "center", justifyContent: "center", font: `700 15px/1 ${BODY}` }}>{rv.initial}</span>
                           <div style={{ flex: 1, minWidth: 0 }}><div style={{ font: `600 14px/1.2 ${BODY}`, color: "var(--ink-900)" }}>{rv.name}</div>{rv.date && <div style={{ font: `400 11.5px/1 ${BODY}`, color: "#9A9080", marginTop: 2 }}>{rv.date}</div>}</div>
                           <span style={{ color: "#E0922F", fontSize: "12px" }}>{rv.stars}</span>
                         </div>
@@ -722,7 +727,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                   {trip.infoGroups.map((g, i) => (
                     <details key={i} className="td-acc" open={!!g.open} style={{ border: "1px solid var(--ink-200)", borderRadius: "14px", background: "var(--surface-card)", overflow: "hidden" }}>
-                      <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "14px", padding: "17px 20px", fontFamily: DISPLAY, fontWeight: 700, fontSize: "16px", color: "var(--ink-900)" }}>{g.title}<span className="td-acc-ic" style={{ flex: "none", width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%", background: "var(--brand-50)", color: ACCENT, transition: "transform .2s ease", fontSize: "16px" }}>+</span></summary>
+                      <summary style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "14px", padding: "17px 20px", fontFamily: DISPLAY, fontWeight: 700, fontSize: "16px", color: "var(--ink-900)" }}>{g.title}<span className="td-acc-ic" style={{ flex: "none", width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%", background: "var(--brand-50)", color: ACCENT_TEXT, transition: "transform .2s ease", fontSize: "16px" }}>+</span></summary>
                       <div style={{ padding: "0 20px 18px" }}>
                         {g.kind === "list" && (
                           <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -736,7 +741,7 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                             ) : (
                               <li key={j} style={{ display: "flex", alignItems: "flex-start", gap: "10px", font: `400 14.5px/1.6 ${BODY}`, color: "var(--ink-700)" }}>
                                 {b.type === "num"
-                                  ? <span style={{ flex: "none", minWidth: 18, font: `600 13.5px/1.75 ${BODY}`, color: ACCENT }}>{b.n}.</span>
+                                  ? <span style={{ flex: "none", minWidth: 18, font: `600 13.5px/1.75 ${BODY}`, color: ACCENT_TEXT }}>{b.n}.</span>
                                   : <span style={{ flex: "none", width: 6, height: 6, marginTop: 8, borderRadius: "50%", background: ACCENT }} />}
                                 <span>{b.text}</span>
                               </li>
@@ -759,42 +764,49 @@ export default function TripDetail({ initialRaw, initialReviews }) {
 
           {/* ===== BOOKING SIDEBAR ===== */}
           <aside className="td-side" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            <div style={{ background: "var(--surface-card)", border: "1px solid var(--ink-200)", borderRadius: "18px", overflow: "hidden", boxShadow: "0 12px 30px -16px rgba(0,0,0,.15)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "9px", padding: "12px 20px", background: "var(--brand-100)", borderBottom: "1px solid var(--ink-200)" }}>
-                <span style={{ font: `500 12px/1.35 ${BODY}`, color: "var(--ink-800)" }}>Pay a little now, adventure a lot — flexible payments at checkout.</span>
+            <div style={{ background: "var(--surface-card)", border: "1px solid var(--ink-200)", borderRadius: "18px", overflow: "hidden", boxShadow: "0 12px 30px -16px rgba(34,28,23,.18)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "9px", padding: "11px 22px", background: "var(--brand-100)", borderBottom: "1px solid var(--ink-200)" }}>
+                <span style={{ font: `500 12.5px/1.4 ${BODY}`, color: "var(--ink-800)" }}>Pay a little now, adventure a lot — flexible payments at checkout.</span>
               </div>
-              <div style={{ padding: "18px 22px 20px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "5px" }}>
-                  <span style={{ font: `600 11px/1 ${BODY}`, color: "var(--ink-500)" }}>Starting from</span>
-                  {trip.hasOff && <span style={{ padding: "4px 10px", borderRadius: "99px", background: "var(--success-tint)", color: "var(--success)", font: `700 10px/1 ${BODY}` }}>✦ {trip.off}% OFF</span>}
+              <div style={{ padding: "20px 22px 22px" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "6px" }}>
+                  <span style={{ font: `600 11.5px/1 ${BODY}`, letterSpacing: ".02em", color: "var(--ink-600)" }}>Starting from</span>
+                  {trip.hasOff && <span style={{ padding: "4px 10px", borderRadius: "99px", background: "var(--success-tint)", color: "var(--success)", font: `700 10.5px/1 ${BODY}` }}>✦ {trip.off}% OFF</span>}
                 </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "9px", flexWrap: "wrap", marginBottom: "16px" }}>
-                  <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "32px", letterSpacing: "-.02em", color: "var(--ink-900)" }}>₹ {trip.price}<sup style={{ fontSize: ".6em", fontWeight: 700, lineHeight: 0, verticalAlign: ".6em", marginLeft: "1px" }}>*</sup></span>
-                  {trip.hasStrike && <span style={{ font: `600 13px/1 ${BODY}`, color: "var(--ink-400)", textDecoration: "line-through" }}>₹ {trip.strikePrice}</span>}
-                  <span style={{ font: `500 12px/1 ${BODY}`, color: "var(--ink-500)" }}>/ person</span>
+                <div style={{ marginBottom: "16px" }}>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" }}>
+                    <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "32px", lineHeight: 1.08, letterSpacing: "-.02em", color: "var(--ink-900)" }}>₹ {trip.price}<sup style={{ fontSize: ".58em", fontWeight: 700, lineHeight: 0, verticalAlign: ".58em", marginLeft: "1px" }}>*</sup></span>
+                    {trip.hasStrike && <span style={{ font: `600 13.5px/1 ${BODY}`, color: "var(--ink-400)", textDecoration: "line-through" }}>₹ {trip.strikePrice}</span>}
+                    <span style={{ font: `500 12.5px/1 ${BODY}`, color: "var(--ink-600)" }}>/ person</span>
+                    {trip.showTaxes && (
+                      <span style={{ font: `600 11.5px/1.2 ${BODY}`, color: "var(--ink-700)", background: "var(--surface-soft)", border: "1px solid var(--ink-200)", padding: "3px 8px", borderRadius: "99px", whiteSpace: "nowrap" }}>
+                        + 5% GST + 2% TCS
+                      </span>
+                    )}
+                  </div>
+                  <p style={{ margin: "6px 0 0", font: `400 11.5px/1.35 ${BODY}`, color: "var(--ink-600)" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</p>
                 </div>
-                <p style={{ margin: "-10px 0 14px", font: `400 11.5px/1.4 ${BODY}`, color: "var(--ink-600)" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</p>
 
                 {/* Upcoming dates shown before sign-in */}
                 {(trip.upcomingBatches.length > 0 || trip.customized) && (
-                  <div style={{ margin: "0 0 14px", padding: "11px 13px", borderRadius: "12px", background: "var(--surface-soft)", border: "1px solid var(--ink-200)" }}>
-                    <div style={{ font: `700 10.5px/1 ${BODY}`, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ink-500)", marginBottom: "8px" }}>
+                  <div style={{ margin: "0 0 16px", padding: "12px 14px", borderRadius: "12px", background: "var(--surface-soft)", border: "1px solid var(--ink-200)" }}>
+                    <div style={{ font: `700 10.5px/1 ${BODY}`, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ink-600)", marginBottom: "9px" }}>
                       Upcoming dates
                     </div>
                     {trip.upcomingBatches.length > 0 ? (
-                      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
                         {trip.upcomingBatches.slice(0, 4).map((b) => (
-                          <div key={b.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", font: `600 12.5px/1.3 ${BODY}`, color: b.soldOut ? "var(--ink-500)" : "var(--ink-900)" }}>
-                            <span style={{ textDecoration: b.soldOut ? "line-through" : "none" }}>{b.label}</span>
+                          <div key={b.key} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", font: `600 12.5px/1.35 ${BODY}`, color: b.soldOut ? "var(--ink-500)" : "var(--ink-900)" }}>
+                            <span style={{ textDecoration: b.soldOut ? "line-through" : "none", minWidth: 0 }}>{b.label}</span>
                             {b.status && (
-                              <span style={{ flex: "none", font: `600 10.5px/1 ${BODY}`, padding: "3px 7px", borderRadius: "99px", background: b.soldOut ? "var(--ink-50)" : "var(--success-tint)", color: b.soldOut ? "var(--ink-500)" : "var(--success)" }}>
+                              <span style={{ flex: "none", font: `600 10.5px/1 ${BODY}`, padding: "4px 8px", borderRadius: "99px", background: b.soldOut ? "var(--ink-50)" : "var(--success-tint)", color: b.soldOut ? "var(--ink-600)" : "var(--success)", whiteSpace: "nowrap" }}>
                                 {b.status}
                               </span>
                             )}
                           </div>
                         ))}
                         {trip.upcomingBatches.length > 4 && (
-                          <div style={{ font: `500 11.5px/1.3 ${BODY}`, color: "var(--ink-600)" }}>
+                          <div style={{ font: `500 11.5px/1.3 ${BODY}`, color: "var(--ink-600)", marginTop: "2px" }}>
                             +{trip.upcomingBatches.length - 4} more dates at checkout
                           </div>
                         )}
@@ -807,20 +819,32 @@ export default function TripDetail({ initialRaw, initialReviews }) {
                   </div>
                 )}
 
-                <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", padding: "15px", font: `700 15px/1 ${BODY}`, color: "var(--brand-on)", background: cta.disabled ? "var(--ink-300)" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer", boxShadow: cta.disabled ? "none" : "0 8px 20px rgba(205,72,42,.26)" }}>{cta.label} {!cta.disabled && <span style={{ fontSize: "16px" }}>→</span>}</button>
-                {cta.isApproval && <div style={{ marginTop: "8px", font: `500 11px/1.4 ${BODY}`, color: "var(--ink-500)", textAlign: "center" }}>Host-approved trip · no payment to request</div>}
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ width: "100%", minHeight: "48px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", padding: "14px 18px", font: `700 15px/1 ${BODY}`, color: "var(--brand-on)", background: cta.disabled ? "var(--ink-300)" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer", boxShadow: cta.disabled ? "none" : "0 8px 20px rgba(205,72,42,.26)" }}>{cta.label} {!cta.disabled && <span style={{ fontSize: "16px" }}>→</span>}</button>
+                  {trip.visaHelpEnabled && (
+                    <button
+                      type="button"
+                      className="td-ghost"
+                      onClick={() => setVisaOpen(true)}
+                      style={{ width: "100%", minHeight: "44px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", padding: "11px 16px", font: `600 13.5px/1 ${BODY}`, color: "var(--ink-900)", background: "var(--surface)", border: "1.5px solid var(--ink-200)", borderRadius: "12px", cursor: "pointer" }}
+                    >
+                      Visa help
+                    </button>
+                  )}
+                </div>
+                {cta.isApproval && <div style={{ marginTop: "8px", font: `500 11.5px/1.4 ${BODY}`, color: "var(--ink-600)", textAlign: "center" }}>Host-approved trip · no payment to request</div>}
                 {trip.partialEnabled && (
-                  <p style={{ margin: "10px 0 0", textAlign: "center", font: `600 11.5px/1.4 ${BODY}`, color: "var(--success)" }}>
+                  <p style={{ margin: "12px 0 0", textAlign: "center", font: `600 12px/1.4 ${BODY}`, color: "var(--success)" }}>
                     Book now for ₹ {inr(trip.firstBookingPrice)} — balance due {trip.balanceDueDays > 0 ? trip.balanceDueDays : 15} days before departure
                   </p>
                 )}
-                <p style={{ margin: "10px 0 0", textAlign: "center", font: `400 11.5px/1.4 ${BODY}`, color: "var(--ink-500)" }}>
+                <p style={{ margin: "8px 0 0", textAlign: "center", font: `400 11.5px/1.4 ${BODY}`, color: "var(--ink-600)" }}>
                   {trip.upcomingBatches.length > 0 ? "Choose your date when booking" : "Select a batch date on the next step"}
                 </p>
               </div>
-              <div style={{ padding: "14px 22px", borderTop: "1px solid var(--ink-200)", background: "var(--brand-100)", display: "flex", flexDirection: "column", gap: "10px" }}>
+              <div style={{ padding: "14px 22px", borderTop: "1px solid var(--ink-200)", background: "var(--brand-100)", display: "flex", flexDirection: "column", gap: "9px" }}>
                 {["Secure payments · verified host", "Hand-picked, community-first trip", "On-platform host support"].map((t, i) => (
-                  <div key={i} style={{ display: "flex", alignItems: "center", gap: "10px", font: `400 12.5px/1.3 ${BODY}`, color: "var(--ink-800)" }}><span style={{ color: "var(--success)", flex: "none", display: "flex" }}><Ic w={15} paths={["M20 6 9 17l-5-5"]} /></span>{t}</div>
+                  <div key={i} style={{ display: "flex", alignItems: "center", gap: "10px", font: `400 12.5px/1.35 ${BODY}`, color: "var(--ink-800)" }}><span style={{ color: "var(--success)", flex: "none", display: "flex" }}><Ic w={15} paths={["M20 6 9 17l-5-5"]} /></span>{t}</div>
                 ))}
               </div>
             </div>
@@ -839,12 +863,26 @@ export default function TripDetail({ initialRaw, initialReviews }) {
       </div>
 
       {/* MOBILE STICKY CTA */}
-      <div className="td-mcta" style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, display: "flex", alignItems: "center", gap: "12px", padding: "12px 16px", background: "var(--surface-card)", borderTop: "1px solid var(--ink-200)" }}>
-        <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "19px", color: "var(--ink-900)" }}>₹ {trip.price}<sup style={{ fontSize: ".6em", fontWeight: 700, lineHeight: 0, verticalAlign: ".6em", marginLeft: "1px" }}>*</sup></div><div style={{ font: `400 11px/1 ${BODY}`, color: "var(--ink-600)" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</div></div>
-        <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ flex: "none", padding: "14px 30px", font: `700 14px/1 ${BODY}`, color: "var(--brand-on)", background: cta.disabled ? "var(--ink-300)" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer" }}>{cta.label}{!cta.disabled && " →"}</button>
+      <div className="td-mcta" style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 40, display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", background: "var(--surface-card)", borderTop: "1px solid var(--ink-200)", boxShadow: "0 -6px 20px -10px rgba(34,28,23,.18)" }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: "6px", flexWrap: "wrap" }}>
+            <span style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: "19px", lineHeight: 1.1, color: "var(--ink-900)" }}>₹ {trip.price}<sup style={{ fontSize: ".6em", fontWeight: 700, lineHeight: 0, verticalAlign: ".58em", marginLeft: "1px" }}>*</sup></span>
+            {trip.showTaxes && <span style={{ font: `600 10px/1.15 ${BODY}`, color: "var(--ink-700)" }}>+ 5% GST + 2% TCS</span>}
+          </div>
+          <div style={{ marginTop: "2px", font: `400 10.5px/1.2 ${BODY}`, color: "var(--ink-600)" }}><sup style={{ fontSize: ".75em", lineHeight: 0, verticalAlign: ".35em", marginRight: "2px" }}>*</sup>Starting price per person</div>
+          {trip.visaHelpEnabled && (
+            <button type="button" onClick={() => setVisaOpen(true)} style={{ marginTop: "3px", padding: 0, border: "none", background: "none", color: ACCENT_TEXT, font: `600 11px/1.2 ${BODY}`, textDecoration: "underline", cursor: "pointer" }}>
+              Visa help
+            </button>
+          )}
+        </div>
+        <button type="button" className="td-cta" onClick={cta.onClick} disabled={cta.disabled} style={{ flex: "none", minHeight: "44px", padding: "12px 22px", font: `700 14px/1 ${BODY}`, color: "var(--brand-on)", background: cta.disabled ? "var(--ink-300)" : ACCENT, border: "none", borderRadius: "12px", cursor: cta.disabled ? "default" : "pointer", whiteSpace: "nowrap" }}>{cta.label}{!cta.disabled && " →"}</button>
       </div>
       {cta.isApproval && (
         <RequestToJoinModal open={cta.modalOpen} onClose={() => cta.setModalOpen(false)} onRequireLogin={() => setOpenL(true)} trip={raw} />
+      )}
+      {trip.visaHelpEnabled && (
+        <VisaHelpModal open={visaOpen} onClose={() => setVisaOpen(false)} trip={raw} />
       )}
 
       {/* GALLERY LIGHTBOX */}
